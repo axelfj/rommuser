@@ -74,6 +74,36 @@ function onFirstSight(elements, options, show) {
     });
   }, options);
   elements.forEach((el) => seen.observe(el));
+  return seen;
+}
+
+// How long a section takes to open, and its curve: the same numbers as .motion .aperture.is-open in motion.css.
+export const OPEN_MS = 450;
+const OPEN_CURVE = [0.6, 0, 0.25, 1];
+
+// The time (0 to 1) at which a CSS cubic-bezier curve reaches a given progress, so a row can come in at the very
+// moment the opening slit reaches it.
+export function curveTime(progress, [x1, y1, x2, y2] = OPEN_CURVE) {
+  const bez = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t ** 2 * (1 - t) + t ** 3;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 24; i++) {
+    const mid = (lo + hi) / 2;
+    if (bez(mid, y1, y2) < progress) lo = mid;
+    else hi = mid;
+  }
+  return bez((lo + hi) / 2, x1, x2);
+}
+
+const RISE_MS = 260;
+
+function riseIn(el, delay) {
+  el.style.transitionDelay = `${Math.round(delay)}ms`;
+  el.classList.add('is-in');
+  setTimeout(() => {
+    el.classList.remove('rise', 'is-in');
+    el.style.transitionDelay = '';
+  }, delay + RISE_MS + 200);
 }
 
 export function initPageMotion() {
@@ -82,18 +112,52 @@ export function initPageMotion() {
   startStations(false);
   if (!('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('motion');
-  const apertures = document.querySelectorAll(APERTURES);
-  apertures.forEach((s) => s.classList.add('aperture'));
-  onFirstSight(apertures, { rootMargin: '0px 0px -10% 0px', threshold: 0 }, (s) => s.classList.add('is-open'));
+  document.documentElement.style.setProperty('--open-ms', `${OPEN_MS}ms`);
   // Rows folded inside a <details> (older years of shows) are left alone: they appear when it opens.
   const rising = [...document.querySelectorAll(RISE)].filter((el) => !el.closest('details'));
   rising.forEach((el) => el.classList.add('rise'));
-  onFirstSight(rising, { rootMargin: '0px 0px -6% 0px', threshold: 0.12 }, (el, i) => {
-    el.style.transitionDelay = `${Math.min(i, 6) * 70}ms`;
-    el.classList.add('is-in');
-    setTimeout(() => {
-      el.classList.remove('rise', 'is-in');
-      el.style.transitionDelay = '';
-    }, 1200 + Math.min(i, 6) * 70);
-  });
+  // Rows further down, which the opening does not reach on screen, come in as they are scrolled to.
+  const later = onFirstSight(rising, { rootMargin: '0px', threshold: 0 }, (el, i) => riseIn(el, Math.min(i, 5) * 50));
+  const apertures = document.querySelectorAll(APERTURES);
+  apertures.forEach((s) => s.classList.add('aperture'));
+  // A section opens as soon as a tenth of the screen shows it, so the scan is seen and nothing waits half a screen
+  // (Axel, 27.11), and each row on screen comes in just as the slit, opening from the middle, reaches it. This is
+  // read from the scroll position and not an IntersectionObserver: Chrome counts a closed section as only its slit,
+  // which is half a screen or more below the section's top, so the opening came late.
+  const open = (section) => {
+    section.classList.add('is-open');
+    const box = section.getBoundingClientRect();
+    const half = box.height / 2 || 1;
+    for (const el of section.querySelectorAll('.rise:not(.is-in)')) {
+      const r = el.getBoundingClientRect();
+      if (r.top > innerHeight || r.bottom < 0) continue;
+      later.unobserve(el);
+      const mid = r.top + r.height / 2 - box.top;
+      const reach = Math.min(1, Math.abs(mid - half) / half);
+      riseIn(el, curveTime(reach) * OPEN_MS * 0.85);
+    }
+  };
+  const closed = new Set(apertures);
+  let frame = 0;
+  const look = () => {
+    frame = 0;
+    for (const section of closed) {
+      const r = section.getBoundingClientRect();
+      if (r.top < innerHeight * 0.9 && r.bottom > 0) {
+        closed.delete(section);
+        open(section);
+      }
+    }
+    if (!closed.size) {
+      removeEventListener('scroll', schedule);
+      removeEventListener('resize', schedule);
+    }
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(look);
+  };
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  addEventListener('load', schedule);
+  look();
 }

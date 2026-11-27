@@ -24,7 +24,7 @@
 }
 
 .tuner-sweep.go {
-  animation: sweep .75s cubic-bezier(.6,0,.3,1) both;
+  animation: sweep .5s cubic-bezier(.6,0,.3,1) both;
 }
 
 /* Apertures: a section waits as a red slit of light across its middle and opens to its full height. */
@@ -37,7 +37,7 @@
 }
 
 .motion .aperture.is-open {
-  animation: aperture .9s cubic-bezier(.75,0,.15,1) both;
+  animation: aperture var(--open-ms,.45s) cubic-bezier(.6,0,.25,1) both;
 }
 
 .motion .aperture::after {
@@ -60,20 +60,20 @@
 }
 
 .motion .aperture.is-open::after {
-  animation: slit-fade .9s ease-out both;
+  animation: slit-fade var(--open-ms,.45s) ease-out both;
 }
 
-/* Rising: tipped back and below, then up into place, a few hundredths of a second apart. */
+/* Rising: tipped back and below, then up into place as the opening slit reaches each row (js/page-motion.js). */
 .motion .rise {
   opacity: 0;
-  transform: perspective(900px) translate3d(0,24px,0) rotateX(8deg);
+  transform: perspective(900px) translate3d(0,14px,0) rotateX(6deg);
   transform-origin: 50% 100%;
 }
 
 .motion .rise.is-in {
   opacity: 1;
   transform: none;
-  transition: opacity .7s ease-out, transform 1s cubic-bezier(.16,1,.3,1);
+  transition: opacity .26s ease-out, transform .26s cubic-bezier(.16,1,.3,1);
 }
 
 @keyframes sweep {

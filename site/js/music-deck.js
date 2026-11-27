@@ -146,7 +146,8 @@ export function initMusicDeck(player) {
         { capture: true },
       );
     }
-    // The deck opens on the first release it can act on (the ID placeholder heads the list but has nothing to play).
-    tune(cards.find((c) => !c.classList.contains('id-placeholder')) || cards[0]);
+    // The deck opens on the first release it can act on: the pre-save, or else the newest out (the ID and PACMAN head
+    // the list as coming soon but have nothing to play yet).
+    tune(cards.find((c) => c.classList.contains('presave') || !c.classList.contains('upcoming')) || cards[0]);
   }
 }
