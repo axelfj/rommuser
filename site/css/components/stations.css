@@ -681,3 +681,17 @@
     white-space: nowrap;
   }
 }
+
+/* ORIGINALES, newest first, under one year heading per year (Axel, 27.11), like the past shows in EN VIVO. */
+.artist-home .music .has-deck .tracks .tracks-year {
+  margin: 0;
+  padding: 26px 0 10px;
+  border-bottom: 1px solid var(--line-strong);
+  font: 700 clamp(22px,2vw,30px)/1 var(--font-display);
+  letter-spacing: -.02em;
+  color: var(--bone);
+}
+
+.artist-home .music .has-deck .tracks .tracks-year:first-child {
+  padding-top: 14px;
+}
