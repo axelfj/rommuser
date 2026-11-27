@@ -8,10 +8,7 @@ import { pageLanguage, tr } from './lib/i18n.js';
 function upcomingDates(today) {
   const items = [];
   document.querySelectorAll('.tracks .track[data-release]').forEach((card) => {
-    // An unnamed ID says whose it is: "ID · PECCI & ROMMUSER" (the credit printed on its cover).
-    const name = card.querySelector('.track-info strong')?.textContent.trim();
-    const credit = card.classList.contains('id-placeholder') ? card.querySelector('.track-cover i')?.textContent.trim() : '';
-    const title = [name, credit].filter(Boolean).join(' · ');
+    const title = card.querySelector('.track-info strong')?.textContent.trim();
     if (title && card.dataset.release >= today) items.push({ date: card.dataset.release, text: title, kind: tr('LANZAMIENTO'), href: '#musica' });
   });
   document.querySelectorAll('.next-show[data-show-date]').forEach((show) => {
