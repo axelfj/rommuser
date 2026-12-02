@@ -43,7 +43,9 @@ function startStations(calm) {
     frame = 0;
     const header = document.querySelector('.artist-home > header')?.offsetHeight || 0;
     const tops = stations.map((s, i) => (i === 0 ? 0 : s.section.getBoundingClientRect().top + scrollY - header));
-    const now = Math.min(stations.length - 1, Math.floor(stationProgress(scrollY + 2, tops) + 0.2));
+    // At the foot of the page the last station is on, even when it is too short to reach the top (BOOKINGS, Axel 02.12).
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const now = atEnd ? stations.length - 1 : Math.min(stations.length - 1, Math.floor(stationProgress(scrollY + 2, tops) + 0.2));
     if (now === on) return;
     const first = on === -1;
     on = now;
