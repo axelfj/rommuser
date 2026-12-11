@@ -104,7 +104,7 @@ describe('rommuser.com', () => {
     expect(connect).toContain('https://script.googleusercontent.com');
   });
 
-  it('Just Groove ya salió (11.12.2026, Decypher): ESCUCHAR con sus plataformas y el visualizer, el más nuevo en rojo', () => {
+  it('Just Groove ya salió (11.12.2026, Decypher Digital): ESCUCHAR con sus plataformas y el visualizer, el más nuevo en rojo', () => {
     const row = read('index.html').match(/<button\s+class="track music-choice"\s+data-track="JUST GROOVE"[^>]*>.*?<\/button>/s)?.[0];
     expect(row).toContain('data-video="https://www.youtube.com/watch?v=FqLTUEdSlsI"');
     for (const key of ['spotify', 'apple', 'youtube', 'soundcloud', 'amazon', 'tidal', 'beatport']) expect(row).toContain(`data-${key}="https://`);
@@ -112,7 +112,7 @@ describe('rommuser.com', () => {
     expect(row).toContain('<time class="release-date latest-release" datetime="2026-12-11">11.12.2026</time>');
     expect(row).not.toContain('data-release');
     expect(read('index.html').match(/latest-release/g)).toHaveLength(1);
-    expect(read('en/index.html')).toContain('<strong>JUST GROOVE</strong><small>DECYPHER</small>');
+    expect(read('en/index.html')).toContain('<strong>JUST GROOVE</strong><small>DECYPHER DIGITAL</small>');
   });
 
   it('el correo de bookings llega con los datos que hace falta para cotizar, en cada idioma', () => {
@@ -194,20 +194,20 @@ describe('rommuser.com', () => {
 
   it('acredita los sellos de FIRMADO EN, con LVLD Music en lugar de LFTD Global', () => {
     const html = read('index.html');
-    for (const label of ['HouseYouNite', 'DENAR RCRDS', 'LVLD Music', 'Electric Eden', 'Late Hours', 'Jendex Records', 'Decypher']) expect(html).toContain(label);
+    for (const label of ['HouseYouNite', 'DENAR RCRDS', 'LVLD Music', 'Electric Eden', 'Late Hours', 'Jendex Records', 'Decypher Digital']) expect(html).toContain(label);
     expect(html).not.toContain('LFTD');
   });
 
   it('ordena FIRMADO EN / SIGNED TO de mayor a menor renombre, igual en español, inglés y /estudio', () => {
-    const order = ['Decypher', 'DENAR RCRDS', 'Electric Eden', 'HouseYouNite', 'LVLD Music', 'House Of Boogie', 'Jendex Records', 'Late Hours'];
+    const order = ['Decypher Digital', 'DENAR RCRDS', 'Electric Eden', 'HouseYouNite', 'LVLD Music', 'House Of Boogie', 'Jendex Records', 'Late Hours'];
     for (const page of ['index.html', 'es/index.html', 'en/index.html']) {
       const labels = read(page).match(/<ul class="label-list">.*?<\/ul>/s)[0];
       const names = [...labels.matchAll(/<\/svg> ([^<]+)<\/li>/g)].map((m) => m[1]);
       expect(names).toEqual(order);
-      expect(labels).toMatch(/aria-label="Australia"[^]*?<\/svg> Decypher<\/li>/);
+      expect(labels).toMatch(/aria-label="Australia"[^]*?<\/svg> Decypher Digital<\/li>/);
     }
     for (const page of ['estudio/index.html', 'en/studio/index.html']) {
-      expect(read(page)).toContain('Decypher · DENAR RCRDS · Electric Eden · HouseYouNite · LVLD Music · House Of Boogie · Jendex Records · Late Hours');
+      expect(read(page)).toContain('Decypher Digital · DENAR RCRDS · Electric Eden · HouseYouNite · LVLD Music · House Of Boogie · Jendex Records · Late Hours');
     }
   });
 });
