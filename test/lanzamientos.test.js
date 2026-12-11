@@ -26,7 +26,8 @@ it('reveals Pieces on 11/11 in the formatted page: a listen button with its Soun
       expect(card).toContain('data-soundcloud="https://on.soundcloud.com/zYPBqwIx9xIhiN3U4Z"');
       expect(card).toContain('<strong>PIECES</strong>');
       expect(card).toMatch(/<span class="track-type">(ESCUCHAR|LISTEN)<\/span>/);
-      expect(card).toContain('latest-release');
+      // Pieces is no longer the newest (Just Groove 11/12 is), so only check that one release stays highlighted.
+      expect(html.match(/ latest-release"/g)).toHaveLength(1);
       expect(html).not.toMatch(/data-release="2026-11-11"/);
     }
   } finally {
