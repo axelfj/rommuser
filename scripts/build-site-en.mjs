@@ -20,7 +20,7 @@ export const PAGES = [
   },
   {
     es: 'estudio/index.html', en: 'en/studio/index.html', esPath: '/estudio/', enPath: '/en/studio/',
-    description: 'House and techno mixing and mastering by ROMMUSER, a Costa Rican DJ and producer signed to Decypher Digital, DENAR RCRDS and Electric Eden. Mixing USD 250, mixing and mastering USD 300, mastering USD 70 and ghost production on request.',
+    description: 'House and techno mixing and mastering by ROMMUSER, a Costa Rican DJ and producer signed to Decypher, DENAR RCRDS and Electric Eden. Mixing USD 250, mixing and mastering USD 300, mastering USD 70 and ghost production on request.',
     ogTitle: 'ROMMUSER Studio | Mixing, mastering and ghost production',
     ogDescription: 'Mixing USD 250, mixing and mastering USD 300, mastering USD 70 and ghost production for house and techno.',
     ogImageAlt: 'ROMMUSER, DJ and producer from Costa Rica',
