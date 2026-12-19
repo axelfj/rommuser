@@ -6,3 +6,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=86400
+
+# Free downloads (/descarga/<track>/): the MP3 saves instead of playing in the browser.
+/assets/descargas/*.mp3
+  Content-Disposition: attachment

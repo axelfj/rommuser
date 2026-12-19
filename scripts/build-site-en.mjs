@@ -34,6 +34,14 @@ export const PAGES = [
     ogImageAlt: 'ROMMUSER, DJ and producer from Costa Rica',
     ld: [],
   },
+  {
+    es: 'descarga/addicted/index.html', en: 'en/download/addicted/index.html', esPath: '/descarga/addicted/', enPath: '/en/download/addicted/',
+    description: 'Free download: Addicted (ROMMUSER Remix) by Larry Latenight. Leave your e-mail and the MP3 is yours.',
+    ogTitle: 'Addicted (ROMMUSER Remix) · Free download',
+    ogDescription: 'Free download: Addicted (ROMMUSER Remix) by Larry Latenight. Leave your e-mail and the MP3 is yours.',
+    ogImageAlt: 'Addicted (ROMMUSER Remix) cover',
+    ld: [],
+  },
 ];
 
 export const readDictionary = () => JSON.parse(readFileSync(join(siteDir, 'i18n', 'en.json'), 'utf8'));

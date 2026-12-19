@@ -1,0 +1,79 @@
+/* Free download pages (/descarga/<track>/): cover, title, e-mail form, then the file. */
+
+.download {
+  min-height: calc(100vh - 94px - 120px);
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.download-cover {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.download-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 520px;
+}
+
+.download h1 {
+  font-size: clamp(44px, 8vw, 112px);
+  line-height: .95;
+  overflow-wrap: anywhere;
+}
+
+.download-credit {
+  font: 700 12px/1.5 var(--font-body);
+  letter-spacing: .14em;
+}
+
+.download-copy {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.download-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.download-form input[type=email] {
+  padding: 14px 16px;
+}
+
+.download-note {
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: .7;
+}
+
+.download-ready {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.download-follow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+@media (max-width: 760px) {
+  .download {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding-top: 24px;
+  }
+
+  .download-cover {
+    max-width: 420px;
+  }
+}
