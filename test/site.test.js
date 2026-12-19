@@ -115,6 +115,16 @@ describe('rommuser.com', () => {
     expect(read('en/index.html')).toContain('<strong>JUST GROOVE</strong><small>DECYPHER</small>');
   });
 
+  it('suma el remix de Addicted (Larry Latenight) como descarga gratis, primero en REMIXES', () => {
+    const panel = read('index.html').match(/<div id="remixes"[^>]*>.*?<\/div>\s*<\/div>/s)[0];
+    const row = panel.match(/<button[^>]*data-track="ADDICTED \(ROMMUSER REMIX\)"[^>]*>.*?<\/button>/s)?.[0];
+    expect(row).toContain('data-soundcloud="https://soundcloud.com/rommuser/larry-latenight-addicted"');
+    expect(row).toContain('data-youtube="https://www.youtube.com/watch?v=vMCObUbnnrI"');
+    expect(row).toContain('<span class="track-n">01</span>');
+    expect(row).toContain('<small>LARRY LATENIGHT · DESCARGA GRATIS</small>');
+    expect(read('en/index.html')).toContain('<small>LARRY LATENIGHT · FREE DOWNLOAD</small>');
+  });
+
   it('el correo de bookings llega con los datos que hace falta para cotizar, en cada idioma', () => {
     const es = decodeURIComponent(read('index.html').match(/href="mailto:bookings@rommuser\.com\?([^"]+)"/)[1]);
     const en = decodeURIComponent(read('en/index.html').match(/href="mailto:bookings@rommuser\.com\?([^"]+)"/)[1]);
