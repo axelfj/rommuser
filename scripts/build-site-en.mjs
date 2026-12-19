@@ -42,6 +42,22 @@ export const PAGES = [
     ogImageAlt: 'Addicted (ROMMUSER Remix) cover',
     ld: [],
   },
+  {
+    es: 'descarga/mirage/index.html', en: 'en/download/mirage/index.html', esPath: '/descarga/mirage/', enPath: '/en/download/mirage/',
+    description: 'Free download: Mirage (ROMMUSER Remix) by MPH & Skrillex. Leave your e-mail and the track is yours.',
+    ogTitle: 'Mirage (ROMMUSER Remix) · Free download',
+    ogDescription: 'Free download: Mirage (ROMMUSER Remix) by MPH & Skrillex. Leave your e-mail and the track is yours.',
+    ogImageAlt: 'Mirage (ROMMUSER Remix) cover',
+    ld: [],
+  },
+  {
+    es: 'descarga/faded/index.html', en: 'en/download/faded/index.html', esPath: '/descarga/faded/', enPath: '/en/download/faded/',
+    description: 'Free download: Faded (ROMMUSER Remix) by ZHU. Leave your e-mail and the track is yours.',
+    ogTitle: 'Faded (ROMMUSER Remix) · Free download',
+    ogDescription: 'Free download: Faded (ROMMUSER Remix) by ZHU. Leave your e-mail and the track is yours.',
+    ogImageAlt: 'Faded (ROMMUSER Remix) cover',
+    ld: [],
+  },
 ];
 
 export const readDictionary = () => JSON.parse(readFileSync(join(siteDir, 'i18n', 'en.json'), 'utf8'));
