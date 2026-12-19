@@ -1,4 +1,5 @@
-// Free download pages (/descarga/<track>/): the visitor leaves an e-mail and gets the file, with no follow gate.
+// Free download pages (/descarga/<track>/): the visitor leaves an e-mail and gets the track's public Drive folder
+// (MP3 + WAV; no audio is hosted on the site), with no follow gate.
 // The e-mail goes to the same Apps Script as the Golden Circle (integraciones/fans-sheet.gs), so it lands in the
 // "FANS DE ROMMUSER" sheet with Origen "rommuser.com · <data-source>" and gets the welcome e-mail. Behind the same
 // Turnstile check. Once a browser has sent an e-mail, every free download page opens straight on the file.

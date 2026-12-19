@@ -36,9 +36,9 @@ export const PAGES = [
   },
   {
     es: 'descarga/addicted/index.html', en: 'en/download/addicted/index.html', esPath: '/descarga/addicted/', enPath: '/en/download/addicted/',
-    description: 'Free download: Addicted (ROMMUSER Remix) by Larry Latenight. Leave your e-mail and the MP3 is yours.',
+    description: 'Free download: Addicted (ROMMUSER Remix) by Larry Latenight. Leave your e-mail and the track is yours.',
     ogTitle: 'Addicted (ROMMUSER Remix) · Free download',
-    ogDescription: 'Free download: Addicted (ROMMUSER Remix) by Larry Latenight. Leave your e-mail and the MP3 is yours.',
+    ogDescription: 'Free download: Addicted (ROMMUSER Remix) by Larry Latenight. Leave your e-mail and the track is yours.',
     ogImageAlt: 'Addicted (ROMMUSER Remix) cover',
     ld: [],
   },
