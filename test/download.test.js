@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 
 const read = (path) => readFileSync(new URL(`../site/${path}`, import.meta.url), 'utf8');
 
-it('la descarga gratis de Addicted pide el correo a la misma hoja del Golden Circle y abre la carpeta de Drive del track (MP3 + WAV), sin audio en el sitio ni seguir a nadie', () => {
+it('la descarga gratis de Addicted pide el correo a la misma hoja del Golden Circle y abre la carpeta de Drive del track (WAV), sin audio en el sitio ni seguir a nadie', () => {
   const page = read('descarga/addicted/index.html');
   const home = read('index.html');
   const endpoint = home.match(/class="fan-form"\s+data-endpoint="([^"]+)"/)[1];
