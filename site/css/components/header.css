@@ -43,6 +43,12 @@ header {
   height: 58px;
 }
 
+/* The full name, flat: the two Rs of the logo around OMMUSE. */
+.brand .brand-name {
+  width: 132px;
+  height: auto;
+}
+
 nav {
   display: flex;
   gap: 32px;

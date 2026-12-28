@@ -99,7 +99,7 @@ export function initArtistSystem(player) {
   };
   if (newest && !capture) remember();
   const logo = new Image();
-  logo.src = '/assets/rr-light.svg';
+  logo.src = '/assets/logo-light.svg';
   logo.addEventListener('load', paint);
   let w = 0,
     h = 0,

@@ -19,7 +19,7 @@ próximo `npm run site` (o `npm run tokens`) borra lo que les cambies.
 | Quiero cambiar | Edito | Después |
 |---|---|---|
 | Un texto de la portada | `site/index.html` | `npm run site` |
-| Un texto de /estudio, /tienda, /marca o la página 404 | `site/estudio/index.html`, `site/tienda/index.html`, `site/marca/index.html`, `site/404.html` | `npm run site` |
+| Un texto de /estudio, /tienda o la página 404 | `site/estudio/index.html`, `site/tienda/index.html`, `site/404.html` | `npm run site` |
 | La traducción al inglés de un texto | `site/i18n/en.json` (texto en español → texto en inglés) | `npm run site` |
 | La descripción en inglés para Google y redes | `PAGES` en `scripts/build-site-en.mjs` | `npm run site` |
 | Colores, letra, tamaños, espacios, grano | `tokens/rommuser.tokens.json` ([estilos.md](estilos.md)) | `npm run tokens` y `npm run site` |
@@ -70,14 +70,14 @@ movimiento; una prueba falla si aparece en otro lado.
 | `components/fans.css` | Golden Circle |
 | `components/contact.css` | BOOKINGS: correos y press kit |
 | `components/footer.css` | Pie de página |
-| `pages/store.css`, `pages/studio.css`, `pages/brand.css` | /tienda, /estudio y /marca |
+| `pages/store.css`, `pages/studio.css` | /tienda y /estudio |
 
 Los colores no se escriben sueltos: se usan las variables de `tokens.css` (`var(--red)`, `var(--bone)`…). Una prueba
 falla si un archivo CSS vuelve a definir los colores o las fuentes de la marca.
 
 ## JavaScript: un archivo por función
 
-`site/js/pages/` dice qué carga cada página (`home.js`, `studio.js`, `store.js`, `brand.js`). Cada archivo de `site/js/` hace
+`site/js/pages/` dice qué carga cada página (`home.js`, `studio.js`, `store.js`). Cada archivo de `site/js/` hace
 una cosa: `menu.js`, `music-tabs.js`, `listen-dialog.js`, `release-day.js`, `shows.js`, `dates-band.js`,
 `player.js`, `artist-system.js`, `fan-form.js`, `studio-form.js`, `studio-motion.js`, `header-shrink.js`,
 `footer-year.js`, `language-link.js`. Lo que comparten está en `site/js/lib/`:

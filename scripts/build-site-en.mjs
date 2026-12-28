@@ -34,14 +34,6 @@ export const PAGES = [
     ogImageAlt: 'ROMMUSER, DJ and producer from Costa Rica',
     ld: [],
   },
-  {
-    es: 'marca/index.html', en: 'en/brand/index.html', esPath: '/marca/', enPath: '/en/brand/',
-    description: 'The ROMMUSER identity for 2027: the logo made of light threads, the name, the colours by genre, the covers and Rommuser Radio.',
-    ogTitle: 'The brand | ROMMUSER',
-    ogDescription: 'The logo made of light threads, the name, the colours by genre, the covers and Rommuser Radio.',
-    ogImageAlt: 'ROMMUSER, DJ and producer from Costa Rica',
-    ld: [],
-  },
 ];
 
 export const readDictionary = () => JSON.parse(readFileSync(join(siteDir, 'i18n', 'en.json'), 'utf8'));

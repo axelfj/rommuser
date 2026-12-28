@@ -137,7 +137,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/assets/rr-light.svg") center/30% no-repeat;
+  background: url("/assets/logo-light.svg") center/30% no-repeat;
   opacity: .2;
 }
 

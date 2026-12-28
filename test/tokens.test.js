@@ -25,11 +25,11 @@ describe('tokens de marca', () => {
 
   it.each(['index.html', 'plugins/index.html'])('studio.rommuser.com/%s muestra el mismo RR que rommuser.com y el mismo color de barra', (path) => {
     const html = read(path);
-    expect(html).toContain('src="/site/assets/rr-light.svg"');
+    expect(html).toContain('src="/site/assets/logo-light.svg"');
     expect(html).toContain('<meta name="theme-color" content="#121212" />');
   });
 
-  const SITE_PAGES = ['index.html', 'es/index.html', 'en/index.html', 'estudio/index.html', 'en/studio/index.html', 'tienda/index.html', 'en/store/index.html', 'marca/index.html', 'en/brand/index.html', '404.html'];
+  const SITE_PAGES = ['index.html', 'es/index.html', 'en/index.html', 'estudio/index.html', 'en/studio/index.html', 'tienda/index.html', 'en/store/index.html', '404.html'];
 
   it.each(SITE_PAGES)('rommuser.com/%s carga una sola hoja con los tokens primero (build/site.css)', (path) => {
     const html = read('site/' + path);

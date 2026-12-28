@@ -108,7 +108,7 @@ dialog h2 {
 
 .artist-home .listen-art[data-cover] {
   aspect-ratio: 16/10;
-  background: #000 url("/assets/rr-light.svg") center 42%/72px no-repeat;
+  background: #000 url("/assets/logo-light.svg") center 42%/72px no-repeat;
 }
 
 .artist-home .listen-art[data-cover]::before {

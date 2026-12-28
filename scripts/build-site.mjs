@@ -4,7 +4,7 @@
 //   site/css/site.css and the files it imports   →  site/build/site.css    (every page)
 //   site/css/studio.css and the files it imports →  site/build/studio.css  (/estudio only)
 //   site/js/pages/<page>.js and what it imports  →  site/build/<page>.js
-//   site/index.html, estudio/, tienda/, marca/ + i18n/en.json → site/en/…, site/es/index.html (scripts/build-site-en.mjs)
+//   site/index.html, estudio/, tienda/ + i18n/en.json → site/en/…, site/es/index.html (scripts/build-site-en.mjs)
 //
 // test/site.test.js fails when a generated file is out of date, so a forgotten build never reaches main.
 import * as esbuild from 'esbuild';
@@ -21,7 +21,6 @@ export const BUNDLES = [
   { from: 'js/pages/home.js', to: 'build/home.js' },
   { from: 'js/pages/studio.js', to: 'build/studio.js' },
   { from: 'js/pages/store.js', to: 'build/store.js' },
-  { from: 'js/pages/brand.js', to: 'build/brand.js' },
 ];
 
 const HEADER = (from) => `/* Generado desde site/${from} por scripts/build-site.mjs. No editar a mano: npm run site */\n`;
