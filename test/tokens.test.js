@@ -29,7 +29,7 @@ describe('tokens de marca', () => {
     expect(html).toContain('<meta name="theme-color" content="#121212" />');
   });
 
-  const SITE_PAGES = ['index.html', 'es/index.html', 'en/index.html', 'estudio/index.html', 'en/studio/index.html', 'tienda/index.html', 'en/store/index.html', '404.html'];
+  const SITE_PAGES = ['index.html', 'es/index.html', 'en/index.html', 'estudio/index.html', 'en/studio/index.html', 'tienda/index.html', 'en/store/index.html', 'marca/index.html', 'en/brand/index.html', '404.html'];
 
   it.each(SITE_PAGES)('rommuser.com/%s carga una sola hoja con los tokens primero (build/site.css)', (path) => {
     const html = read('site/' + path);

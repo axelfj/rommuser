@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const PAGES = ['site/index.html', 'site/estudio/index.html', 'site/tienda/index.html', 'site/404.html', 'site/en/index.html', 'site/en/studio/index.html', 'site/en/store/index.html', 'site/es/index.html'];
+const PAGES = ['site/index.html', 'site/estudio/index.html', 'site/tienda/index.html', 'site/404.html', 'site/en/index.html', 'site/en/studio/index.html', 'site/en/store/index.html', 'site/marca/index.html', 'site/en/brand/index.html', 'site/es/index.html'];
 
 describe('las tipografías de la marca se sirven desde rommuser.com', () => {
   it('ninguna página las pide a Google Fonts y todas precargan League Spartan y Poppins', () => {
