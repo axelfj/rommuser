@@ -93,7 +93,7 @@ header nav {
 
 nav a[aria-current=page] {
   text-decoration: underline;
-  text-decoration-color: var(--red);
+  text-decoration-color: var(--bone);
   text-underline-offset: 8px;
 }
 

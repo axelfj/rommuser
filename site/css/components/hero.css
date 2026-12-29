@@ -72,7 +72,7 @@
   mask-image: radial-gradient(closest-side,black 45%,transparent 98%);
 }
 
-/* The lens: the real photo, round, in black and white with fine scan lines and a red rim. */
+/* The lens: the real photo, round, in black and white inside a rim of polished lacquer. */
 .artist-home .hero .portrait {
   grid-area: lens;
   justify-self: center;
@@ -91,17 +91,16 @@
   border-radius: 50%;
   object-fit: cover;
   object-position: 60% 22%;
-  filter: grayscale(1) contrast(1.2) brightness(.7);
-  box-shadow: 0 0 0 1px var(--red),0 0 70px -8px rgba(200,29,37,.7);
+  filter: grayscale(1) contrast(1.15) brightness(.82);
 }
 
-.artist-home .hero .portrait::after {
+.artist-home .hero .portrait::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -11px;
   border-radius: 50%;
-  background: repeating-linear-gradient(180deg,transparent 0 3px,color-mix(in srgb,var(--night) 32%,transparent) 3px 5px);
-  pointer-events: none;
+  background: var(--laca-ring);
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.9);
 }
 
 .artist-home .hero-copy>.eyebrow.red {
@@ -117,8 +116,10 @@
 }
 
 .artist-home .hero h2 span {
-  color: var(--red);
-  text-shadow: 0 0 22px rgba(200,29,37,.6);
+  background: var(--laca-ink) 0 0/220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .artist-home .hero-line {
@@ -193,7 +194,7 @@
     max-width: 360px;
   }
 
-  /* Beside the lens the card stacks: cover, then name and label, then the red PLAY HERE under them. */
+  /* Beside the lens the card stacks: cover, then name and label, then PLAY HERE under them. */
   .artist-home .hero .hero-release-play {
     display: grid;
     grid-template-columns: 84px minmax(0,1fr);
@@ -231,7 +232,7 @@
   }
 }
 
-/* AHORA EN EL AIRE (js/hero-release.js): cover, name and a red PLAY HERE; a tap swaps it for the video. */
+/* AHORA EN EL AIRE (js/hero-release.js): cover, name and PLAY HERE; a tap swaps it for the video. */
 .hero-release {
   width: 100%;
   max-width: 520px;
@@ -284,10 +285,11 @@
 .hero-release-cta {
   flex: none;
   padding: 9px 12px 8px;
-  background: var(--red);
+  background: var(--bone);
   font: 700 12px/1 var(--font-display);
   letter-spacing: .1em;
   white-space: nowrap;
+  color: var(--night);
 }
 
 .hero-release-play:hover .hero-release-cta {

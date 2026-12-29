@@ -146,14 +146,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.05);
   transition: transform .5s ease,filter .4s ease;
-}
-
-/* The wall rests in black and white, like the rest of the page; a cover takes its colour back under the pointer
-   and while it plays. */
-.artist-home .music .tracks .track.is-current .track-cover img {
-  filter: none;
 }
 
 /* A mixtape without its own artwork gets a cover in the style of the catalog covers: its name and ROMMUSER over
@@ -236,7 +229,7 @@
 }
 
 .artist-home .music .tracks .track.is-current .track-cover {
-  box-shadow: inset 0 0 0 2px var(--red);
+  box-shadow: inset 0 0 0 2px var(--bone);
 }
 
 .artist-home .music .tracks .track.is-playing .track-cover::after {
@@ -246,7 +239,7 @@
   right: 0;
   bottom: 0;
   height: 3px;
-  background: var(--red);
+  background: var(--bone);
 }
 
 /* Connected category tabs with a shared baseline and selected underline. */
@@ -275,7 +268,7 @@
 }
 
 .artist-home .music-tabs button[aria-selected="true"] {
-  border-bottom-color: var(--red);
+  border-bottom-color: var(--bone);
   background: transparent;
   color: var(--bone);
   box-shadow: none;
@@ -287,7 +280,7 @@
 }
 
 .artist-home .tracks .track.is-current .track-type {
-  color: var(--red);
+  color: var(--bone);
 }
 
 .artist-home .tracks .track.is-playing:not(.presave) .track-type::before {
@@ -317,7 +310,7 @@
     box-shadow: none;
     color: var(--bone);
     text-decoration: underline;
-    text-decoration-color: var(--red);
+    text-decoration-color: var(--bone);
     text-underline-offset: 5px;
   }
 

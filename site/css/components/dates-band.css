@@ -1,7 +1,7 @@
-/* The red band under the hero with the next releases and shows (js/dates-band.js fills it from the MÚSICA rows and
-   the next-show card). It reads like the scale of a radio dial: one red strip edge to edge, a fine tick scale along
+/* The light band under the hero with the next releases and shows (js/dates-band.js fills it from the MÚSICA rows and
+   the next-show card). It reads like the scale of a radio dial: one Hueso strip edge to edge, a fine tick scale along
    its foot, PRÓXIMAS FECHAS in Noche ink with an on-air light, and each date as a station: the day big in Noche,
-   the name in Hueso, what it is underneath. It stands still; only a date that is today pulses. */
+   the name and what it is underneath. It stands still; only a date that is today pulses. */
 
 .artist-home .dates-band {
   position: relative;
@@ -13,8 +13,8 @@
   background:
     linear-gradient(90deg,var(--night) 1px,transparent 1px) 0 100%/48px 12px repeat-x,
     linear-gradient(90deg,color-mix(in srgb,var(--night) 55%,transparent) 1px,transparent 1px) 0 100%/8px 6px repeat-x,
-    var(--red);
-  color: var(--bone);
+    var(--bone);
+  color: var(--night);
 }
 
 .artist-home .dates-label {
@@ -59,7 +59,7 @@
   letter-spacing: .03em;
   white-space: nowrap;
   text-transform: uppercase;
-  color: var(--bone);
+  color: var(--night);
   text-decoration: none;
 }
 
@@ -92,7 +92,7 @@
   height: 7px;
   margin-right: 7px;
   border-radius: 50%;
-  background: var(--bone);
+  background: var(--night);
   vertical-align: 1px;
   animation: show-signal 1.6s ease-in-out infinite;
 }
@@ -102,7 +102,7 @@
 }
 
 .artist-home .dates-item:focus-visible {
-  outline: 2px solid var(--bone);
+  outline: 2px solid var(--night);
   outline-offset: -4px;
 }
 

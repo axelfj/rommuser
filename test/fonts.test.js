@@ -9,7 +9,7 @@ describe('las tipografías de la marca se sirven desde rommuser.com', () => {
     for (const page of PAGES) {
       const html = read(page);
       expect(html, page).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
-      for (const file of ['league-spartan-latin-700-normal', 'poppins-latin-400-normal', 'poppins-latin-700-normal'])
+      for (const file of ['league-spartan-original-700', 'poppins-latin-400-normal', 'poppins-latin-700-normal'])
         expect(html, page).toContain(`<link rel="preload" href="/assets/fonts/${file}.woff2" as="font" type="font/woff2" crossorigin>`);
     }
   });

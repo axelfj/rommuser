@@ -4,8 +4,8 @@
    selectors here win. */
 
 .artist-home {
-  --glow: 0 0 16px rgba(200,29,37,.7);
-  --glow-soft: 0 0 8px rgba(200,29,37,.35);
+  --glow: 0 0 16px rgba(235,232,226,.7);
+  --glow-soft: 0 0 8px rgba(235,232,226,.35);
 }
 
 .artist-home .section-heading h2 {
@@ -85,7 +85,7 @@
   letter-spacing: .14em;
 }
 
-/* A new release comes in as a scan: the picture draws from top to bottom under one thin red line, and its name,
+/* A new release comes in as a scan: the picture draws from top to bottom under one thin line of light, and its name,
    label and links land while the line crosses it. */
 .motion .artist-home .music .deck-cover.swap > * {
   animation: deck-scan .38s cubic-bezier(.45,0,.55,1) both;
@@ -99,8 +99,8 @@
   right: 0;
   top: 0;
   height: 2px;
-  background: var(--red);
-  box-shadow: 0 0 12px 1px color-mix(in srgb,var(--red) 70%,transparent);
+  background: var(--bone);
+  box-shadow: 0 0 12px 1px color-mix(in srgb,var(--bone) 70%,transparent);
   opacity: 0;
   pointer-events: none;
   animation: deck-scanline .38s cubic-bezier(.45,0,.55,1) both;
@@ -131,7 +131,7 @@
 }
 
 .artist-home .music .deck-freq {
-  color: var(--red);
+  color: var(--bone);
 }
 
 .artist-home .music .deck-title {
@@ -184,8 +184,8 @@
 
 .artist-home .music .deck-links a:hover,
 .artist-home .music .deck-links a:focus-visible {
-  border-color: var(--red);
-  background: rgba(200,29,37,.12);
+  border-color: var(--bone);
+  background: rgba(235,232,226,.12);
 }
 
 .artist-home .music .deck-actions {
@@ -203,8 +203,8 @@
   padding: 0 20px;
   border: 0;
   border-radius: var(--control-radius);
-  background: var(--red);
-  color: var(--bone);
+  background: var(--bone);
+  color: var(--night);
   font: 700 11px/1 var(--font-display);
   letter-spacing: .14em;
   text-decoration: none;
@@ -326,7 +326,7 @@
 }
 
 .artist-home .music .has-deck .tracks .track.is-tuned .track-n {
-  color: var(--red);
+  color: var(--bone);
 }
 
 .artist-home .music .has-deck .tracks .track.is-tuned .track-cover img {
@@ -423,7 +423,7 @@
 
 .artist-home .live .next-label {
   grid-area: label;
-  color: var(--red);
+  color: var(--bone);
   text-shadow: var(--glow-soft);
 }
 
@@ -473,7 +473,7 @@
 }
 
 .artist-home .live .next-show.is-tonight .next-count {
-  color: var(--red);
+  color: var(--bone);
   text-shadow: var(--glow);
 }
 
@@ -561,7 +561,7 @@
   gap: 8px;
   height: auto;
   margin: 0;
-  color: var(--red);
+  color: var(--bone);
   font: 700 10px/1 var(--font-display);
   letter-spacing: .16em;
   white-space: nowrap;
@@ -638,7 +638,7 @@
 }
 
 .artist-home .contact .contact-entry:first-child h3 {
-  color: var(--red);
+  color: var(--bone);
 }
 
 .artist-home .contact .contact-entry:first-child .contact-direct-links a {
@@ -651,7 +651,7 @@
 
 @media (hover: hover) {
   .artist-home .contact .contact-entry:first-child .contact-direct-links a:hover {
-    color: var(--red);
+    color: var(--bone);
     text-shadow: var(--glow);
   }
 }
@@ -668,7 +668,7 @@
   margin: 4px 0 0;
   font: 700 10px/1.4 var(--font-display);
   letter-spacing: .16em;
-  color: var(--red);
+  color: var(--bone);
 }
 
 

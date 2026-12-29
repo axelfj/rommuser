@@ -5,8 +5,8 @@
 // pass comes in from a random side and the core's gravity bends it. The newest release is caught by that gravity the
 // first time each visitor sees it: it comes in from outside the frame as a comet, spirals in and settles on the
 // innermost orbit (once per release and visitor, remembered in localStorage).
-// Everything is read from the MÚSICA cards, so nothing here is typed twice. It always moves (Axel's call, like the red
-// band), at full speed on every device. Colours come from the brand tokens (--bone, --red).
+// Everything is read from the MÚSICA cards, so nothing here is typed twice. It always moves (Axel's call, like the dates
+// band), at full speed on every device. Colours come from the brand tokens (--bone) and pure light.
 import { shortDate, todayInCostaRica } from './lib/dates.js';
 import { tr } from './lib/i18n.js';
 
@@ -19,7 +19,7 @@ export function initArtistSystem(player) {
   const today = todayInCostaRica();
   const tokens = getComputedStyle(document.documentElement);
   const BONE = tokens.getPropertyValue('--bone').trim();
-  const RED = tokens.getPropertyValue('--red').trim();
+  const LIGHT = '#ffffff';
   const BEAT = 60 / 124; // one beat at 124 BPM, in seconds
   const golden = Math.PI * (3 - Math.sqrt(5));
   const bodies = rows
@@ -159,7 +159,7 @@ export function initArtistSystem(player) {
     ctx.fill();
     if (ring) {
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = RED;
+      ctx.strokeStyle = LIGHT;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(x, y, r + 5, 0, Math.PI * 2);
@@ -288,7 +288,7 @@ export function initArtistSystem(player) {
     });
     const last = spine[spine.length - 1],
       fade = ctx.createLinearGradient(b.x, b.y, last.x, last.y);
-    fade.addColorStop(0, next ? 'rgba(200,29,37,.7)' : 'rgba(235,232,226,.55)');
+    fade.addColorStop(0, next ? 'rgba(255,255,255,.85)' : 'rgba(235,232,226,.55)');
     fade.addColorStop(1, 'rgba(235,232,226,0)');
     ctx.globalAlpha = 1;
     ctx.fillStyle = fade;
@@ -311,7 +311,7 @@ export function initArtistSystem(player) {
     sphere(b.x, b.y, g.mobile ? 4 : 5, 1, false);
     if (next) {
       ctx.globalAlpha = 0.9;
-      ctx.strokeStyle = RED;
+      ctx.strokeStyle = LIGHT;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.arc(b.x, b.y, (g.mobile ? 4 : 5) + 4, 0, Math.PI * 2);
@@ -349,22 +349,22 @@ export function initArtistSystem(player) {
       if (!last || Math.hypot(last.x - b.x, last.y - b.y) > 2) capture.trail.push({ x: b.x, y: b.y });
       if (capture.trail.length > 70) capture.trail.shift();
     } else capture.trail.shift();
-    // The tail it leaves on the way in, red near the planet and fading out behind it.
+    // The tail it leaves on the way in, brightest near the planet and fading out behind it.
     const trail = capture.trail;
     for (let k = 1; k < trail.length; k++) {
       const f = k / trail.length;
       ctx.globalAlpha = 0.6 * f * f;
-      ctx.strokeStyle = f > 0.7 ? RED : BONE;
+      ctx.strokeStyle = f > 0.7 ? LIGHT : BONE;
       ctx.lineWidth = 0.5 + f * 2.5;
       ctx.beginPath();
       ctx.moveTo(trail[k - 1].x, trail[k - 1].y);
       ctx.lineTo(trail[k].x, trail[k].y);
       ctx.stroke();
     }
-    // Once it settles, one red ring spreads from the planet and fades.
+    // Once it settles, one ring of light spreads from the planet and fades.
     if (capture.ring > 0) {
       ctx.globalAlpha = capture.ring * 0.8;
-      ctx.strokeStyle = RED;
+      ctx.strokeStyle = LIGHT;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.arc(b.x, b.y, (g.mobile ? 7 : 9) + (1 - capture.ring) * 34, 0, Math.PI * 2);
@@ -408,7 +408,7 @@ export function initArtistSystem(player) {
       const r = orbitRadius(g, i),
         lit = b === hover || b === current;
       ctx.globalAlpha = lit ? 0.6 : 0.16;
-      ctx.strokeStyle = lit && b === current ? RED : BONE;
+      ctx.strokeStyle = lit && b === current ? LIGHT : BONE;
       ctx.beginPath();
       ctx.ellipse(g.cx, g.cy, r, (r * g.ry) / g.rx, 0, 0, Math.PI * 2);
       ctx.stroke();
@@ -430,7 +430,7 @@ export function initArtistSystem(player) {
     const core = (g.mobile ? 40 : 56) * (1 + pulse * 0.07);
     [1.55, 2.2].forEach((m, i) => {
       ctx.globalAlpha = (playing ? 0.34 : 0.16) * (1 - i * 0.4) + pulse * 0.25;
-      ctx.strokeStyle = playing ? RED : BONE;
+      ctx.strokeStyle = playing ? LIGHT : BONE;
       ctx.beginPath();
       ctx.ellipse(g.cx, g.cy, core * m * 0.5, core * m * 0.5 * (g.ry / g.rx) * 1.6, 0, 0, Math.PI * 2);
       ctx.stroke();
@@ -474,7 +474,7 @@ export function initArtistSystem(player) {
       ctx.translate(s.x + s.vx * s.age, s.y + s.vy * s.age - k * k * 30);
       ctx.rotate(s.spin * s.age);
       ctx.globalAlpha = (1 - k) * 0.75;
-      ctx.fillStyle = s.red ? RED : BONE;
+      ctx.fillStyle = s.red ? LIGHT : BONE;
       ctx.strokeStyle = ctx.fillStyle;
       note(s.kind);
       ctx.restore();
@@ -496,7 +496,7 @@ export function initArtistSystem(player) {
     if (!visible || document.hidden) return;
     const dt = Math.min(0.05, (stamp - (last || stamp)) / 1000);
     last = stamp;
-    // The system always moves, like the red band (Axel's call), at full speed everywhere.
+    // The system always moves, like the dates band (Axel's call), at full speed everywhere.
     const pace = 1;
     {
       t += dt * pace;

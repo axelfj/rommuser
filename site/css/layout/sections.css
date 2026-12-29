@@ -64,8 +64,8 @@
   --control-hover: rgba(235,232,226,.08);
   --control-height: 44px;
   --control-font: var(--font-display);
-  --section-space: 96px;
-  --heading-space: 48px;
+  --section-space: clamp(112px,12vw,184px);
+  --heading-space: clamp(48px,6vw,88px);
 }
 
 .artist-home .section-label>span {
@@ -124,8 +124,8 @@
   }
 
   .artist-home {
-    --section-space: 64px;
-    --heading-space: 32px;
+    --section-space: 96px;
+    --heading-space: 40px;
   }
 }
 

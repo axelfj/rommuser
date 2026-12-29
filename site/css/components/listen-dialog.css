@@ -201,7 +201,7 @@ dialog h2 {
   }
 }
 
-/* VER EL VISUALIZER: a red tab on the cover's lower edge; a tap turns the cover into the 16:9 video. */
+/* VER EL VISUALIZER: a light tab on the cover's lower edge; a tap turns the cover into the 16:9 video. */
 .artist-home .listen-video {
   position: relative;
   z-index: 1;
@@ -212,8 +212,8 @@ dialog h2 {
   min-height: 40px;
   padding: 0 16px;
   border: 0;
-  background: var(--red);
-  color: var(--bone);
+  background: var(--bone);
+  color: var(--night);
   font: 700 12px/1 var(--font-display);
   letter-spacing: .1em;
   cursor: pointer;
