@@ -1,4 +1,4 @@
-/* Free download pages (/descarga/<track>/): cover, title, e-mail form, then the file. */
+/* Free download pages (/descarga/<track>/): cover, title, e-mail form, a follow, then the file. */
 
 .download {
   min-height: calc(100vh - 94px - 120px);
@@ -53,6 +53,7 @@
   opacity: .7;
 }
 
+.download-step,
 .download-ready {
   display: flex;
   flex-direction: column;
@@ -63,7 +64,8 @@
 .download-follow {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 22px;
+  align-items: center;
+  gap: 12px 22px;
 }
 
 @media (max-width: 760px) {
