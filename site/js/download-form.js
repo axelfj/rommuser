@@ -90,7 +90,7 @@ function initEmailStep(form, done) {
   const email = form.querySelector('#fan-email');
   const status = form.querySelector('.fan-status');
   const button = form.querySelector('button[type="submit"]');
-  const challenge = createChallenge(form.querySelector('#fan-challenge'), 'free_download');
+  const challenge = createChallenge(form.querySelector('#fan-challenge'), 'fan_signup'); // the action the Apps Script accepts
   window.initDownloadChallenge = challenge.render;
   challenge.render();
   email.placeholder = email.dataset[pageLanguage() === 'en' ? 'placeholderEn' : 'placeholderEs'];
