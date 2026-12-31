@@ -34,4 +34,5 @@
 @import "components/motion.css" layer(site);
 @import "components/stations.css" layer(site);
 @import "components/laca.css" layer(site);
+@import "components/echo.css" layer(site);
 @import "pages/store.css" layer(site);

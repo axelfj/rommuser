@@ -74,11 +74,11 @@
   padding-bottom: 96px;
   border: 0;
   text-align: center;
-  background: var(--night) url("/assets/laca.webp") 50% 50%/cover no-repeat;
+  background: var(--night);
 }
 
 .artist-home .fan-strip h2 {
-  font: 700 clamp(40px,5.4vw,92px)/.92 var(--font-display);
+  font: 700 clamp(40px,4.4vw,84px)/.92 var(--font-display);
 }
 
 .artist-home .fan-strip-copy {

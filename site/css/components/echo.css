@@ -1,0 +1,175 @@
+/* The echo: a giant thread logo, lit, repeating itself outwards on flat Noche. What matters stands in its open
+   centre: the portrait, the Golden Circle form, the small logo that signs the page. Same picture as the banners.
+
+     <div class="echo" aria-hidden="true"><i></i>…×5</div>   the first <i> is the logo, the other four its echoes
+
+     --w         width of the logo          --x, --y    where its centre falls inside the box
+     --step      how much each echo grows   The echoes light up one after another, outwards, without stopping. */
+
+.echo {
+  --w: 2000px;
+  --x: 50%;
+  --y: 50%;
+  --step: .075;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.echo i {
+  --n: 0;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--w)*(1 + var(--n)*var(--step)));
+  aspect-ratio: 2200/1951;
+  transform: translate(-50%,-50%);
+  background: url("/assets/logo-threads.webp") 50% 50%/100% 100% no-repeat;
+  opacity: .84;
+}
+
+.echo i:nth-child(n+2) {
+  animation: echo 7s calc(var(--n)*.55s) ease-in-out infinite both;
+}
+
+.echo i:nth-child(2) { --n: 1; --lit: .4; }
+.echo i:nth-child(3) { --n: 2; --lit: .28; }
+.echo i:nth-child(4) { --n: 3; --lit: .19; }
+.echo i:nth-child(5) { --n: 4; --lit: .12; }
+
+@keyframes echo {
+  0%,60%,100% { opacity: calc(var(--lit)*.6); }
+  25% { opacity: calc(var(--lit)*1.5); }
+}
+
+/* The hero: low on the left, and dark again behind the name and the labels, so every word reads. */
+.artist-home .hero-echo i {
+  -webkit-mask-image: linear-gradient(100deg,rgba(0,0,0,.12) 38%,black 66%);
+  mask-image: linear-gradient(100deg,rgba(0,0,0,.12) 38%,black 66%);
+}
+
+.artist-home .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    color-mix(in srgb,var(--night) 82%,transparent) 0 12%,
+    transparent 34% 40%,
+    color-mix(in srgb,var(--night) 90%,transparent) 54%);
+}
+
+.artist-home .hero :is(.hero-top,h2,.eyebrow,.hero-line,.actions,.hero-release,.music-labels) {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 901px) {
+  .artist-home .hero::after {
+    background: linear-gradient(
+      color-mix(in srgb,var(--night) 80%,transparent) 0 22%,
+      transparent 42% 56%,
+      color-mix(in srgb,var(--night) 88%,transparent) 76%);
+  }
+}
+
+/* GOLDEN CIRCLE */
+.artist-home .fan-strip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.artist-home .fan-strip .echo {
+  --w: max(1900px,156vw);
+}
+
+.artist-home .fan-strip>:not(.echo) {
+  position: relative;
+  z-index: 1;
+}
+
+/* EN VIVO: the same logo in Noche ink, entering from the right beside the title. */
+.artist-home .live {
+  position: relative;
+  isolation: isolate;
+}
+
+.artist-home .live .echo {
+  --w: 1500px;
+  --x: 104%;
+  --y: -190px;
+  z-index: -1;
+  filter: grayscale(1) invert(1);
+}
+
+@media (max-width: 900px) {
+  .artist-home .live .echo {
+    --w: 640px;
+    --x: 112%;
+    --y: -70px;
+  }
+}
+
+/* The signature: the SoundCloud banner, live, closing the page. */
+.signature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(150px,21vw,460px);
+  background: var(--night);
+}
+
+.signature .echo {
+  --w: 100vw;
+  --x: 10.5%;
+}
+
+.signature-logo,
+.signature-name {
+  position: absolute;
+  top: 50%;
+  height: auto;
+  transform: translate(-50%,-50%);
+}
+
+.signature-logo {
+  left: 10.5%;
+  width: 11%;
+}
+
+.signature-name {
+  left: 72%;
+  width: 26%;
+}
+
+/* 404: the message stands in the open centre. */
+.lost {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  min-height: 100svh;
+  border: 0;
+  text-align: center;
+}
+
+.lost .echo {
+  --w: max(1700px,150vw);
+  z-index: -1;
+}
+
+.lost h1 {
+  font-size: clamp(88px,13vw,200px);
+  line-height: .9;
+}
+
+.lost p {
+  max-width: 17em;
+}
