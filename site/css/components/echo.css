@@ -1,5 +1,5 @@
 /* The echo: a giant thread logo, lit, repeating itself outwards on flat Noche. What matters stands in its open
-   centre: the portrait, the Golden Circle form, the small logo that signs the page. Same picture as the banners.
+   centre: the portrait, the NÚCLEO form, the small logo that signs the page. Same picture as the banners.
 
      <div class="echo" aria-hidden="true"><i></i>…×5</div>   the first <i> is the logo, the other four its echoes
 
@@ -44,39 +44,7 @@
   25% { opacity: calc(var(--lit)*1.5); }
 }
 
-/* The hero: low on the left, and dark again behind the name and the labels, so every word reads. */
-.artist-home .hero-echo i {
-  -webkit-mask-image: linear-gradient(100deg,rgba(0,0,0,.12) 38%,black 66%);
-  mask-image: linear-gradient(100deg,rgba(0,0,0,.12) 38%,black 66%);
-}
-
-.artist-home .hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    color-mix(in srgb,var(--night) 82%,transparent) 0 12%,
-    transparent 34% 40%,
-    color-mix(in srgb,var(--night) 90%,transparent) 54%);
-}
-
-.artist-home .hero :is(.hero-top,h2,.eyebrow,.hero-line,.actions,.hero-release,.music-labels) {
-  position: relative;
-  z-index: 1;
-}
-
-@media (min-width: 901px) {
-  .artist-home .hero::after {
-    background: linear-gradient(
-      color-mix(in srgb,var(--night) 80%,transparent) 0 22%,
-      transparent 42% 56%,
-      color-mix(in srgb,var(--night) 88%,transparent) 76%);
-  }
-}
-
-/* GOLDEN CIRCLE */
+/* NÚCLEO */
 .artist-home .fan-strip {
   position: relative;
   isolation: isolate;
@@ -92,29 +60,7 @@
   z-index: 1;
 }
 
-/* EN VIVO: the same logo in Noche ink, entering from the right beside the title. */
-.artist-home .live {
-  position: relative;
-  isolation: isolate;
-}
-
-.artist-home .live .echo {
-  --w: 1500px;
-  --x: 104%;
-  --y: -190px;
-  z-index: -1;
-  filter: grayscale(1) invert(1);
-}
-
-@media (max-width: 900px) {
-  .artist-home .live .echo {
-    --w: 640px;
-    --x: 112%;
-    --y: -70px;
-  }
-}
-
-/* The signature: the SoundCloud banner, live, closing the page. */
+/* The signature: the SoundCloud banner, live. It opens the home page and closes Estudio and Tienda. */
 .signature {
   position: relative;
   isolation: isolate;
@@ -144,6 +90,75 @@
 .signature-name {
   left: 72%;
   width: 26%;
+}
+
+/* Opening the home page: edge to edge under the bar, a bigger name, and the echoes run on behind the hero. */
+.artist-home .hero-signature {
+  grid-area: name;
+  height: clamp(200px,20vw,480px);
+  margin: 0 -5.25%;
+  overflow: visible;
+  background: none;
+  z-index: 0;
+}
+
+.artist-home .hero-signature .echo {
+  --w: 104vw;
+  --x: 14%;
+  overflow: visible;
+}
+
+.hero-signature .signature-logo {
+  left: 14%;
+  width: 13%;
+}
+
+.artist-home .hero-signature .signature-name {
+  left: 77%;
+  width: 36%;
+}
+
+/* Dark again under the banner, so every word of the hero reads. */
+.artist-home .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 22%,color-mix(in srgb,var(--night) 88%,transparent) 58%);
+}
+
+.artist-home .hero :is(.hero-top,h2,.eyebrow,.hero-line,.actions,.hero-release,.music-labels) {
+  position: relative;
+  z-index: 1;
+}
+
+/* On phones and tablets, logo and name stand one above the other in the open centre. */
+@media (max-width: 900px) {
+  .artist-home .hero-signature {
+    height: 270px;
+  }
+
+  .artist-home .hero-signature .echo {
+    --w: max(1600px,215vw);
+    --x: 50%;
+  }
+
+  .hero-signature .signature-logo {
+    left: 50%;
+    top: 40%;
+    width: min(33%,130px);
+  }
+
+  .artist-home .hero-signature .signature-name {
+    left: 50%;
+    top: 83%;
+    width: min(88%,440px);
+  }
+
+  .artist-home .hero::after {
+    background: linear-gradient(transparent 140px,color-mix(in srgb,var(--night) 88%,transparent) 480px);
+  }
 }
 
 /* 404: the message stands in the open centre. */

@@ -97,6 +97,26 @@
   animation: show-signal 1.6s ease-in-out infinite;
 }
 
+.artist-home .dates-presave {
+  align-self: center;
+  margin-left: auto;
+  padding: 15px 20px 12px;
+  background: var(--night);
+  color: var(--bone);
+  font: 700 12px/1 var(--font-display);
+  letter-spacing: .1em;
+  text-decoration: none;
+}
+
+.artist-home .dates-presave:hover {
+  background: color-mix(in srgb,var(--night) 82%,var(--bone));
+}
+
+.artist-home .dates-presave:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 3px;
+}
+
 .artist-home .dates-item:hover {
   background: color-mix(in srgb,var(--night) 12%,transparent);
 }
@@ -122,6 +142,12 @@
     border-left: 0;
     border-top: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
     grid-template-columns: 52px auto;
+  }
+
+  .artist-home .dates-presave {
+    width: 100%;
+    margin: 4px 0 14px;
+    text-align: center;
   }
 }
 

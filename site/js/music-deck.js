@@ -1,4 +1,5 @@
-// MÚSICA as a deck and a list of frequencies (Axel, 13.11). Each tab shows one release at a time on the deck: its
+// MÚSICA as a deck and a list of frequencies (Axel, 13.11). ORIGINALES and MIXTAPES use it; REMIXES, EDITS & MASHUPS
+// stays a wall of covers, where a tap opens the listen dialog (Axel, 31.12). Each tab shows one release at a time on the deck: its
 // cover, name, label and date, one logo per platform it is on (each logo goes straight to it, one click, no window
 // in between) and, when the page can play it, ▶ VER EL VISUALIZER (the cover turns into the video) or
 // ▶ ESCUCHAR AQUÍ (the SoundCloud player at the foot of the page). A pre-save shows PRE-SAVE instead.
@@ -37,7 +38,7 @@ function buildDeck(panel) {
 
 export function initMusicDeck(player) {
   const logos = platformLogos();
-  for (const panel of document.querySelectorAll('#musica [role="tabpanel"]')) {
+  for (const panel of document.querySelectorAll('#musica [role="tabpanel"]:not(#remixes)')) {
     const cards = [...panel.querySelectorAll(CARDS)];
     if (!cards.length) continue;
     panel.classList.add('has-deck');

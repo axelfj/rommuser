@@ -86,7 +86,8 @@ describe('rommuser.com', () => {
     for (const page of ['index.html', 'en/index.html']) {
       const panel = read(page).match(/<div id="mixtapes" role="tabpanel"[^>]*>(.*?)<\/div><\/div>/s)[1];
       const sessions = panel.match(/<button class="track music-choice" type="button" data-track="[^"]+" data-soundcloud="https:\/\/soundcloud\.com\/rommuser\/[a-z0-9-]+"(?: data-youtube="https:\/\/www\.youtube\.com\/watch\?v=[\w-]+")?>/g);
-      expect(sessions.length).toBeGreaterThanOrEqual(10);
+      // Only the sessions that are public on SoundCloud (Axel, 31.12).
+      expect(sessions.length).toBeGreaterThanOrEqual(3);
     }
   });
 
@@ -97,22 +98,29 @@ describe('rommuser.com', () => {
     expect(page.match(/class="music-labels"/g)).toHaveLength(1);
   });
 
-  it('la política de seguridad deja que el formulario del Golden Circle envíe', () => {
+  it('la política de seguridad deja que el formulario de NÚCLEO envíe', () => {
     const endpoint = read('index.html').match(/class="fan-form" data-endpoint="([^"]+)"/)[1];
     const connect = read('_headers').match(/connect-src ([^;]+);/)[1].split(' ');
     expect(connect).toContain(new URL(endpoint).origin);
     expect(connect).toContain('https://script.googleusercontent.com');
   });
 
-  it('Just Groove ya salió (11.12.2026, Decypher): ESCUCHAR con sus plataformas y el visualizer, el más nuevo en rojo', () => {
+  it('Just Groove ya salió (11.12.2026, Decypher): ESCUCHAR con sus plataformas y el visualizer', () => {
     const row = read('index.html').match(/<button\s+class="track music-choice"\s+data-track="JUST GROOVE"[^>]*>.*?<\/button>/s)?.[0];
     expect(row).toContain('data-video="https://www.youtube.com/watch?v=FqLTUEdSlsI"');
     for (const key of ['spotify', 'apple', 'youtube', 'soundcloud', 'amazon', 'tidal', 'beatport']) expect(row).toContain(`data-${key}="https://`);
     expect(row).toContain('<span class="track-type">ESCUCHAR</span>');
-    expect(row).toContain('<time class="release-date latest-release" datetime="2026-12-11">11.12.2026</time>');
+    expect(row).toContain('<time class="release-date" datetime="2026-12-11">11.12.2026</time>');
     expect(row).not.toContain('data-release');
-    expect(read('index.html').match(/latest-release/g)).toHaveLength(1);
     expect(read('en/index.html')).toContain('<strong>JUST GROOVE</strong><small>DECYPHER</small>');
+  });
+
+  it('Obsidian Bug ya salió (25.12.2026, Electric Eden): una fila como las demás, la más nueva', () => {
+    const row = read('index.html').match(/<button\s+class="track music-choice"\s+data-track="OBSIDIAN BUG"[^>]*>.*?<\/button>/s)?.[0];
+    for (const key of ['spotify', 'apple', 'youtube', 'amazon', 'deezer', 'beatport']) expect(row).toContain(`data-${key}="https://`);
+    expect(row).toContain('<span class="track-type">ESCUCHAR</span>');
+    expect(row).toContain('<time class="release-date latest-release" datetime="2026-12-25">25.12.2026</time>');
+    expect(read('index.html').match(/latest-release/g)).toHaveLength(1);
   });
 
   it('suma el remix de Addicted (Larry Latenight) como descarga gratis, primero en REMIXES', () => {
@@ -140,7 +148,7 @@ describe('rommuser.com', () => {
     expect(app).toContain("element.hidden = isTrack && !href;");
   });
 
-  it('BOOKINGS, sin credenciales escritas, Golden Circle después de la música, sin repetir enlaces en la página', () => {
+  it('BOOKINGS, sin credenciales escritas, NÚCLEO después de la música, sin repetir enlaces en la página', () => {
     for (const path of ['index.html', 'en/index.html']) {
       const html = read(path);
       const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));

@@ -50,12 +50,15 @@
   </header>
   <main id="main">
     <section class="hero" id="inicio">
+      <div class="signature hero-signature">
+        <div class="echo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <img class="signature-logo" src="assets/logo-threads.webp" alt="" width="2200" height="1951">
+        <h1><img class="signature-name" src="assets/name-threads.webp" alt="ROMMUSER" width="2000" height="279" fetchpriority="high"></h1>
+      </div>
       <div class="hero-top">
         <span class="eyebrow">DJ / PRODUCTOR</span>
         <span class="eyebrow hero-place"><svg class="hero-flag" viewBox="0 0 30 20" width="21" height="14" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#002b7f"/><rect y="3.333" width="30" height="13.333" fill="white"/><rect y="6.667" width="30" height="6.667" fill="#ce1126"/></svg> COSTA RICA</span>
       </div>
-      <h1><img src="assets/name-threads.webp" alt="ROMMUSER" width="2000" height="279" fetchpriority="high"></h1>
-      <div class="echo hero-echo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="eyebrow red">HOUSE Y TECHNO, CON ALMA MELÓDICA.</p>
@@ -108,7 +111,7 @@
       </div>
       <div class="music-tabs" role="tablist" aria-label="Tipo de música">
         <button id="tab-originales" role="tab" aria-selected="true" aria-controls="originales" tabindex="0">ORIGINALES</button>
-        <button id="tab-remixes" role="tab" aria-selected="false" aria-controls="remixes" tabindex="-1">REMIXES / EDITS</button>
+        <button id="tab-remixes" role="tab" aria-selected="false" aria-controls="remixes" tabindex="-1">REMIXES, EDITS &amp; MASHUPS</button>
         <button id="tab-mixtapes" role="tab" aria-selected="false" aria-controls="mixtapes" tabindex="-1">MIXTAPES</button>
       </div>
       <div id="originales" role="tabpanel" aria-labelledby="tab-originales" class="music-layout">
@@ -134,13 +137,15 @@
             <span class="track-type">PRE-SAVE</span>
           </a>
           <h3 class="tracks-year">2026</h3>
-          <a
-            class="track music-choice upcoming presave"
+          <button
+            class="track music-choice"
             data-track="OBSIDIAN BUG"
-            href="https://go.protonradio.com/r/rlMaPpuPJzz3I"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-release="2026-12-25"
+            data-spotify="https://open.spotify.com/album/53ZAKgAxx4I3pKQnYQDiVt"
+            data-apple="https://music.apple.com/us/album/obsidian-bug-single/6841157156"
+            data-amazon="https://music.amazon.com/albums/B0HTCLCKQK"
+            data-deezer="https://www.deezer.com/album/1160190791"
+            data-beatport="https://www.beatport.com/release/euphoric-paradise-085/7780420"
+            data-youtube="https://www.youtube.com/watch?v=Uxcn-sEIa3E"
           >
             <span class="track-cover">
               <img src="assets/covers/obsidian-bug.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
@@ -148,11 +153,11 @@
             <span class="track-n">02</span>
             <span class="track-info">
               <strong>OBSIDIAN BUG</strong>
-              <small>ELECTRIC EDEN · PECCI &amp; ROMMUSER · V.A. EUPHORIC PARADISE 085</small>
+              <small>ELECTRIC EDEN · PECCI &amp; ROMMUSER</small>
             </span>
-            <time class="release-date" datetime="2026-12-25">25.12.2026</time>
-            <span class="track-type">PRE-SAVE</span>
-          </a>
+            <time class="release-date latest-release" datetime="2026-12-25">25.12.2026</time>
+            <span class="track-type">ESCUCHAR</span>
+          </button>
           <button
             class="track music-choice"
             data-track="JUST GROOVE"
@@ -160,7 +165,7 @@
             data-amazon="https://music.amazon.com/albums/B0HP3L1LGM"
             data-apple="https://music.apple.com/us/album/just-groove-single/6826310752"
             data-beatport="https://www.beatport.com/track/just-groove/31118972"
-            data-soundcloud="https://soundcloud.com/decyphadigital/rommuser-just-groove"
+            data-soundcloud="https://soundcloud.com/decypherdigital/rommuser-just-groove"
             data-spotify="https://open.spotify.com/album/3aw7n3ZTuXKseGTV7s8z1N"
             data-tidal="https://tidal.com/browse/album/572582659"
             data-youtube="https://www.youtube.com/watch?v=FqLTUEdSlsI"
@@ -173,7 +178,7 @@
               <strong>JUST GROOVE</strong>
               <small>DECYPHER</small>
             </span>
-            <time class="release-date latest-release" datetime="2026-12-11">11.12.2026</time>
+            <time class="release-date" datetime="2026-12-11">11.12.2026</time>
             <span class="track-type">ESCUCHAR</span>
           </button>
           <button
@@ -394,24 +399,6 @@
           <button
             class="track music-choice"
             type="button"
-            data-track="STUDIO MIX 011"
-            data-soundcloud="https://soundcloud.com/rommuser/studio-mix-rommuser-011"
-          >
-            <span class="track-cover" data-cover="" aria-hidden="true">
-              <b>STUDIO MIX 011</b>
-              <i>ROMMUSER</i>
-            </span>
-            <span class="track-n">01</span>
-            <span class="track-info">
-              <strong>STUDIO MIX 011</strong>
-              <small>ROMMUSER</small>
-            </span>
-            <span class="release-date">MIXTAPE</span>
-            <span class="track-type">ESCUCHAR</span>
-          </button>
-          <button
-            class="track music-choice"
-            type="button"
             data-track="LIVE FROM UVITA"
             data-soundcloud="https://soundcloud.com/rommuser/live-from-uvita-puntarenas"
             data-youtube="https://www.youtube.com/watch?v=HbsjPDnovKE"
@@ -420,7 +407,7 @@
               <b>LIVE FROM UVITA</b>
               <i>ROMMUSER</i>
             </span>
-            <span class="track-n">02</span>
+            <span class="track-n">01</span>
             <span class="track-info">
               <strong>LIVE FROM UVITA</strong>
               <small>PUNTARENAS, COSTA RICA</small>
@@ -439,7 +426,7 @@
               <b>CHILL SESSIONS</b>
               <i>ROMMUSER</i>
             </span>
-            <span class="track-n">03</span>
+            <span class="track-n">02</span>
             <span class="track-info">
               <strong>CHILL SESSIONS</strong>
               <small>ROMMUSER</small>
@@ -458,120 +445,9 @@
               <b>SECRET ROOMS 001</b>
               <i>ROMMUSER</i>
             </span>
-            <span class="track-n">04</span>
+            <span class="track-n">03</span>
             <span class="track-info">
               <strong>SECRET ROOMS 001</strong>
-              <small>ROMMUSER</small>
-            </span>
-            <span class="release-date">MIXTAPE</span>
-            <span class="track-type">ESCUCHAR</span>
-          </button>
-          <button
-            class="track music-choice"
-            type="button"
-            data-track="STUDIO MIX 002"
-            data-soundcloud="https://soundcloud.com/rommuser/studio-mix-rommuser-002"
-          >
-            <span class="track-cover" data-cover="" aria-hidden="true">
-              <b>STUDIO MIX 002</b>
-              <i>ROMMUSER</i>
-            </span>
-            <span class="track-n">05</span>
-            <span class="track-info">
-              <strong>STUDIO MIX 002</strong>
-              <small>ROMMUSER</small>
-            </span>
-            <span class="release-date">MIXTAPE</span>
-            <span class="track-type">ESCUCHAR</span>
-          </button>
-          <button
-            class="track music-choice"
-            type="button"
-            data-track="SPACESHIP VOL. III"
-            data-soundcloud="https://soundcloud.com/rommuser/spaceship-vol-iii"
-          >
-            <span class="track-cover" data-cover="" aria-hidden="true">
-              <b>SPACESHIP VOL. III</b>
-              <i>ROMMUSER</i>
-            </span>
-            <span class="track-n">06</span>
-            <span class="track-info">
-              <strong>SPACESHIP VOL. III</strong>
-              <small>ROMMUSER</small>
-            </span>
-            <span class="release-date">MIXTAPE</span>
-            <span class="track-type">ESCUCHAR</span>
-          </button>
-          <button
-            class="track music-choice"
-            type="button"
-            data-track="SPACESHIP VOL. II"
-            data-soundcloud="https://soundcloud.com/rommuser/spaceship-vol-ii"
-            data-youtube="https://www.youtube.com/watch?v=9JId6ELNcco"
-          >
-            <span class="track-cover" data-cover="" aria-hidden="true">
-              <b>SPACESHIP VOL. II</b>
-              <i>ROMMUSER</i>
-            </span>
-            <span class="track-n">07</span>
-            <span class="track-info">
-              <strong>SPACESHIP VOL. II</strong>
-              <small>ROMMUSER</small>
-            </span>
-            <span class="release-date">MIXTAPE</span>
-            <span class="track-type">ESCUCHAR</span>
-          </button>
-          <button
-            class="track music-choice"
-            type="button"
-            data-track="RADIOSPACE 24 · JANUARY SELECTION"
-            data-soundcloud="https://soundcloud.com/rommuser/radiospace-24-january-selection"
-          >
-            <span class="track-cover" data-cover="" aria-hidden="true">
-              <b>RADIOSPACE 24 · JANUARY SELECTION</b>
-              <i>ROMMUSER</i>
-            </span>
-            <span class="track-n">08</span>
-            <span class="track-info">
-              <strong>RADIOSPACE 24 · JANUARY SELECTION</strong>
-              <small>ROMMUSER</small>
-            </span>
-            <span class="release-date">MIXTAPE</span>
-            <span class="track-type">ESCUCHAR</span>
-          </button>
-          <button
-            class="track music-choice"
-            type="button"
-            data-track="RADIOSPACE 24"
-            data-soundcloud="https://soundcloud.com/rommuser/radiospace-24"
-            data-youtube="https://www.youtube.com/watch?v=32omd9LJeiU"
-          >
-            <span class="track-cover" data-cover="" aria-hidden="true">
-              <b>RADIOSPACE 24</b>
-              <i>ROMMUSER</i>
-            </span>
-            <span class="track-n">09</span>
-            <span class="track-info">
-              <strong>RADIOSPACE 24</strong>
-              <small>ROMMUSER</small>
-            </span>
-            <span class="release-date">MIXTAPE</span>
-            <span class="track-type">ESCUCHAR</span>
-          </button>
-          <button
-            class="track music-choice"
-            type="button"
-            data-track="SPACESHIP VOL. I"
-            data-soundcloud="https://soundcloud.com/rommuser/spaceship-vol-i"
-            data-youtube="https://www.youtube.com/watch?v=ivumk5qFPN0"
-          >
-            <span class="track-cover" data-cover="" aria-hidden="true">
-              <b>SPACESHIP VOL. I</b>
-              <i>ROMMUSER</i>
-            </span>
-            <span class="track-n">10</span>
-            <span class="track-info">
-              <strong>SPACESHIP VOL. I</strong>
               <small>ROMMUSER</small>
             </span>
             <span class="release-date">MIXTAPE</span>
@@ -581,6 +457,7 @@
       </div>
       <div id="remixes" role="tabpanel" aria-labelledby="tab-remixes" hidden="">
         <div class="tracks">
+          <p class="tracks-group">REMIXES</p>
           <button
             class="track music-choice"
             type="button"
@@ -638,23 +515,6 @@
           <button
             class="track music-choice"
             type="button"
-            data-track="THRILLER (ROMMUSER EDIT)"
-            data-soundcloud="https://soundcloud.com/rommuser/michael-jackson-thriller"
-          >
-            <span class="track-cover">
-              <img src="assets/covers/thriller.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-            </span>
-            <span class="track-n">04</span>
-            <span class="track-info">
-              <strong>THRILLER</strong>
-              <small>MICHAEL JACKSON · CITADELLE REMIX</small>
-            </span>
-            <span class="release-date">EDIT</span>
-            <span class="track-type">ESCUCHAR</span>
-          </button>
-          <button
-            class="track music-choice"
-            type="button"
             data-track="MACHINES (ROMMUSER REMIX)"
             data-youtube="https://www.youtube.com/watch?v=rcfM2dDCltk"
             data-soundcloud="https://soundcloud.com/rommuser/machines"
@@ -662,7 +522,7 @@
             <span class="track-cover">
               <img src="assets/covers/machines.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
             </span>
-            <span class="track-n">05</span>
+            <span class="track-n">04</span>
             <span class="track-info">
               <strong>MACHINES</strong>
               <small>BRN · GROOVE MOTIVE</small>
@@ -685,7 +545,7 @@
             <span class="track-cover">
               <img src="assets/covers/ay-soare.webp" alt="" width="500" height="500" loading="lazy" decoding="async">
             </span>
-            <span class="track-n">06</span>
+            <span class="track-n">05</span>
             <span class="track-info">
               <strong>AY SOARE</strong>
               <small>ANDRE RIZO, NODUS · RADIO EDIT</small>
@@ -693,12 +553,30 @@
             <span class="release-date">REMIX</span>
             <span class="track-type">ESCUCHAR</span>
           </button>
+          <p class="tracks-group">MASHUPS &amp; EDITS</p>
+          <button
+            class="track music-choice"
+            type="button"
+            data-track="THRILLER (ROMMUSER EDIT)"
+            data-soundcloud="https://soundcloud.com/rommuser/michael-jackson-thriller"
+          >
+            <span class="track-cover">
+              <img src="assets/covers/thriller.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+            </span>
+            <span class="track-n">06</span>
+            <span class="track-info">
+              <strong>THRILLER</strong>
+              <small>MICHAEL JACKSON · CITADELLE REMIX</small>
+            </span>
+            <span class="release-date">EDIT</span>
+            <span class="track-type">ESCUCHAR</span>
+          </button>
         </div>
       </div>
     </section>
     <section class="fan-strip" id="lista" aria-labelledby="fan-list-title">
       <div class="echo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <h2 id="fan-list-title">GOLDEN CIRCLE</h2>
+      <h2 id="fan-list-title">NÚCLEO</h2>
       <p class="fan-strip-copy">La señal te llega primero: cada track antes de que salga, cada fecha antes de anunciarse.</p>
       <form
         class="fan-form"
@@ -730,7 +608,6 @@
       </form>
     </section>
     <section class="section live" id="vivo">
-      <div class="echo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="section-heading">
         <h2>EN VIVO</h2>
       </div>
@@ -891,11 +768,6 @@
       </div>
       <p class="copy-status sr-only" role="status" aria-live="polite"></p>
     </section>
-    <div class="signature" aria-hidden="true">
-      <div class="echo"><i></i><i></i><i></i><i></i><i></i></div>
-      <img class="signature-logo" src="assets/logo-threads.webp" alt="" width="2200" height="1951" loading="lazy">
-      <img class="signature-name" src="assets/name-threads.webp" alt="" width="2000" height="279" loading="lazy">
-    </div>
   </main>
   <footer class="universe-footer compact-footer">
     <a class="brand" href="#inicio" aria-label="ROMMUSER, inicio"><img class="brand-name" src="assets/name-light.svg" alt="" width="1000" height="138"></a>

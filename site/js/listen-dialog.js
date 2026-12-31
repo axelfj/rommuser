@@ -4,8 +4,8 @@
 // covers already carry the name and the label, and the card the fan tapped shows them too.
 // A card with a visualizer (data-video, a YouTube link) also gets VER EL VISUALIZER under the cover: a tap swaps the
 // cover for the video, playing right there; closing the dialog stops it.
-// Pre-saves are plain links and never open it. A card with no links at all (an "ID") sends the fan to the Golden
-// Circle sign-up instead of an empty list. The generic "MÚSICA DE ROMMUSER" button shows every platform's artist page.
+// Pre-saves are plain links and never open it. A card with no links at all (an "ID") sends the fan to the NÚCLEO
+// sign-up instead of an empty list. The generic "MÚSICA DE ROMMUSER" button shows every platform's artist page.
 import { coverTone } from './lib/cover-tone.js';
 import { tr } from './lib/i18n.js';
 import { PLATFORMS } from './lib/platforms.js';

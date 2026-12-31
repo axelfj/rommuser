@@ -1,5 +1,5 @@
-/* Inicio, the signal: ROMMUSER across the screen, the portrait in a round lens centred under it, the line and
-   ESCUCHAR / BOOKINGS on the left, AHORA EN EL AIRE on the right and the FIRMADO EN labels underneath. The wordmark sits in front of the lens so it always reads in full. */
+/* Inicio, the signal: the banner across the screen (components/echo.css), the portrait in a round lens centred under it, the line and
+   ESCUCHAR / BOOKINGS on the left, AHORA EN EL AIRE on the right and the FIRMADO EN labels underneath. */
 
 .hero-top {
   display: flex;
@@ -25,9 +25,9 @@
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0,1fr);
-  grid-template-areas: "top" "name" "lens" "tag" "h2" "line" "actions" "release" "labels";
+  grid-template-areas: "name" "top" "lens" "tag" "h2" "line" "actions" "release" "labels";
   align-items: start;
-  padding-top: 28px;
+  padding-top: 0;
   padding-bottom: 56px;
 }
 
@@ -41,32 +41,8 @@
 }
 
 .artist-home .hero h1 {
-  grid-area: name;
-  position: relative;
-  z-index: 2;
-  justify-self: center;
-  width: 100%;
-  margin: 26px 0 32px;
+  margin: 0;
   line-height: 0;
-}
-
-.artist-home .hero h1 img {
-  width: 100%;
-  height: auto;
-}
-
-/* The lens stands in the open centre of a giant thread logo (components/echo.css). It lights up towards the right;
-   on the left it stays low so the words read. */
-.artist-home .hero-echo {
-  --w: calc(var(--lens)*4.7);
-  grid-area: lens;
-  position: relative;
-  z-index: 0;
-  align-self: center;
-  justify-self: center;
-  overflow: visible;
-  width: 0;
-  height: 0;
 }
 
 /* The lens: the real photo, round, in black and white inside a rim of polished lacquer. */
@@ -154,12 +130,12 @@
 
 @media (min-width: 901px) {
   .artist-home .hero {
-    --lens: min(34vw,54vh,480px);
+    --lens: min(34vw,46vh,480px);
     grid-template-columns: minmax(0,1fr) var(--lens) minmax(0,1fr);
     grid-template-rows: auto auto 1fr auto auto auto auto;
     grid-template-areas:
-      "top top top"
       "name name name"
+      "top top top"
       "tag lens release"
       "h2 lens release"
       "line lens release"
@@ -167,11 +143,6 @@
       "labels labels labels";
     column-gap: clamp(24px,3.2vw,56px);
     min-height: calc(100svh - 94px);
-  }
-
-  .artist-home .hero h1 {
-    width: min(84vw,1840px);
-    margin-top: 18px;
   }
 
   .artist-home .hero-copy>.eyebrow.red {

@@ -67,7 +67,7 @@ movimiento; una prueba falla si aparece en otro lado.
 | `components/player.css` | La barra de abajo mientras suena un tema |
 | `components/artist.css` y `artist-system.css` | El artista: bio, sellos con banderas y el RR con los temas en órbita |
 | `components/shows.css` | EN VIVO: próxima fecha e historial por año |
-| `components/fans.css` | Golden Circle |
+| `components/fans.css` | NÚCLEO |
 | `components/contact.css` | BOOKINGS: correos y press kit |
 | `components/footer.css` | Pie de página |
 | `pages/store.css`, `pages/studio.css` | /tienda y /estudio |

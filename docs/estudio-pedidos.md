@@ -8,7 +8,7 @@ El formulario PEDIR COTIZACIÓN de rommuser.com/estudio manda el pedido directo 
 
 1. script.google.com > **Nuevo proyecto**, nómbralo `ROMMUSER · Pedidos estudio` y pega `integraciones/estudio-pedidos.gs`.
 2. Configuración del proyecto > **Propiedades del script**: `TURNSTILE_SECRET` = el mismo secreto del widget
-   Turnstile del Golden Circle. Opcional: `SHEET_ID` = ID de una hoja para guardar cada pedido (pestaña "Pedidos web").
+   Turnstile de NÚCLEO. Opcional: `SHEET_ID` = ID de una hoja para guardar cada pedido (pestaña "Pedidos web").
 3. Elige `testPedido` y dale **Ejecutar**: acepta los permisos y revisa que llegue "Cotización · PRUEBA" a contact@.
 4. **Implementar > Nueva implementación > App web**: Ejecutar como *yo*, Acceso *cualquier usuario*. Copia la URL `/exec`.
 5. Pega la URL en `data-endpoint` de `.studio-form` en `site/estudio/index.html` y corre `npm run site`.

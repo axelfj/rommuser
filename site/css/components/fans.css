@@ -1,4 +1,4 @@
-/* Golden Circle: the sign-up strip and its form. */
+/* NÚCLEO: the sign-up strip and its form. */
 
 .fan-form-row {
   display: flex;
@@ -107,7 +107,7 @@
   padding-bottom: 6px;
 }
 
-/* 16px keeps iPhones from zooming into the Golden Circle field on tap. */
+/* 16px keeps iPhones from zooming into the NÚCLEO field on tap. */
 .artist-home .fan-strip .fan-form input[type=email] {
   font-size: 16px;
 }

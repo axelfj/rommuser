@@ -62,7 +62,7 @@
   background: color-mix(in srgb,var(--bone) 16%,black);
 }
 
-/* ── GOLDEN CIRCLE: the logo in lacquer, bigger than the screen; the words stand in its open centre. ── */
+/* ── NÚCLEO: the logo in lacquer, bigger than the screen; the words stand in its open centre. ── */
 
 .artist-home .fan-strip {
   flex-direction: column;
@@ -118,26 +118,14 @@
   }
 }
 
-/* ── EN VIVO: the silent page. Hueso, Noche ink, nothing else. ── */
+/* ── EN VIVO: the silent page. Noche, the list and nothing else. ── */
 
 .artist-home .live {
-  background: var(--bone);
-  color: var(--night);
   border-top: 0;
-}
-
-.artist-home .live :is(.show-log-label,.next-count,.next-label,.show-log .show-video,.show-log .show-video:hover) {
-  color: var(--night);
-}
-
-.artist-home .live :is(.show-history-label,.show-log .show-row time,.show-log .show-row p),
-.artist-home .live .next-show.has-when>div>p::after {
-  color: var(--ink-muted);
 }
 
 .artist-home .live .show-log .show-row {
   opacity: 1;
-  border-bottom-color: color-mix(in srgb,var(--night) 14%,transparent);
   padding-top: 18px;
   padding-bottom: 18px;
 }
@@ -145,33 +133,6 @@
 .artist-home .live .show-log-year {
   padding-top: 26px;
   padding-bottom: 40px;
-  border-top-color: var(--night);
-}
-
-.artist-home .live .show-log .show-video,
-.artist-home .live .show-log .show-video:hover {
-  text-decoration-color: var(--night);
-}
-
-.artist-home .live .show-video::after {
-  color: var(--night);
-}
-
-.artist-home .live a:focus-visible {
-  outline-color: var(--night);
-}
-
-.artist-home .live .next-label {
-  text-shadow: none;
-}
-
-.artist-home .live .next-label::after {
-  background: var(--night);
-}
-
-.artist-home .live .next-show.is-tonight .next-count {
-  color: var(--night);
-  text-shadow: none;
 }
 
 /* ── EL ARTISTA and BOOKINGS ── */

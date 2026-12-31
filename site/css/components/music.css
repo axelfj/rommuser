@@ -103,7 +103,7 @@
   border-color: transparent transparent transparent currentColor;
 }
 
-/* MÚSICA is a wall of covers. All three tabs (Originales, Remixes / Edits, Mixtapes) use the same card, laid over
+/* MÚSICA is a wall of covers. All three tabs (Originales, Remixes, Edits & Mashups, Mixtapes) use the same card, laid over
    the same row markup, so player.js, system.js and the platform list read it as before. A release whose artwork
    isn't in yet shows the RR on Noche. .music in each selector keeps these rules above the older row rules. */
 .artist-home .music .tracks {
@@ -147,6 +147,31 @@
   height: 100%;
   object-fit: cover;
   transition: transform .5s ease,filter .4s ease;
+}
+
+/* REMIXES, EDITS & MASHUPS: only covers, in two groups, the name and the artist under each one. */
+.artist-home .music #remixes .tracks {
+  gap: 56px clamp(20px,2.6vw,64px);
+  align-items: start;
+}
+
+.artist-home .music #remixes .tracks .music-choice.track {
+  grid-row: auto;
+  grid-template-rows: none;
+  align-content: start;
+  padding-bottom: 0;
+}
+
+.artist-home .music .tracks-group {
+  grid-column: 1/-1;
+  margin: 14px 0 -20px;
+  font: 700 clamp(22px,2vw,34px)/1 var(--font-display);
+  color: var(--bone);
+}
+
+.artist-home .music #remixes .track-n,
+.artist-home .music #remixes .track .track-type {
+  display: none;
 }
 
 /* A mixtape without its own artwork gets a cover in the style of the catalog covers: its name and ROMMUSER over
@@ -345,11 +370,15 @@
 
   .artist-home .music-tabs {
     display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-columns: 1fr 1.5fr 1fr;
   }
 }
 
 @media (max-width: 719px) {
+  .artist-home .music #remixes .tracks {
+    gap: 34px 16px;
+  }
+
   .artist-home .music .tracks {
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 32px 16px;
