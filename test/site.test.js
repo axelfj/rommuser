@@ -49,14 +49,10 @@ describe('rommuser.com', () => {
     expect(scripts()).not.toContain('navigator.languages');
   });
 
-  it('un solo reproductor: el hero, las filas de MÚSICA y el sistema suenan con SoundCloud, leyendo las filas de la lista', () => {
-    const system = read('js/artist-system.js');
+  it('un solo reproductor: el hero, y las filas de MÚSICA suenan con SoundCloud, leyendo las filas de la lista', () => {
     const player = read('js/player.js');
-    expect(system).toContain("'#originales .track[data-track]'");
     expect(player).toContain("'#musica .tracks .track[data-soundcloud]:not(.presave)'");
-    // The planets get the page's one player, created first.
-    expect(read('js/pages/home.js')).toContain('initArtistSystem(player);');
-    for (const file of [system, player]) for (const name of ['HOLY', 'PIECES', 'JUST GROOVE', 'TIKIKAI']) expect(file).not.toContain(name);
+    for (const name of ['HOLY', 'PIECES', 'JUST GROOVE', 'TIKIKAI']) expect(player).not.toContain(name);
     expect(read('index.html')).toContain('<script src="build/home.js"></script>');
     const headers = read('_headers');
     expect(headers.match(/script-src ([^;]+);/)[1].split(' ')).toContain('https://w.soundcloud.com');
@@ -121,6 +117,14 @@ describe('rommuser.com', () => {
     expect(row).toContain('<span class="track-type">ESCUCHAR</span>');
     expect(row).toContain('<time class="release-date latest-release" datetime="2026-12-25">25.12.2026</time>');
     expect(read('index.html').match(/latest-release/g)).toHaveLength(1);
+  });
+
+  it('separa remixes de mashups y edits igual que los títulos de SoundCloud', () => {
+    const panel = read('index.html').match(/<div id="remixes"[^>]*>.*?<\/div>\s*<\/div>/s)[0];
+    const [remixes, edits] = panel.split('MASHUPS &amp; EDITS');
+    const names = (html) => [...html.matchAll(/data-track="([^"]+)"/g)].map((match) => match[1]);
+    expect(names(remixes).every((name) => name.endsWith('(ROMMUSER REMIX)'))).toBe(true);
+    expect(names(edits)).toEqual(['MACHINES (ROMMUSER EDIT)', 'THRILLER (ROMMUSER EDIT)']);
   });
 
   it('suma el remix de Addicted (Larry Latenight) como descarga gratis, primero en REMIXES', () => {

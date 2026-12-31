@@ -1,7 +1,6 @@
 // Scripts of the home page (/es/ and /en/). npm run site bundles this file and everything it imports into
-// site/build/home.js. The order matters: release-day.js and shows.js update the cards before the dates band, the
-// player and the planets read them.
-import { initArtistSystem } from '../artist-system.js';
+// site/build/home.js. The order matters: release-day.js and shows.js update the cards before the dates band
+// and the player read them.
 import { initContactMail } from '../contact-mail.js';
 import { initDatesBand } from '../dates-band.js';
 import { initFanForm } from '../fan-form.js';
@@ -31,6 +30,5 @@ initContactMail();
 initDatesBand();
 const player = initPlayer();
 initMusicDeck(player);
-initArtistSystem(player);
 initHeroRelease(player);
 initPageMotion();

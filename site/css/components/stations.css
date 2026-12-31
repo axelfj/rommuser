@@ -412,7 +412,7 @@
   grid-template-areas: "label" "name" "when" "count";
   justify-items: start;
   gap: 0;
-  margin: 0 0 80px;
+  margin: 0 0 56px;
   padding: 0;
   border: 0;
 }
@@ -611,55 +611,43 @@
   }
 }
 
-/* ── EL ARTISTA: the bio at the size of a manifesto, then the planets. ── */
+/* ── EL ARTISTA: the title on the left, the bio on the right; one above the other on narrow screens. ── */
 
 .artist-home .artist .artist-bio {
   max-width: none;
 }
 
 .artist-home .artist .artist-bio p {
-  max-width: 24em;
+  max-width: 26em;
   margin: 0;
-  font: 700 clamp(24px,3.3vw,56px)/1.06 var(--font-display);
-  letter-spacing: -.02em;
+  font: 700 clamp(22px,2.3vw,42px)/1.12 var(--font-display);
+  letter-spacing: -.015em;
   text-transform: uppercase;
   color: var(--bone);
 }
 
-/* ── BOOKINGS: the booking address across the screen, the rest in one line under it. ── */
+@media (min-width: 1100px) {
+  .artist-home .artist {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.5fr);
+    gap: clamp(32px,4vw,80px);
+    align-items: start;
+  }
 
-.artist-home .contact .contact-directory {
-  grid-template-columns: repeat(2,minmax(0,max-content));
-  column-gap: clamp(32px,6vw,96px);
+  .artist-home .artist .section-heading {
+    margin: 0;
+  }
 }
 
-.artist-home .contact .contact-entry:first-child {
-  grid-column: 1 / -1;
-}
+/* ── BOOKINGS: three quiet columns, all the same size, with the booking address in the display type. ── */
 
 .artist-home .contact .contact-entry:first-child h3 {
   color: var(--bone);
 }
 
 .artist-home .contact .contact-entry:first-child .contact-direct-links a {
-  font: 700 clamp(22px,7.2vw,128px)/1 var(--font-display);
-  letter-spacing: -.045em;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  transition: color .2s,text-shadow .2s;
-}
-
-@media (hover: hover) {
-  .artist-home .contact .contact-entry:first-child .contact-direct-links a:hover {
-    color: var(--bone);
-    text-shadow: var(--glow);
-  }
-}
-
-@media (max-width: 620px) {
-  .artist-home .contact .contact-directory {
-    grid-template-columns: minmax(0,1fr);
-  }
+  font: 700 clamp(20px,1.7vw,30px)/1.2 var(--font-display);
+  letter-spacing: -.015em;
 }
 
 /* Under each address: COPIADO when a tap copied it (js/contact-mail.js). */

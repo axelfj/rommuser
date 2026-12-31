@@ -45,7 +45,6 @@
   white-space: nowrap;
 }
 
-/* El artista: the bio, at reading width, beside "el sistema", the originals orbiting the RR (artist-system.js). */
 .artist-home .artist {
   position: relative;
   overflow: hidden;
@@ -55,11 +54,6 @@
 .artist-home .artist-bio p {
   font-size: clamp(17px,1.4vw,20px);
   line-height: 1.6;
-}
-
-.artist-home .artist-layout {
-  display: grid;
-  gap: clamp(8px,2vw,24px);
 }
 
 .artist-home .hero .music-labels .label-list {

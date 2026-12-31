@@ -69,9 +69,9 @@
   align-items: center;
   justify-content: center;
   gap: 22px;
-  min-height: clamp(520px,50vw,860px);
-  padding-top: 96px;
-  padding-bottom: 96px;
+  min-height: clamp(400px,31vw,560px);
+  padding-top: 64px;
+  padding-bottom: 64px;
   border: 0;
   text-align: center;
   background: var(--night);
@@ -110,7 +110,7 @@
 
 @media (max-width: 900px) {
   .artist-home .fan-strip {
-    min-height: 620px;
+    min-height: 460px;
   }
 
   .artist-home .fan-strip-copy {
@@ -126,13 +126,13 @@
 
 .artist-home .live .show-log .show-row {
   opacity: 1;
-  padding-top: 18px;
-  padding-bottom: 18px;
+  padding-top: 14px;
+  padding-bottom: 14px;
 }
 
 .artist-home .live .show-log-year {
-  padding-top: 26px;
-  padding-bottom: 40px;
+  padding-top: 22px;
+  padding-bottom: 26px;
 }
 
 /* ── EL ARTISTA and BOOKINGS ── */
@@ -147,31 +147,6 @@
 }
 
 .artist-home .contact {
-  padding-top: var(--section-space);
-  padding-bottom: var(--section-space);
-}
-
-.artist-home .contact .contact-entry:first-child {
-  margin-bottom: 32px;
-}
-
-.artist-home .contact .contact-entry:first-child .contact-direct-links a {
-  padding: .06em 0 .14em;
-  background: var(--laca-ink) 0 0/220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  transition: background-position .9s var(--ease);
-}
-
-.artist-home .contact .contact-entry:first-child .contact-direct-links a::after {
-  background-color: var(--bone);
-}
-
-@media (hover: hover) {
-  .artist-home .contact .contact-entry:first-child .contact-direct-links a:hover {
-    background-position: 100% 0;
-    color: transparent;
-    text-shadow: none;
-  }
+  padding-top: 56px;
+  padding-bottom: 56px;
 }

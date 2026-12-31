@@ -26,7 +26,6 @@
 @import "components/listen-dialog.css" layer(site);
 @import "components/player.css" layer(site);
 @import "components/artist.css" layer(site);
-@import "components/artist-system.css" layer(site);
 @import "components/shows.css" layer(site);
 @import "components/fans.css" layer(site);
 @import "components/contact.css" layer(site);

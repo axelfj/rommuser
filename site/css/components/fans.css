@@ -110,6 +110,7 @@
 /* 16px keeps iPhones from zooming into the NÚCLEO field on tap. */
 .artist-home .fan-strip .fan-form input[type=email] {
   font-size: 16px;
+  background: #121212;
 }
 
 .artist-home .fan-strip {

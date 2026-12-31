@@ -52,7 +52,7 @@
 }
 
 .artist-home .fan-strip .echo {
-  --w: max(1900px,156vw);
+  --w: max(1500px,128vw);
 }
 
 .artist-home .fan-strip>:not(.echo) {

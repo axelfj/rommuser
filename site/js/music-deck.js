@@ -4,7 +4,7 @@
 // in between) and, when the page can play it, ▶ VER EL VISUALIZER (the cover turns into the video) or
 // ▶ ESCUCHAR AQUÍ (the SoundCloud player at the foot of the page). A pre-save shows PRE-SAVE instead.
 // Clicking or tapping a row of the list tunes the deck to it; hovering does not. The cards themselves are untouched, so
-// player.js, release-day.js, the planets and the release automation read them as before; a click that a script
+// player.js, release-day.js and the release automation read them as before; a click that a script
 // sends to a card (the player's PLATAFORMAS) still opens the listen dialog.
 import { tr } from './lib/i18n.js';
 import { PLATFORMS } from './lib/platforms.js';

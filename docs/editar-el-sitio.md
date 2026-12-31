@@ -65,7 +65,7 @@ movimiento; una prueba falla si aparece en otro lado.
 | `components/music.css` | MÚSICA: pestañas y portadas |
 | `components/listen-dialog.css` | La ventana de "dónde escuchar" que abre una portada |
 | `components/player.css` | La barra de abajo mientras suena un tema |
-| `components/artist.css` y `artist-system.css` | El artista: bio, sellos con banderas y el RR con los temas en órbita |
+| `components/artist.css` | El artista: bio y sellos con banderas |
 | `components/shows.css` | EN VIVO: próxima fecha e historial por año |
 | `components/fans.css` | NÚCLEO |
 | `components/contact.css` | BOOKINGS: correos y press kit |
@@ -79,7 +79,7 @@ falla si un archivo CSS vuelve a definir los colores o las fuentes de la marca.
 
 `site/js/pages/` dice qué carga cada página (`home.js`, `studio.js`, `store.js`). Cada archivo de `site/js/` hace
 una cosa: `menu.js`, `music-tabs.js`, `listen-dialog.js`, `release-day.js`, `shows.js`, `dates-band.js`,
-`player.js`, `artist-system.js`, `fan-form.js`, `studio-form.js`, `studio-motion.js`, `header-shrink.js`,
+`player.js`, `fan-form.js`, `studio-form.js`, `studio-motion.js`, `header-shrink.js`,
 `footer-year.js`, `language-link.js`. Lo que comparten está en `site/js/lib/`:
 
 - `dates.js`: el día de hoy en Costa Rica y los nombres de los meses.
