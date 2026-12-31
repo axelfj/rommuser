@@ -128,7 +128,7 @@
   background: linear-gradient(transparent 22%,color-mix(in srgb,var(--night) 88%,transparent) 58%);
 }
 
-.artist-home .hero :is(.hero-top,h2,.eyebrow,.hero-line,.actions,.hero-release,.music-labels) {
+.artist-home .hero :is(h2,.eyebrow,.hero-line,.actions,.hero-release,.music-labels) {
   position: relative;
   z-index: 1;
 }
@@ -136,7 +136,7 @@
 /* On phones and tablets, logo and name stand one above the other in the open centre. */
 @media (max-width: 900px) {
   .artist-home .hero-signature {
-    height: 270px;
+    height: 306px;
   }
 
   .artist-home .hero-signature .echo {
@@ -146,13 +146,13 @@
 
   .hero-signature .signature-logo {
     left: 50%;
-    top: 40%;
+    top: 43%;
     width: min(33%,130px);
   }
 
   .artist-home .hero-signature .signature-name {
     left: 50%;
-    top: 83%;
+    top: 79%;
     width: min(88%,440px);
   }
 

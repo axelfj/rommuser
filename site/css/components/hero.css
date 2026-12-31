@@ -1,21 +1,15 @@
 /* Inicio, the signal: the banner across the screen (components/echo.css), the portrait in a round lens centred under it, the line and
    ESCUCHAR / BOOKINGS on the left, AHORA EN EL AIRE on the right and the FIRMADO EN labels underneath. */
 
-.hero-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.hero-place {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
+/* The flag, on its own, at the top of the banner: over the logo on narrow screens, over the end of the name on wide ones. */
 .hero-flag {
-  flex: none;
-  display: block;
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  left: 50%;
+  width: 30px;
+  height: auto;
+  transform: translateX(-50%);
 }
 
 .artist-home .hero {
@@ -25,7 +19,7 @@
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0,1fr);
-  grid-template-areas: "name" "top" "lens" "tag" "h2" "line" "actions" "release" "labels";
+  grid-template-areas: "name" "lens" "tag" "h2" "line" "actions" "release" "labels";
   align-items: start;
   padding-top: 0;
   padding-bottom: 56px;
@@ -34,10 +28,6 @@
 .artist-home .hero-grid,
 .artist-home .hero-copy {
   display: contents;
-}
-
-.artist-home .hero-top {
-  grid-area: top;
 }
 
 .artist-home .hero h1 {
@@ -129,13 +119,20 @@
 }
 
 @media (min-width: 901px) {
+  .hero-flag {
+    top: 32px;
+    right: 5%;
+    width: clamp(30px,2vw,48px);
+    left: auto;
+    transform: none;
+  }
+
   .artist-home .hero {
     --lens: min(34vw,46vh,480px);
     grid-template-columns: minmax(0,1fr) var(--lens) minmax(0,1fr);
-    grid-template-rows: auto auto 1fr auto auto auto auto;
+    grid-template-rows: auto 1fr auto auto auto auto;
     grid-template-areas:
       "name name name"
-      "top top top"
       "tag lens release"
       "h2 lens release"
       "line lens release"

@@ -96,7 +96,7 @@ footer>.brand {
 }
 
 /* Nothing on the page reads smaller than 12px. */
-.artist-home :is(.hero-top .eyebrow,.section-label span,.music-tabs button,.show-count,.tracks .track-n,.tracks .track-info small,.music-labels .eyebrow,.fan-strip .fan-form .button,.show-row time,.show-row p,.show-row>span,.show-video,.contact-entry h3,.universe-footer>span) {
+.artist-home :is(.section-label span,.music-tabs button,.show-count,.tracks .track-n,.tracks .track-info small,.music-labels .eyebrow,.fan-strip .fan-form .button,.show-row time,.show-row p,.show-row>span,.show-video,.contact-entry h3,.universe-footer>span) {
   font-size: 12px;
 }
 
