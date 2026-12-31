@@ -190,32 +190,6 @@
     width: 100%;
     max-width: 360px;
   }
-
-  /* Beside the lens the card stacks: cover, then name and label, then PLAY HERE under them. */
-  .artist-home .hero .hero-release-play {
-    display: grid;
-    grid-template-columns: 84px minmax(0,1fr);
-    grid-template-areas: "img info" "img cta";
-    gap: 8px 16px;
-    padding: 0 14px 0 0;
-  }
-
-  .artist-home .hero .hero-release-play img {
-    grid-area: img;
-    width: 84px;
-    height: 84px;
-  }
-
-  .artist-home .hero .hero-release-info {
-    grid-area: info;
-    align-self: end;
-  }
-
-  .artist-home .hero .hero-release-cta {
-    grid-area: cta;
-    justify-self: start;
-    align-self: start;
-  }
 }
 
 @media (max-width: 620px) {
@@ -240,12 +214,16 @@
   margin: 0 0 10px;
 }
 
+/* The cover, then name, label and PLAY HERE stacked beside it. The same 12px of room on every side; the words are as
+   tall as the cover, so both start and end on the same lines. */
 .hero-release-play {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: 92px minmax(0,1fr);
+  grid-template-areas: "img info" "img cta";
+  align-content: space-between;
+  gap: 8px 16px;
   width: 100%;
-  padding: 0 16px 0 0;
+  padding: 12px;
   border: 1px solid var(--line-strong);
   background: var(--night);
   color: var(--bone);
@@ -254,18 +232,19 @@
 }
 
 .hero-release-play img {
-  width: 72px;
-  height: 72px;
+  grid-area: img;
+  width: 92px;
+  height: 92px;
   object-fit: cover;
-  flex: none;
 }
 
 .hero-release-info {
+  grid-area: info;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  flex: 1;
+  gap: 6px;
   min-width: 0;
+  padding-top: 3px;
 }
 
 .hero-release-info strong {
@@ -280,8 +259,9 @@
 }
 
 .hero-release-cta {
-  flex: none;
-  padding: 9px 12px 8px;
+  grid-area: cta;
+  place-self: end start;
+  padding: 11px 12px 8px;
   background: var(--bone);
   font: 700 12px/1 var(--font-display);
   letter-spacing: .1em;
@@ -307,31 +287,19 @@
   background: var(--night);
 }
 
-/* On a narrow phone the card stacks too, so the label keeps one line and the button sits under the name. */
-@media (max-width: 479px) {
-  .artist-home .hero .hero-release-play {
-    display: grid;
+/* Beside the lens on a small laptop the card is narrow: a smaller cover keeps the name on one line. */
+@media (min-width: 901px) and (max-width: 1150px) {
+  .hero-release-play {
     grid-template-columns: 84px minmax(0,1fr);
-    grid-template-areas: "img info" "img cta";
-    gap: 8px 14px;
-    padding: 0 12px 0 0;
+    column-gap: 12px;
   }
 
-  .artist-home .hero .hero-release-play img {
-    grid-area: img;
+  .hero-release-play img {
     width: 84px;
     height: 84px;
   }
 
-  .artist-home .hero .hero-release-info {
-    grid-area: info;
-    align-self: end;
-  }
-
-  .artist-home .hero .hero-release-cta {
-    grid-area: cta;
-    justify-self: start;
-    align-self: start;
+  .hero-release-info strong {
+    font-size: 17px;
   }
 }
-
