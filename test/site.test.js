@@ -216,6 +216,12 @@ describe('rommuser.com', () => {
     }
   });
 
+  it('próximas fechas es una cinta que se mueve siempre, sin depender de reducir movimiento', () => {
+    const css = read('css/components/dates-band.css');
+    expect(css).toMatch(/\.dates-tape \{[^}]*animation: dates-roll [^;]*infinite/);
+    expect(css).not.toContain('prefers-reduced-motion');
+  });
+
   it('próximas fechas suma los mixtapes y los tracks de enero, en los dos idiomas', () => {
     for (const page of ['index.html', 'es/index.html', 'en/index.html']) {
       const rows = [...read(page).matchAll(/<li data-date="(2027-01-\d{2})"><b>([^<]+)<\/b>/g)].map((m) => [m[1], m[2]]);

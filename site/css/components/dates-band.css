@@ -1,7 +1,7 @@
 /* The light band under the hero with the next releases and shows (js/dates-band.js fills it from the MÚSICA rows and
    the next-show card). It reads like the scale of a radio dial: one Hueso strip edge to edge, a fine tick scale along
    its foot, PRÓXIMAS FECHAS in Noche ink with an on-air light, and each date as a station: the day big in Noche,
-   the name and what it is underneath. It stands still; only a date that is today pulses. */
+   the name and what it is underneath. The dates run past like a tape; a date that is today pulses. */
 
 .artist-home .dates-band {
   position: relative;
@@ -40,22 +40,46 @@
   box-shadow: 0 0 0 3px color-mix(in srgb,var(--night) 25%,transparent);
 }
 
-/* The dates, in rows of three; two across on tablets and phones. */
+/* The tape: it slides under the label and the pre-save without stopping, and waits while a date is pointed at. */
 .artist-home .dates-track {
-  flex: 1 0 100%;
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  border-top: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-left: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
+}
+
+.artist-home .dates-tape {
+  display: flex;
+  width: max-content;
+  animation: dates-roll var(--roll,40s) linear infinite;
+}
+
+.artist-home .dates-track:has(:focus-visible) .dates-tape {
+  animation-play-state: paused;
+}
+
+/* Only a real pointer pauses it: on a phone a tap would leave it stopped. */
+@media (hover: hover) {
+  .artist-home .dates-track:hover .dates-tape {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes dates-roll {
+  to { transform: translate3d(-50%,0,0); }
 }
 
 .artist-home .dates-item {
   display: grid;
-  grid-template-columns: 48px minmax(0,1fr);
+  flex: none;
+  grid-template-columns: auto auto;
   grid-template-areas: "time name" "time kind";
   align-content: center;
   align-items: center;
   gap: 3px 14px;
-  padding: 16px 16px 12px 0;
+  padding: 16px 32px 12px;
+  border-right: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
+  white-space: nowrap;
   font: 700 clamp(14px,1.25vw,20px)/1.1 var(--font-display);
   letter-spacing: .02em;
   text-transform: uppercase;
@@ -99,7 +123,8 @@
 
 .artist-home .dates-presave {
   align-self: center;
-  margin-left: auto;
+  order: 1;
+  margin-left: 24px;
   padding: 15px 20px 12px;
   background: var(--night);
   color: var(--bone);
@@ -126,9 +151,18 @@
   outline-offset: -4px;
 }
 
-@media (max-width: 1000px) {
+/* Narrow screens: the label and the pre-save on top, the tape below, edge to edge. */
+@media (max-width: 900px) {
+  .artist-home .dates-presave {
+    order: 0;
+    margin-left: auto;
+  }
+
   .artist-home .dates-track {
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    flex: 1 0 calc(100% + var(--gutter)*2);
+    margin: 0 calc(var(--gutter)*-1);
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
   }
 }
 
@@ -144,15 +178,7 @@
   }
 
   .artist-home .dates-item {
-    grid-template-columns: 38px minmax(0,1fr);
-    align-items: start;
-    align-content: start;
-    column-gap: 10px;
-    padding: 14px 10px 10px 0;
-  }
-
-  .artist-home .dates-item small {
-    letter-spacing: .08em;
+    padding: 14px 22px 10px;
   }
 }
 
