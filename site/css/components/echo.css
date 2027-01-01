@@ -92,30 +92,37 @@
   width: 26%;
 }
 
-/* Opening the home page: edge to edge under the bar, a bigger name, and the echoes run on behind the hero. */
+/* Opening the home page: edge to edge under the bar, the photo stands between the logo and the name, each in the
+   middle of its own third, and the echoes run on behind the whole hero, under its dark veil. */
 .artist-home .hero-signature {
-  grid-area: name;
-  height: clamp(200px,20vw,480px);
-  margin: 0 -5.25%;
+  grid-area: 1/1/2/-1;
+  height: auto;
+  align-self: stretch;
+  margin: 0 calc(var(--gutter)*-1);
+  isolation: auto;
   overflow: visible;
   background: none;
-  z-index: 0;
 }
 
 .artist-home .hero-signature .echo {
   --w: 104vw;
-  --x: 14%;
+  --x: 19%;
+  z-index: -1;
   overflow: visible;
 }
 
+.artist-home .hero-signature :is(.signature-logo,.signature-name) {
+  z-index: 1;
+}
+
 .hero-signature .signature-logo {
-  left: 14%;
-  width: 13%;
+  left: 19.5%;
+  width: 14%;
 }
 
 .artist-home .hero-signature .signature-name {
-  left: 77%;
-  width: 36%;
+  left: 80.5%;
+  width: 29.5%;
 }
 
 /* Dark again under the banner, so every word of the hero reads. */
@@ -133,26 +140,27 @@
   z-index: 1;
 }
 
-/* On phones and tablets, logo and name stand one above the other in the open centre. */
+/* On phones and tablets the same order runs downwards: logo, photo, name. */
 @media (max-width: 900px) {
   .artist-home .hero-signature {
-    height: 306px;
+    grid-area: 1/1/4/-1;
   }
 
   .artist-home .hero-signature .echo {
     --w: max(1600px,215vw);
     --x: 50%;
+    --y: 150px;
   }
 
   .hero-signature .signature-logo {
     left: 50%;
-    top: 43%;
-    width: min(33%,130px);
+    top: 124px;
+    width: 124px;
   }
 
   .artist-home .hero-signature .signature-name {
     left: 50%;
-    top: 79%;
+    top: calc(100% - 54px);
     width: min(88%,440px);
   }
 

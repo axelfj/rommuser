@@ -40,11 +40,11 @@
   box-shadow: 0 0 0 3px color-mix(in srgb,var(--night) 25%,transparent);
 }
 
-/* The dates, in rows of four; two across on tablets and phones. */
+/* The dates, in rows of three; two across on tablets and phones. */
 .artist-home .dates-track {
   flex: 1 0 100%;
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   border-top: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
 }
 

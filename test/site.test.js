@@ -220,7 +220,8 @@ describe('rommuser.com', () => {
     for (const page of ['index.html', 'es/index.html', 'en/index.html']) {
       const rows = [...read(page).matchAll(/<li data-date="(2027-01-\d{2})"><b>([^<]+)<\/b>/g)].map((m) => [m[1], m[2]]);
       expect(rows.filter(([, name]) => name.startsWith('ROMMUSER RADIO')).map(([date]) => date.slice(-2))).toEqual(['06', '13', '20', '27']);
-      expect(rows).toHaveLength(7);
+      expect(rows[1]).toEqual(['2027-01-08', 'TASTES GOOD X BALLO']);
+      expect(rows).toHaveLength(5);
     }
   });
 

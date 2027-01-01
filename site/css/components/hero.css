@@ -13,13 +13,14 @@
 }
 
 .artist-home .hero {
-  --lens: min(76vw,400px);
+  --lens: min(70vw,380px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0,1fr);
-  grid-template-areas: "name" "lens" "tag" "h2" "line" "actions" "release" "labels";
+  grid-template-areas: "logo" "lens" "name" "h2" "line" "actions" "release" "labels";
+  grid-template-rows: 200px auto 116px;
   align-items: start;
   padding-top: 0;
   padding-bottom: 56px;
@@ -40,13 +41,13 @@
   grid-area: lens;
   justify-self: center;
   position: relative;
-  z-index: 1;
   width: var(--lens);
   aspect-ratio: 1;
   margin: 0;
 }
 
 .artist-home .hero .portrait img {
+  z-index: 1;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -59,6 +60,7 @@
 
 .artist-home .hero .portrait::before {
   content: "";
+  z-index: 1;
   position: absolute;
   inset: -11px;
   border-radius: 50%;
@@ -66,14 +68,9 @@
   box-shadow: 0 30px 80px -20px rgba(0,0,0,.9);
 }
 
-.artist-home .hero-copy>.eyebrow.red {
-  grid-area: tag;
-  margin: 34px 0 0;
-}
-
 .artist-home .hero h2 {
   grid-area: h2;
-  margin: 14px 0 0;
+  margin: 18px 0 0;
   font-size: clamp(44px,12vw,64px);
   line-height: .95;
 }
@@ -128,26 +125,26 @@
   }
 
   .artist-home .hero {
-    --lens: min(34vw,46vh,480px);
-    grid-template-columns: minmax(0,1fr) var(--lens) minmax(0,1fr);
-    grid-template-rows: auto 1fr auto auto auto auto;
+    --lens: min(24.5vw,44vh,560px);
+    grid-template-columns: minmax(0,1fr) minmax(0,26vw) minmax(0,1fr);
+    grid-template-rows: minmax(calc(var(--lens) + 72px),1fr) auto auto auto auto;
     grid-template-areas:
-      "name name name"
-      "tag lens release"
-      "h2 lens release"
-      "line lens release"
-      "actions lens release"
+      "name lens lens-end"
+      "h2 h2 release"
+      "line . release"
+      "actions . release"
       "labels labels labels";
     column-gap: clamp(24px,3.2vw,56px);
     min-height: calc(100svh - 94px);
   }
 
-  .artist-home .hero-copy>.eyebrow.red {
-    align-self: end;
-    margin-top: 0;
+  /* One line across the banner: the logo, the photo in the exact middle, the name. */
+  .artist-home .hero .portrait {
+    align-self: center;
   }
 
   .artist-home .hero h2 {
+    margin-top: 0;
     font-size: clamp(34px,3.5vw,64px);
   }
 
