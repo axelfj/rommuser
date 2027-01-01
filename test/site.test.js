@@ -109,10 +109,25 @@ describe('rommuser.com', () => {
     expect(row).toContain('data-video="https://www.youtube.com/watch?v=FqLTUEdSlsI"');
     for (const key of ['spotify', 'apple', 'youtube', 'soundcloud', 'amazon', 'tidal', 'beatport']) expect(row).toContain(`data-${key}="https://`);
     expect(row).toContain('<span class="track-type">ESCUCHAR</span>');
-    expect(row).toContain('<time class="release-date latest-release" datetime="2026-12-11">11.12.2026</time>');
+    expect(row).toContain('<time class="release-date" datetime="2026-12-11">11.12.2026</time>');
     expect(row).not.toContain('data-release');
-    expect(read('index.html').match(/latest-release/g)).toHaveLength(1);
     expect(read('en/index.html')).toContain('<strong>JUST GROOVE</strong><small>DECYPHER</small>');
+  });
+
+  it('Obsidian Bug ya salió (25.12.2026, Electric Eden): ESCUCHAR con las plataformas del V.A., el más nuevo en rojo', () => {
+    const row = read('index.html').match(/<button\s+class="track music-choice"\s+data-track="OBSIDIAN BUG"[^>]*>.*?<\/button>/s)?.[0];
+    for (const key of ['spotify', 'apple', 'youtube', 'amazon', 'deezer', 'beatport']) expect(row).toContain(`data-${key}="https://`);
+    expect(row).toContain('<span class="track-type">ESCUCHAR</span>');
+    expect(row).toContain('<time class="release-date latest-release" datetime="2026-12-25">25.12.2026</time>');
+    expect(row).not.toContain('data-release');
+    expect(row).not.toContain('presave');
+    expect(read('index.html').match(/latest-release/g)).toHaveLength(1);
+  });
+
+  it('el pie de página ya dice 2027 antes de que cargue el script', () => {
+    for (const page of ['index.html', 'estudio/index.html', 'tienda/index.html', 'en/index.html', 'descarga/mirage/index.html']) {
+      expect(read(page)).toContain('© 2027 ROMMUSER / COSTA RICA');
+    }
   });
 
   it('suma el remix de Addicted (Larry Latenight) como descarga gratis, primero en REMIXES', () => {
