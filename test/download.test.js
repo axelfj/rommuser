@@ -12,6 +12,7 @@ const PAGES = [
   { slug: 'addicted', folder: '15vW4GPa4QaCHcv9D1JoMRGGTgqFHe9CM' },
   { slug: 'mirage', folder: '1y0IyeHfIuhDDXirE6RkOrrbTLHJ_u0NE' },
   { slug: 'faded', folder: '17z5niS1gybhc6WJzzsoagTGD0579FQHv' },
+  { slug: 'tastes-good-x-ballo', folder: null }, // out 08/01/2027, Drive folder pending
 ];
 
 it.each(PAGES)('la descarga gratis de $slug pide el correo (hoja del Golden Circle), luego el follow en SoundCloud, y el link de Drive nunca está en la página', ({ slug, folder }) => {
@@ -31,7 +32,7 @@ it.each(PAGES)('la descarga gratis de $slug pide el correo (hoja del Golden Circ
   expect(ready[2]).toMatch(/<a class="button download-link"[^>]*>DESCARGAR WAV</);
   for (const network of ['instagram.com/rommuser', 'open.spotify.com/artist/', 'youtube.com/channel/']) expect(ready[2]).toContain(network);
   expect(page).not.toContain('drive.google.com');
-  expect(DOWNLOADS[slug]).toBe(`https://drive.google.com/drive/folders/${folder}?usp=sharing`);
+  expect(DOWNLOADS[slug]).toBe(folder ? `https://drive.google.com/drive/folders/${folder}?usp=sharing` : '');
   expect(page).toContain(`src="/assets/covers/${slug}.webp"`);
   expect(page).not.toMatch(/\.(mp3|wav)"/);
   expect(page).not.toMatch(/hypeddit/i);
@@ -119,6 +120,9 @@ describe('follow de SoundCloud en un clic (site/functions/api/soundcloud)', () =
     expect((await ask((await followCookie('otra-clave')).split(';')[0])).status).toBe(403);
     expect((await ask((await followCookie('secret', Date.now() - 31 * 86400000)).split(';')[0])).status).toBe(403);
     expect((await ask(valid, 'no-existe')).status).toBe(404);
+    // A page that is up before its release: followers hear "come back on release day", nobody gets a link.
+    expect((await ask(valid, 'tastes-good-x-ballo')).status).toBe(503);
+    expect((await ask('', 'tastes-good-x-ballo')).status).toBe(403);
     expect((await ask(valid, '__proto__')).status).toBe(404);
   });
 });

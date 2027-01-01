@@ -45,6 +45,7 @@ const driveLink = async (track) => {
     headers: { Accept: 'application/json' },
   });
   if (response.status === 403) return '';
+  if (response.status === 503) return 'soon';
   if (!response.ok) throw new Error(`link ${response.status}`);
   const { url } = await response.json();
   if (!/^https:\/\/drive\.google\.com\//.test(url || '')) throw new Error('unexpected link');
@@ -70,7 +71,10 @@ export function initDownloadForm(form = document.querySelector('.download-form')
     form.hidden = true;
     try {
       const drive = await driveLink(ready.dataset.track);
-      if (drive) {
+      if (drive === 'soon') {
+        status.textContent = tr('Ya me sigues. La descarga se abre el día del lanzamiento: vuelve pronto.');
+        step.querySelector('.download-soundcloud').hidden = true;
+      } else if (drive) {
         link.href = drive;
         step.hidden = true;
         ready.hidden = false;

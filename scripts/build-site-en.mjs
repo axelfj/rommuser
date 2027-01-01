@@ -58,6 +58,14 @@ export const PAGES = [
     ogImageAlt: 'Faded (ROMMUSER Remix) cover',
     ld: [],
   },
+  {
+    es: 'descarga/tastes-good-x-ballo/index.html', en: 'en/download/tastes-good-x-ballo/index.html', esPath: '/descarga/tastes-good-x-ballo/', enPath: '/en/download/tastes-good-x-ballo/',
+    description: 'Free download: Tastes Good x Ballo (ROMMUSER Mashup) by Curbi & Biscits. Leave your e-mail and the track is yours.',
+    ogTitle: 'Tastes Good x Ballo (ROMMUSER Mashup) · Free download',
+    ogDescription: 'Free download: Tastes Good x Ballo (ROMMUSER Mashup) by Curbi & Biscits. Leave your e-mail and the track is yours.',
+    ogImageAlt: 'Tastes Good x Ballo (ROMMUSER Mashup) cover',
+    ld: [],
+  },
 ];
 
 export const readDictionary = () => JSON.parse(readFileSync(join(siteDir, 'i18n', 'en.json'), 'utf8'));
