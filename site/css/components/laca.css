@@ -34,32 +34,12 @@
 /* The original League Spartan has a narrow space and sits tight already: give titles room to breathe. */
 .artist-home .section-heading h2,
 .artist-home .hero h2,
-.artist-home .artist .artist-bio p,
 .artist-home .fan-strip h2,
 .soon h1,
 .studio-page h1,
 .studio-page h2 {
   letter-spacing: -.018em;
   word-spacing: .1em;
-}
-
-/* ── MÚSICA: the cover on the deck sits in a lacquered frame. ── */
-
-.artist-home .music .deck-cover:not(.is-video) {
-  box-shadow: 0 0 0 10px black,0 0 0 11px color-mix(in srgb,var(--bone) 26%,transparent),0 50px 90px -30px black;
-}
-
-.artist-home .music .deck-info {
-  margin-top: 14px;
-}
-
-.artist-home .music .deck-links a {
-  background: var(--laca);
-}
-
-.artist-home .music .deck-links a:hover,
-.artist-home .music .deck-links a:focus-visible {
-  background: color-mix(in srgb,var(--bone) 16%,black);
 }
 
 /* ── NÚCLEO: the logo in lacquer, bigger than the screen; the words stand in its open centre. ── */
@@ -135,16 +115,7 @@
   padding-bottom: 26px;
 }
 
-/* ── EL ARTISTA and BOOKINGS ── */
-
-.artist-home .artist {
-  border-top: 0;
-}
-
-.artist-home .artist .artist-bio p {
-  max-width: 26em;
-  text-wrap: pretty;
-}
+/* ── BOOKINGS ── */
 
 .artist-home .contact {
   padding-top: 56px;

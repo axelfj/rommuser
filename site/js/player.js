@@ -1,4 +1,4 @@
-// One player for the whole page. The hero's ESCUCHAR and the deck in MÚSICA play through the same SoundCloud
+// One player for the whole page. The hero's ESCUCHAR plays through the same SoundCloud
 // widget, loaded only on the first tap, and a thin bar at the bottom of the screen says what is sounding.
 // A cover in MÚSICA never starts playback: it opens the listen dialog (listen-dialog.js); the bar's PLATAFORMAS
 // opens that same dialog. If SoundCloud can't load, or a browser won't let the hidden widget start (iPhone Safari

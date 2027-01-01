@@ -5,7 +5,7 @@
 // The CSS is in css/components/motion.css. Everything that hides waits for html.motion, so without JavaScript
 // nothing is hidden.
 
-const STATIONS = ['#inicio', '#musica', '#vivo', '#artista', '#contacto'];
+const STATIONS = ['#inicio', '#musica', '#vivo', '#contacto'];
 const RISE = [
   '#vivo .show-row',
   '#contacto .contact-entry',

@@ -65,7 +65,7 @@ movimiento; una prueba falla si aparece en otro lado.
 | `components/music.css` | MÚSICA: pestañas y portadas |
 | `components/listen-dialog.css` | La ventana de "dónde escuchar" que abre una portada |
 | `components/player.css` | La barra de abajo mientras suena un tema |
-| `components/artist.css` | El artista: bio y sellos con banderas |
+| `components/artist.css` | Los sellos con banderas de FIRMADO EN |
 | `components/shows.css` | EN VIVO: próxima fecha e historial por año |
 | `components/fans.css` | NÚCLEO |
 | `components/contact.css` | BOOKINGS: correos y press kit |
@@ -99,7 +99,7 @@ Un mensaje nuevo que escribe un script se escribe como `tr('Texto en español')`
 3. Pon un enlace por plataforma: `data-spotify`, `data-apple`, `data-beatport`, `data-soundcloud`, `data-deezer`,
    `data-amazon`, `data-bandcamp`, `data-youtube`. La ventana de escuchar muestra un logo por cada enlace que tenga.
 4. El tema más nuevo lleva `latest-release` en su `<time>` (sale en rojo). Quítaselo al anterior.
-5. `npm run site`. La órbita de El artista lo toma sola. Si el sello lleva "CON …", agrega su inglés a `en.json`
+5. `npm run site`. Si el sello lleva "CON …", agrega su inglés a `en.json`
    (`npm run site` te avisa si falta).
 
 ### Un tema que todavía no sale (pre-save)

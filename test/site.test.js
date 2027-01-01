@@ -208,6 +208,14 @@ describe('rommuser.com', () => {
     expect(script).toContain("'.dates-more [data-date]'");
   });
 
+  it('los tres tabs de MÚSICA son la misma cuadrícula de portadas, y ya no hay sección EL ARTISTA', () => {
+    const css = read('css/components/music.css');
+    expect(css).not.toMatch(/#(originales|remixes|mixtapes)/);
+    for (const page of ['index.html', 'es/index.html', 'en/index.html', 'estudio/index.html', 'tienda/index.html']) {
+      expect(read(page)).not.toMatch(/href="[^"]*#artista"|class="[^"]*(tracks-year|artist-bio)/);
+    }
+  });
+
   it('próximas fechas suma los mixtapes y los tracks de enero, en los dos idiomas', () => {
     for (const page of ['index.html', 'es/index.html', 'en/index.html']) {
       const rows = [...read(page).matchAll(/<li data-date="(2027-01-\d{2})"><b>([^<]+)<\/b>/g)].map((m) => [m[1], m[2]]);
