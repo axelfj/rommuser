@@ -1,6 +1,6 @@
 // GET /api/soundcloud/callback?code=…&state=… (SoundCloud sends the visitor here after they accept).
 // Follows ROMMUSER with the visitor's token and returns them to the download page. See ../../_lib/soundcloud.js.
-import { API, COOKIE, PROFILE, TOKEN, cleanLang, cleanSlug, cookie, pagePath, readCookie, redirect } from '../../_lib/soundcloud.js';
+import { API, COOKIE, PROFILE, TOKEN, cleanLang, cleanSlug, cookie, followCookie, pagePath, readCookie, redirect } from '../../_lib/soundcloud.js';
 
 const artistId = async (env, auth) => {
   if (/^\d+$/.test(env.SC_ARTIST_ID || '')) return env.SC_ARTIST_ID;
@@ -16,7 +16,7 @@ export async function onRequestGet({ request, env }) {
   const [state, verifier, rawSlug, rawLang] = readCookie(request, COOKIE).split('.');
   const slug = cleanSlug(rawSlug);
   const lang = cleanLang(rawLang);
-  const back = (result) => redirect(`${pagePath(slug, lang)}?sc=${result}`, cookie('', 0));
+  const back = (result, proof) => redirect(`${pagePath(slug, lang)}?sc=${result}`, cookie('', 0), proof);
   const code = url.searchParams.get('code');
   if (!state || !verifier || !code || url.searchParams.get('state') !== state) return back('error');
   if (!env.SC_CLIENT_ID || !env.SC_CLIENT_SECRET) return back('error');
@@ -39,7 +39,7 @@ export async function onRequestGet({ request, env }) {
     const auth = { Authorization: `OAuth ${token}`, Accept: 'application/json' };
     const follow = await fetch(`${API}/me/followings/${await artistId(env, auth)}`, { method: 'PUT', headers: auth });
     if (!follow.ok) throw new Error(`follow ${follow.status}`);
-    return back('ok');
+    return back('ok', await followCookie(env.SC_CLIENT_SECRET));
   } catch (error) {
     console.log('soundcloud follow failed', error.message);
     return back('error');

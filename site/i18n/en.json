@@ -231,12 +231,13 @@
   "FADED": "FADED",
   "Faded (ROMMUSER Remix) · Descarga gratis | ROMMUSER": "Faded (ROMMUSER Remix) · Free download | ROMMUSER",
   "ZHU · ROMMUSER REMIX": "ZHU · ROMMUSER REMIX",
-  "Deja tu correo y sígueme en una red. El track es tuyo, en WAV y gratis.": "Leave your e-mail and follow me on one network. The track is yours, in WAV, for free.",
   "CONTINUAR": "CONTINUE",
-  "Último paso: sígueme en al menos una red y se abre la descarga.": "Last step: follow me on at least one network and the download opens.",
   "SEGUIR EN SOUNDCLOUD": "FOLLOW ON SOUNDCLOUD",
-  "Con SoundCloud das permiso una vez y el follow queda hecho solo.": "With SoundCloud you give permission once and the follow is done for you.",
   "Listo. Es tuya. Gracias por el follow.": "Done. It's yours. Thanks for the follow.",
-  "Ya me sigues en SoundCloud.": "You're following me on SoundCloud.",
-  "SoundCloud no confirmó el follow. Puedes probar otra vez cuando quieras.": "SoundCloud didn't confirm the follow. You can try again anytime."
+  "SoundCloud no confirmó el follow. Puedes probar otra vez cuando quieras.": "SoundCloud didn't confirm the follow. You can try again anytime.",
+  "Deja tu correo y sígueme en SoundCloud. El track es tuyo, en WAV y gratis.": "Leave your e-mail and follow me on SoundCloud. The track is yours, in WAV, for free.",
+  "Último paso: sígueme en SoundCloud y se abre la descarga.": "Last step: follow me on SoundCloud and the download opens.",
+  "SoundCloud te pide permiso una vez y el follow queda hecho solo.": "SoundCloud asks for permission once and the follow is done for you.",
+  "Si gustas, sígueme también aquí:": "If you like, follow me here too:",
+  "No pudimos abrir la descarga. Recarga la página.": "We couldn't open the download. Reload the page."
 }
