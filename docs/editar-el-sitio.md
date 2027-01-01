@@ -61,7 +61,7 @@ movimiento; una prueba falla si aparece en otro lado.
 | `layout/sections.css` | Márgenes de cada sección, "01 / MÚSICA" y títulos de sección |
 | `components/header.css` | Barra de arriba, menú del teléfono, BOOKINGS, ES / EN |
 | `components/hero.css` | Inicio: foto, frase, botones y FIRMADO EN |
-| `components/dates-band.css` | La franja roja de próximas fechas |
+| `components/dates-band.css` | La franja de próximas fechas. Los mixtapes y descargas que aún no tienen tarjeta se escriben en `.dates-more`, en `index.html` |
 | `components/music.css` | MÚSICA: pestañas y portadas |
 | `components/listen-dialog.css` | La ventana de "dónde escuchar" que abre una portada |
 | `components/player.css` | La barra de abajo mientras suena un tema |

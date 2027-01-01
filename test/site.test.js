@@ -205,6 +205,15 @@ describe('rommuser.com', () => {
     const script = read('js/dates-band.js');
     expect(script).toContain("'.tracks .track[data-release]'");
     expect(script).toContain("'.next-show[data-show-date]'");
+    expect(script).toContain("'.dates-more [data-date]'");
+  });
+
+  it('próximas fechas suma los mixtapes y los tracks de enero, en los dos idiomas', () => {
+    for (const page of ['index.html', 'es/index.html', 'en/index.html']) {
+      const rows = [...read(page).matchAll(/<li data-date="(2027-01-\d{2})"><b>([^<]+)<\/b>/g)].map((m) => [m[1], m[2]]);
+      expect(rows.filter(([, name]) => name.startsWith('ROMMUSER RADIO')).map(([date]) => date.slice(-2))).toEqual(['06', '13', '20', '27']);
+      expect(rows).toHaveLength(7);
+    }
   });
 
   it('acredita los sellos confirmados para Never Be y Echoes', () => {

@@ -40,24 +40,24 @@
   box-shadow: 0 0 0 3px color-mix(in srgb,var(--night) 25%,transparent);
 }
 
+/* The dates, in rows of four; two across on tablets and phones. */
 .artist-home .dates-track {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 0;
+  flex: 1 0 100%;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  border-top: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
 }
 
 .artist-home .dates-item {
   display: grid;
-  grid-template-columns: auto auto;
+  grid-template-columns: 48px minmax(0,1fr);
   grid-template-areas: "time name" "time kind";
+  align-content: center;
   align-items: center;
-  column-gap: 14px;
-  padding: 14px 32px 10px;
-  border-left: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
-  font: 700 clamp(15px,1.5vw,20px)/1.1 var(--font-display);
-  letter-spacing: .03em;
-  white-space: nowrap;
+  gap: 3px 14px;
+  padding: 16px 16px 12px 0;
+  font: 700 clamp(14px,1.25vw,20px)/1.1 var(--font-display);
+  letter-spacing: .02em;
   text-transform: uppercase;
   color: var(--night);
   text-decoration: none;
@@ -126,28 +126,33 @@
   outline-offset: -4px;
 }
 
+@media (max-width: 1000px) {
+  .artist-home .dates-track {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
 @media (max-width: 620px) {
   .artist-home .dates-label {
-    flex: 1 0 100%;
-    padding: 16px 0 8px;
-  }
-
-  .artist-home .dates-track {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .artist-home .dates-item {
-    padding: 10px 0;
-    border-left: 0;
-    border-top: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
-    grid-template-columns: 52px auto;
+    padding-right: 12px;
+    letter-spacing: .1em;
   }
 
   .artist-home .dates-presave {
-    width: 100%;
-    margin: 4px 0 14px;
-    text-align: center;
+    padding: 11px 12px 8px;
+    font-size: 10px;
+  }
+
+  .artist-home .dates-item {
+    grid-template-columns: 38px minmax(0,1fr);
+    align-items: start;
+    align-content: start;
+    column-gap: 10px;
+    padding: 14px 10px 10px 0;
+  }
+
+  .artist-home .dates-item small {
+    letter-spacing: .08em;
   }
 }
 

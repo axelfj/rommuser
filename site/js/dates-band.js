@@ -1,5 +1,6 @@
 // The light band under the hero: the next releases and shows, read from the MÚSICA cards (data-release) and the
-// next-show card (data-show-date), so a date only ever lives in one place. Past dates drop out on their own; with
+// next-show card (data-show-date), so a date only ever lives in one place. Mixtapes and free downloads that have no card
+// until they come out are written in the band's own .dates-more list and link to SoundCloud, where they will appear. Past dates drop out on their own; with
 // nothing ahead the band stays hidden. It stands still: a labelled list of real dates read like stations on a dial,
 // each saying whether it is a release (with its label) or a show and jumping to its section; a date that is today pulses.
 import { MONTHS, todayInCostaRica } from './lib/dates.js';
@@ -25,6 +26,11 @@ function upcomingDates(today) {
     const text = [name, show.dataset.showPlace].filter(Boolean).join(', ');
     if (name && show.dataset.showDate >= today) items.push({ date: show.dataset.showDate, text, kind: tr('EN VIVO'), href: '#vivo' });
   });
+  document.querySelectorAll('.dates-more [data-date]').forEach((row) => {
+    if (row.dataset.date < today) return;
+    const [name, kind] = ['b', 'small'].map((tag) => row.querySelector(tag).textContent.trim());
+    items.push({ date: row.dataset.date, text: name, kind, href: 'https://soundcloud.com/rommuser' });
+  });
   return items.sort((a, b) => (a.date < b.date ? -1 : 1));
 }
 
@@ -35,6 +41,10 @@ function list(items, today) {
     const item = document.createElement('a');
     item.className = 'dates-item';
     item.href = href;
+    if (!href.startsWith('#')) {
+      item.target = '_blank';
+      item.rel = 'noopener noreferrer';
+    }
     if (date === today) item.classList.add('is-today');
     const time = document.createElement('time');
     time.dateTime = date;
@@ -58,7 +68,7 @@ export function initDatesBand() {
   const items = upcomingDates(today);
   if (!items.length) return;
   track.append(list(items, today));
-  // The nearest pre-save gets its button at the end of the band.
+  // The nearest pre-save gets its button beside the band's title.
   const next = items.find((i) => i.presave);
   if (next) {
     const cta = document.createElement('a');
@@ -66,9 +76,8 @@ export function initDatesBand() {
     cta.href = next.presave;
     cta.target = '_blank';
     cta.rel = 'noopener noreferrer';
-    cta.textContent = 'PRE-SAVE';
-    cta.setAttribute('aria-label', `PRE-SAVE ${next.text}`);
-    band.append(cta);
+    cta.textContent = `PRE-SAVE ${next.text}`;
+    band.querySelector('.dates-label').after(cta);
   }
   band.hidden = false;
 }
