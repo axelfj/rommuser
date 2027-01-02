@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { onRequestGet as start } from '../site/functions/api/soundcloud/start.js';
 import { onRequestGet as callback } from '../site/functions/api/soundcloud/callback.js';
 import { onRequestGet as link } from '../site/functions/api/descarga/link.js';
+import { onRequestGet as estado } from '../site/functions/api/descarga/estado.js';
+import { isAvailable } from '../site/functions/_lib/downloads.js';
 import { DOWNLOADS } from '../site/functions/_lib/downloads.js';
 import { followCookie } from '../site/functions/_lib/soundcloud.js';
 
@@ -12,7 +14,7 @@ const PAGES = [
   { slug: 'addicted', folder: '15vW4GPa4QaCHcv9D1JoMRGGTgqFHe9CM' },
   { slug: 'mirage', folder: '1y0IyeHfIuhDDXirE6RkOrrbTLHJ_u0NE' },
   { slug: 'faded', folder: '17z5niS1gybhc6WJzzsoagTGD0579FQHv' },
-  { slug: 'tastes-good-x-ballo', folder: null }, // out 08/01/2027, Drive folder pending
+  { slug: 'tastes-good-x-ballo', folder: '192AdtnnGe4qSSV5Thi-mj1ZZ7w5g0FJa' }, // opens 08/01/2027
 ];
 
 it.each(PAGES)('la descarga gratis de $slug pide el correo (hoja del Golden Circle), luego el follow en SoundCloud, y el link de Drive nunca está en la página', ({ slug, folder }) => {
@@ -124,5 +126,36 @@ describe('follow de SoundCloud en un clic (site/functions/api/soundcloud)', () =
     expect((await ask(valid, 'tastes-good-x-ballo')).status).toBe(503);
     expect((await ask('', 'tastes-good-x-ballo')).status).toBe(403);
     expect((await ask(valid, '__proto__')).status).toBe(404);
+  });
+});
+
+describe('Tastes Good x Ballo antes de su día (08.01.2027, hora de Costa Rica)', () => {
+  it('solo se abre el día del lanzamiento y con la carpeta puesta', () => {
+    expect(isAvailable('tastes-good-x-ballo', '2027-01-07')).toBe(false);
+    expect(isAvailable('tastes-good-x-ballo', '2027-01-08', { ...DOWNLOADS, 'tastes-good-x-ballo': '' })).toBe(false); // the day itself, without a folder
+    expect(isAvailable('mirage', '2027-01-07')).toBe(true);
+    expect(isAvailable('no-existe', '2027-01-08')).toBe(false);
+  });
+
+  it('con la carpeta ya configurada sigue cerrada hasta el 8 y se abre ese día', () => {
+    const withFolder = { ...DOWNLOADS, 'tastes-good-x-ballo': 'https://drive.google.com/drive/folders/test' };
+    expect(isAvailable('tastes-good-x-ballo', '2027-01-07', withFolder)).toBe(false);
+    expect(isAvailable('tastes-good-x-ballo', '2027-01-08', withFolder)).toBe(true);
+    expect(isAvailable('tastes-good-x-ballo', '2027-01-09', withFolder)).toBe(true);
+  });
+
+  it('/api/descarga/estado dice si está disponible y su fecha, nunca el link', async () => {
+    const ask = async (track) => estado({ request: new Request(`https://rommuser.com/api/descarga/estado?track=${track}`) });
+    const soon = await ask('tastes-good-x-ballo');
+    expect(await soon.json()).toEqual({ available: false, release: '2027-01-08' });
+    const open = await (await ask('mirage')).text();
+    expect(JSON.parse(open)).toEqual({ available: true, release: null });
+    expect(open).not.toContain('drive.google.com');
+    expect((await ask('__proto__')).status).toBe(404);
+  });
+
+  it('la página avisa la fecha antes del formulario, en ES y EN', () => {
+    expect(read('descarga/tastes-good-x-ballo/index.html')).toMatch(/<p class="download-soon" data-release="2027-01-08" hidden>Sale el 08\.01\.2027\.[^<]*<\/p>\s*<form/);
+    expect(read('en/download/tastes-good-x-ballo/index.html')).toContain('<p class="download-soon" data-release="2027-01-08" hidden>Out 08.01.2027.');
   });
 });

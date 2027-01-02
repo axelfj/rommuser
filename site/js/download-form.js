@@ -8,10 +8,14 @@
 //    comes back with ?sc=ok and a signed cookie.
 // 3) /api/descarga/link hands over the Drive folder only with that cookie; the link is never in the page.
 // A browser that already left its e-mail, or followed in the last 30 days, skips that step on every download page.
+// The Apps Script answer is opaque, so "e-mail sent" never means "signed up": the page keeps the WAV open but only says
+// the e-mail was sent, and offers to leave it again if the NÚCLEO welcome doesn't arrive (same lesson as #73).
 import { isEmail, sendToAppsScript } from './lib/forms.js';
+import { todayInCostaRica } from './lib/dates.js';
 import { pageLanguage, tr } from './lib/i18n.js';
 import { createChallenge } from './lib/turnstile.js';
 
+// Remembers that this browser SENT an e-mail (enough to skip the form), never that the signup was saved.
 const EMAIL_DONE = 'rommuser-descarga-correo';
 
 const remembered = () => {
@@ -52,12 +56,54 @@ const driveLink = async (track) => {
   return url;
 };
 
+// "Out on …" above the form while a download isn't open yet: from its date in the page, then from the server, which also
+// knows whether the Drive folder is set (never the link itself).
+async function showAvailability(note = document.querySelector('.download-soon'), track = document.querySelector('.download-ready')?.dataset.track) {
+  if (!note || !track) return;
+  note.hidden = !(note.dataset.release > todayInCostaRica());
+  try {
+    const response = await fetch(`/api/descarga/estado?track=${encodeURIComponent(track)}`, { headers: { Accept: 'application/json' } });
+    if (response.ok) note.hidden = !!(await response.json()).available;
+  } catch {
+    // Offline or no server: the date in the page decides.
+  }
+}
+
 export function initDownloadForm(form = document.querySelector('.download-form')) {
+  showAvailability();
   const step = document.querySelector('.download-step');
   const ready = document.querySelector('.download-ready');
   if (!form || !step || !ready) return;
   const status = step.querySelector('.download-follow-status');
   const link = ready.querySelector('.download-link');
+
+  // "Didn't get the welcome? Leave your e-mail again": shown whenever the form is skipped or already sent.
+  const retry = document.createElement('p');
+  retry.className = 'download-note download-retry';
+  retry.hidden = true;
+  const again = document.createElement('button');
+  again.type = 'button';
+  again.className = 'text-link';
+  again.textContent = tr('DEJAR MI CORREO OTRA VEZ');
+  retry.append(`${tr('¿No te llegó la bienvenida de NÚCLEO?')} `, again);
+  ready.after(retry);
+  let emailStep = false;
+  const emailDone = () => {
+    remember();
+    unlock();
+  };
+  const showEmailStep = () => {
+    form.hidden = false;
+    step.hidden = true;
+    ready.hidden = true;
+    retry.hidden = true;
+    if (!emailStep) initEmailStep(form, emailDone);
+    emailStep = true;
+  };
+  again.addEventListener('click', () => {
+    showEmailStep();
+    form.querySelector('#fan-email')?.focus();
+  });
 
   const result = soundcloudResult();
   if (result === 'error') status.textContent = tr('SoundCloud no confirmó el follow. Puedes probar otra vez cuando quieras.');
@@ -69,6 +115,7 @@ export function initDownloadForm(form = document.querySelector('.download-form')
 
   const unlock = async () => {
     form.hidden = true;
+    retry.hidden = false;
     try {
       const drive = await driveLink(ready.dataset.track);
       if (drive === 'soon') {
@@ -91,11 +138,7 @@ export function initDownloadForm(form = document.querySelector('.download-form')
     unlock();
     return;
   }
-  form.hidden = false;
-  initEmailStep(form, () => {
-    remember();
-    unlock();
-  });
+  showEmailStep();
 }
 
 function initEmailStep(form, done) {
@@ -132,7 +175,8 @@ function initEmailStep(form, done) {
       body.set('origen', form.dataset.source || '');
       body.set('cf-turnstile-response', challenge.token);
       await sendToAppsScript(form.dataset.endpoint, body);
-      // The answer is opaque: the request left, which is all a free download needs.
+      // The answer is opaque: the request left, which is enough to open the download, but not proof of the signup.
+      status.textContent = '';
       done();
     } catch {
       status.textContent = tr('No pudimos confirmar el envío. Inténtalo otra vez.');

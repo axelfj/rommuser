@@ -1,6 +1,8 @@
 // The light band under the hero: the next releases and shows, read from the MÚSICA cards (data-release) and the
 // next-show card (data-show-date), so a date only ever lives in one place. Mixtapes and free downloads that have no card
-// until they come out are written in the band's own .dates-more list and link to SoundCloud, where they will appear. Past dates drop out on their own; with
+// until they come out are written in the band's own .dates-more list and link to SoundCloud, where they will appear; a free
+// download with its own page (data-download = its slug) links to that page, taken from its DESCARGAS card so the link is
+// already in the page's language. Past dates drop out on their own; with
 // nothing ahead the band stays hidden. It is a tape that never stops moving (it waits under the pointer or the
 // keyboard focus, so a date can be tapped); each date reads like a station on a dial, saying whether it is a release (with its label) or a show and jumping to its section; a date that is today pulses.
 import { MONTHS, todayInCostaRica } from './lib/dates.js';
@@ -30,7 +32,9 @@ export function upcomingDates(today) {
   document.querySelectorAll('.dates-more [data-date]').forEach((row) => {
     if (row.dataset.date < today) return;
     const [name, kind] = ['b', 'small'].map((tag) => row.querySelector(tag).textContent.trim());
-    items.push({ date: row.dataset.date, text: name, kind, href: 'https://soundcloud.com/rommuser' });
+    const slug = row.dataset.download;
+    const card = slug && [...document.querySelectorAll('.tracks a.download')].find((a) => a.getAttribute('href').split('/').includes(slug));
+    items.push({ date: row.dataset.date, text: name, kind, href: card ? card.getAttribute('href') : 'https://soundcloud.com/rommuser' });
   });
   return items.sort((a, b) => (a.date < b.date ? -1 : 1));
 }
@@ -42,7 +46,7 @@ function list(items, today) {
     const item = document.createElement('a');
     item.className = 'dates-item';
     item.href = href;
-    if (!href.startsWith('#')) {
+    if (/^[a-z]+:/.test(href)) {
       item.target = '_blank';
       item.rel = 'noopener noreferrer';
     }
