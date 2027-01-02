@@ -453,3 +453,12 @@
     padding: 0 5px;
   }
 }
+
+/* The narrowest phones (320 px): the date and the action no longer fit side by side under a cover half the screen
+   wide, so each gets its own line instead of printing over each other. */
+@media (max-width: 374px) {
+  .artist-home .music .tracks .music-choice.track {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "cover" "info" "date" "action";
+  }
+}
