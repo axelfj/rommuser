@@ -1,11 +1,11 @@
 // Home page motion: the page is a radio. Each section is a station; the menu underlines the station on screen, and each time a new station comes in
 // one red line sweeps down the screen. Each station opens like a slit of light the first time it is seen, and shows,
-// contacts and the Golden Circle tip up into place. Transforms and opacity only, so iPhones keep 60 fps.
+// contacts and the NÚCLEO tip up into place. Transforms and opacity only, so iPhones keep 60 fps.
 // It plays for everyone, also with the system's reduce-motion setting on (Axel, 18.11).
 // The CSS is in css/components/motion.css. Everything that hides waits for html.motion, so without JavaScript
 // nothing is hidden.
 
-const STATIONS = ['#inicio', '#musica', '#vivo', '#artista', '#contacto'];
+const STATIONS = ['#inicio', '#musica', '#vivo', '#contacto'];
 const RISE = [
   '#vivo .show-row',
   '#contacto .contact-entry',

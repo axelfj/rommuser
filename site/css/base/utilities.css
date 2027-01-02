@@ -1,9 +1,9 @@
-/* Small helpers used anywhere: .sr-only hides text on screen but keeps it for screen readers; .red is the brand
-   red. */
+/* Small helpers used anywhere: .sr-only hides text on screen but keeps it for screen readers; .red is the
+   mark beside a hero eyebrow (it kept its name; the colour is Hueso). */
 
 .red {
   color: var(--bone);
-  border-left: 5px solid var(--red);
+  border-left: 5px solid var(--bone);
   padding-left: 12px;
 }
 

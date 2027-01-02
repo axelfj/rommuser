@@ -43,6 +43,12 @@ header {
   height: 58px;
 }
 
+/* The full name at small size: flat, in the original League Spartan. The hero carries the thread version. */
+.brand .brand-name {
+  width: 132px;
+  height: auto;
+}
+
 nav {
   display: flex;
   gap: 32px;
@@ -62,7 +68,7 @@ header nav {
 }
 
 /* Release columns share one height; content sits at the center. */
-/* Studio, Golden Circle teaser, artist credentials, language link */
+/* Studio, NÚCLEO teaser, artist credentials, language link */
 .language-toggle {
   font: 700 14px var(--font-display);
   color: var(--bone);
@@ -87,7 +93,7 @@ header nav {
 
 nav a[aria-current=page] {
   text-decoration: underline;
-  text-decoration-color: var(--red);
+  text-decoration-color: var(--bone);
   text-underline-offset: 8px;
 }
 

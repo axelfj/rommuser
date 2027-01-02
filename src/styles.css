@@ -155,10 +155,10 @@ p {
   justify-content: center;
   min-height: var(--control-height);
   padding: 15px 25px;
-  border: var(--control-border) solid var(--red);
+  border: var(--control-border) solid var(--bone);
   border-radius: var(--control-radius);
-  background: var(--red);
-  color: var(--bone);
+  background: var(--bone);
+  color: var(--night);
   text-decoration: none;
   font: 700 var(--step--1) var(--font-body);
   letter-spacing: var(--tracking-button);
@@ -458,7 +458,7 @@ button:focus-visible,
 
 .nav .nav-cta {
   padding: 9px 0;
-  border-bottom: 2px solid var(--red);
+  border-bottom: 2px solid var(--bone);
 }
 
 .nav a:not(.nav-cta):hover,
@@ -466,7 +466,7 @@ button:focus-visible,
 .foot a:hover {
   color: var(--bone);
   text-decoration: underline;
-  text-decoration-color: var(--red);
+  text-decoration-color: var(--bone);
   text-underline-offset: 8px;
 }
 
@@ -511,7 +511,7 @@ button:focus-visible,
 }
 
 .link:hover {
-  text-decoration-color: var(--red);
+  text-decoration-color: var(--bone);
 }
 
 /* Página de plugins */
@@ -519,7 +519,7 @@ button:focus-visible,
   display: inline-block;
   margin: 0 0 var(--space-3);
   padding: 4px 10px;
-  border: var(--control-border) solid var(--red);
+  border: var(--control-border) solid var(--bone);
   color: var(--bone);
   font-size: var(--step--2);
   font-weight: 700;
@@ -537,7 +537,7 @@ button:focus-visible,
 }
 
 .beta-note {
-  border-left: 3px solid var(--red);
+  border-left: 3px solid var(--bone);
 }
 
 .beta-note h2,

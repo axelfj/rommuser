@@ -103,18 +103,21 @@
   border-color: transparent transparent transparent currentColor;
 }
 
-/* MÚSICA is a wall of covers. All three tabs (Originales, Remixes / Edits, Mixtapes) use the same card, laid over
+/* MÚSICA is a wall of covers. All three tabs (Originales, Remixes, Edits & Mashups, Mixtapes) use the same card, laid over
    the same row markup, so player.js, system.js and the platform list read it as before. A release whose artwork
    isn't in yet shows the RR on Noche. .music in each selector keeps these rules above the older row rules. */
 .artist-home .music .tracks {
   display: grid;
-  grid-template-columns: repeat(5,minmax(0,1fr));
-  gap: 44px 24px;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 56px clamp(20px,2.6vw,64px);
+  align-items: start;
 }
 
 .artist-home .music .tracks .music-choice.track {
   display: grid;
   grid-template-columns: minmax(0,1fr) auto;
+  grid-template-areas: 'cover cover' 'info info' 'date action';
+  align-content: start;
   align-items: center;
   gap: 0 10px;
   min-height: 0;
@@ -137,7 +140,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/assets/rr-light.svg") center/30% no-repeat;
+  background: url("/assets/logo-light.svg") center/30% no-repeat;
   opacity: .2;
 }
 
@@ -146,14 +149,15 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.05);
   transition: transform .5s ease,filter .4s ease;
 }
 
-/* The wall rests in black and white, like the rest of the page; a cover takes its colour back under the pointer
-   and while it plays. */
-.artist-home .music .tracks .track.is-current .track-cover img {
-  filter: none;
+/* REMIXES, EDITS & MASHUPS comes in two groups, each under its own title. */
+.artist-home .music .tracks-group {
+  grid-column: 1/-1;
+  margin: 14px 0 -20px;
+  font: 700 clamp(22px,2vw,34px)/1 var(--font-display);
+  color: var(--bone);
 }
 
 /* A mixtape without its own artwork gets a cover in the style of the catalog covers: its name and ROMMUSER over
@@ -190,6 +194,7 @@
 
 .artist-home .music .tracks .track-info {
   grid-area: info;
+  display: flex;
   gap: 4px;
   margin-top: 14px;
 }
@@ -236,7 +241,7 @@
 }
 
 .artist-home .music .tracks .track.is-current .track-cover {
-  box-shadow: inset 0 0 0 2px var(--red);
+  box-shadow: inset 0 0 0 2px var(--bone);
 }
 
 .artist-home .music .tracks .track.is-playing .track-cover::after {
@@ -246,7 +251,7 @@
   right: 0;
   bottom: 0;
   height: 3px;
-  background: var(--red);
+  background: var(--bone);
 }
 
 /* Connected category tabs with a shared baseline and selected underline. */
@@ -275,7 +280,7 @@
 }
 
 .artist-home .music-tabs button[aria-selected="true"] {
-  border-bottom-color: var(--red);
+  border-bottom-color: var(--bone);
   background: transparent;
   color: var(--bone);
   box-shadow: none;
@@ -287,7 +292,7 @@
 }
 
 .artist-home .tracks .track.is-current .track-type {
-  color: var(--red);
+  color: var(--bone);
 }
 
 .artist-home .tracks .track.is-playing:not(.presave) .track-type::before {
@@ -317,7 +322,7 @@
     box-shadow: none;
     color: var(--bone);
     text-decoration: underline;
-    text-decoration-color: var(--red);
+    text-decoration-color: var(--bone);
     text-underline-offset: 5px;
   }
 
@@ -339,6 +344,12 @@
   }
 }
 
+@media (min-width: 1800px) {
+  .artist-home .music .tracks {
+    grid-template-columns: repeat(6,minmax(0,1fr));
+  }
+}
+
 @media (max-width: 1099px) {
   .artist-home .music .tracks {
     grid-template-columns: repeat(3,minmax(0,1fr));
@@ -352,14 +363,14 @@
 
   .artist-home .music-tabs {
     display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-columns: 1fr 1.5fr 1fr;
   }
 }
 
 @media (max-width: 719px) {
   .artist-home .music .tracks {
     grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 32px 16px;
+    gap: 34px 16px;
   }
 
   .artist-home .music .tracks .release-date {
@@ -413,47 +424,5 @@
 
   .artist-home .music-tabs button {
     padding: 0 5px;
-  }
-}
-
-@supports (grid-template-rows: subgrid) {
-  /* Every card in a row shares the same tracks (subgrid): covers, titles, labels and dates line up across the row
-     even when a title or a label takes two lines. */
-  .artist-home .music .tracks {
-    row-gap: 0;
-  }
-
-  .artist-home .music .tracks .music-choice.track {
-    grid-row: span 4;
-    grid-template-rows: subgrid;
-    grid-template-areas: 'cover cover' 'title title' 'label label' 'date action';
-    align-content: normal;
-    padding-bottom: 44px;
-  }
-
-  .artist-home .music .tracks .track-info {
-    display: contents;
-  }
-
-  .artist-home .music .tracks .track-info strong {
-    grid-area: title;
-    align-self: start;
-    margin-top: 14px;
-  }
-
-  .artist-home .music .tracks .track-info small {
-    grid-area: label;
-    align-self: start;
-    margin-top: 4px;
-  }
-}
-
-@supports (grid-template-rows: subgrid) {
-  @media (max-width: 719px) {
-    .artist-home .music .tracks .music-choice.track {
-      grid-row: span 5;
-      grid-template-areas: 'cover cover' 'title title' 'label label' 'date date' 'action action';
-      padding-bottom: 32px;
-    }
   }
 }

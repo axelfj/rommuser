@@ -1,4 +1,4 @@
-// Golden Circle sign-up. Sends the e-mail to the Apps Script in data-endpoint (integraciones/fans-sheet.gs) behind a
+// NÚCLEO sign-up. Sends the e-mail to the Apps Script in data-endpoint (integraciones/fans-sheet.gs) behind a
 // Turnstile check, with the page language and where the fan came from: ?ref=CODE (a promoter or DJ code) and
 // ?utm_source or the referring site. Both are kept in the browser, so a fan who arrives via a link and signs up
 // later still counts for that link.

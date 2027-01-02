@@ -49,14 +49,10 @@ describe('rommuser.com', () => {
     expect(scripts()).not.toContain('navigator.languages');
   });
 
-  it('un solo reproductor: el hero, las filas de MÚSICA y el sistema suenan con SoundCloud, leyendo las filas de la lista', () => {
-    const system = read('js/artist-system.js');
+  it('un solo reproductor: el hero, y las filas de MÚSICA suenan con SoundCloud, leyendo las filas de la lista', () => {
     const player = read('js/player.js');
-    expect(system).toContain("'#originales .track[data-track]'");
     expect(player).toContain("'#musica .tracks .track[data-soundcloud]:not(.presave)'");
-    // The planets get the page's one player, created first.
-    expect(read('js/pages/home.js')).toContain('initArtistSystem(player);');
-    for (const file of [system, player]) for (const name of ['HOLY', 'PIECES', 'JUST GROOVE', 'TIKIKAI']) expect(file).not.toContain(name);
+    for (const name of ['HOLY', 'PIECES', 'JUST GROOVE', 'TIKIKAI']) expect(player).not.toContain(name);
     expect(read('index.html')).toContain('<script src="build/home.js"></script>');
     const headers = read('_headers');
     expect(headers.match(/script-src ([^;]+);/)[1].split(' ')).toContain('https://w.soundcloud.com');
@@ -86,7 +82,8 @@ describe('rommuser.com', () => {
     for (const page of ['index.html', 'en/index.html']) {
       const panel = read(page).match(/<div id="mixtapes" role="tabpanel"[^>]*>(.*?)<\/div><\/div>/s)[1];
       const sessions = panel.match(/<button class="track music-choice" type="button" data-track="[^"]+" data-soundcloud="https:\/\/soundcloud\.com\/rommuser\/[a-z0-9-]+"(?: data-youtube="https:\/\/www\.youtube\.com\/watch\?v=[\w-]+")?>/g);
-      expect(sessions.length).toBeGreaterThanOrEqual(10);
+      // Only the sessions that are public on SoundCloud (Axel, 31.12).
+      expect(sessions.length).toBeGreaterThanOrEqual(3);
     }
   });
 
@@ -97,14 +94,14 @@ describe('rommuser.com', () => {
     expect(page.match(/class="music-labels"/g)).toHaveLength(1);
   });
 
-  it('la política de seguridad deja que el formulario del Golden Circle envíe', () => {
+  it('la política de seguridad deja que el formulario de NÚCLEO envíe', () => {
     const endpoint = read('index.html').match(/class="fan-form" data-endpoint="([^"]+)"/)[1];
     const connect = read('_headers').match(/connect-src ([^;]+);/)[1].split(' ');
     expect(connect).toContain(new URL(endpoint).origin);
     expect(connect).toContain('https://script.googleusercontent.com');
   });
 
-  it('Just Groove ya salió (11.12.2026, Decypher): ESCUCHAR con sus plataformas y el visualizer, el más nuevo en rojo', () => {
+  it('Just Groove ya salió (11.12.2026, Decypher): ESCUCHAR con sus plataformas y el visualizer', () => {
     const row = read('index.html').match(/<button\s+class="track music-choice"\s+data-track="JUST GROOVE"[^>]*>.*?<\/button>/s)?.[0];
     expect(row).toContain('data-video="https://www.youtube.com/watch?v=FqLTUEdSlsI"');
     for (const key of ['spotify', 'apple', 'youtube', 'soundcloud', 'amazon', 'tidal', 'beatport']) expect(row).toContain(`data-${key}="https://`);
@@ -112,16 +109,6 @@ describe('rommuser.com', () => {
     expect(row).toContain('<time class="release-date" datetime="2026-12-11">11.12.2026</time>');
     expect(row).not.toContain('data-release');
     expect(read('en/index.html')).toContain('<strong>JUST GROOVE</strong><small>DECYPHER</small>');
-  });
-
-  it('Obsidian Bug ya salió (25.12.2026, Electric Eden): ESCUCHAR con las plataformas del V.A., el más nuevo en rojo', () => {
-    const row = read('index.html').match(/<button\s+class="track music-choice"\s+data-track="OBSIDIAN BUG"[^>]*>.*?<\/button>/s)?.[0];
-    for (const key of ['spotify', 'apple', 'youtube', 'amazon', 'deezer', 'beatport']) expect(row).toContain(`data-${key}="https://`);
-    expect(row).toContain('<span class="track-type">ESCUCHAR</span>');
-    expect(row).toContain('<time class="release-date latest-release" datetime="2026-12-25">25.12.2026</time>');
-    expect(row).not.toContain('data-release');
-    expect(row).not.toContain('presave');
-    expect(read('index.html').match(/latest-release/g)).toHaveLength(1);
   });
 
   it('MÚSICA tiene un tab DESCARGAS con las cuatro descargas gratis, cada una a su página', () => {
@@ -143,6 +130,22 @@ describe('rommuser.com', () => {
     for (const page of ['index.html', 'estudio/index.html', 'tienda/index.html', 'en/index.html', 'descarga/mirage/index.html']) {
       expect(read(page)).toContain('© 2027 ROMMUSER / COSTA RICA');
     }
+  });
+
+  it('Obsidian Bug ya salió (25.12.2026, Electric Eden): una fila como las demás, la más nueva', () => {
+    const row = read('index.html').match(/<button\s+class="track music-choice"\s+data-track="OBSIDIAN BUG"[^>]*>.*?<\/button>/s)?.[0];
+    for (const key of ['spotify', 'apple', 'youtube', 'amazon', 'deezer', 'beatport']) expect(row).toContain(`data-${key}="https://`);
+    expect(row).toContain('<span class="track-type">ESCUCHAR</span>');
+    expect(row).toContain('<time class="release-date latest-release" datetime="2026-12-25">25.12.2026</time>');
+    expect(read('index.html').match(/latest-release/g)).toHaveLength(1);
+  });
+
+  it('separa remixes de mashups y edits igual que los títulos de SoundCloud', () => {
+    const panel = read('index.html').match(/<div id="remixes"[^>]*>.*?<\/div>\s*<\/div>/s)[0];
+    const [remixes, edits] = panel.split('MASHUPS &amp; EDITS');
+    const names = (html) => [...html.matchAll(/data-track="([^"]+)"/g)].map((match) => match[1]);
+    expect(names(remixes).every((name) => name.endsWith('(ROMMUSER REMIX)'))).toBe(true);
+    expect(names(edits)).toEqual(['MACHINES (ROMMUSER EDIT)', 'THRILLER (ROMMUSER EDIT)']);
   });
 
   it('suma el remix de Addicted (Larry Latenight) como descarga gratis, primero en REMIXES', () => {
@@ -170,7 +173,7 @@ describe('rommuser.com', () => {
     expect(app).toContain("element.hidden = isTrack && !href;");
   });
 
-  it('BOOKINGS, sin credenciales escritas, Golden Circle después de la música, sin repetir enlaces en la página', () => {
+  it('BOOKINGS, sin credenciales escritas, NÚCLEO después de la música, sin repetir enlaces en la página', () => {
     for (const path of ['index.html', 'en/index.html']) {
       const html = read(path);
       const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
@@ -223,6 +226,30 @@ describe('rommuser.com', () => {
     const script = read('js/dates-band.js');
     expect(script).toContain("'.tracks .track[data-release]'");
     expect(script).toContain("'.next-show[data-show-date]'");
+    expect(script).toContain("'.dates-more [data-date]'");
+  });
+
+  it('los tres tabs de MÚSICA son la misma cuadrícula de portadas, y ya no hay sección EL ARTISTA', () => {
+    const css = read('css/components/music.css');
+    expect(css).not.toMatch(/#(originales|remixes|mixtapes)/);
+    for (const page of ['index.html', 'es/index.html', 'en/index.html', 'estudio/index.html', 'tienda/index.html']) {
+      expect(read(page)).not.toMatch(/href="[^"]*#artista"|class="[^"]*(tracks-year|artist-bio)/);
+    }
+  });
+
+  it('próximas fechas es una cinta que se mueve siempre, sin depender de reducir movimiento', () => {
+    const css = read('css/components/dates-band.css');
+    expect(css).toMatch(/\.dates-tape \{[^}]*animation: dates-roll [^;]*infinite/);
+    expect(css).not.toContain('prefers-reduced-motion');
+  });
+
+  it('próximas fechas suma los mixtapes y los tracks de enero, en los dos idiomas', () => {
+    for (const page of ['index.html', 'es/index.html', 'en/index.html']) {
+      const rows = [...read(page).matchAll(/<li data-date="(2027-01-\d{2})"><b>([^<]+)<\/b>/g)].map((m) => [m[1], m[2]]);
+      expect(rows.filter(([, name]) => name.startsWith('ROMMUSER RADIO')).map(([date]) => date.slice(-2))).toEqual(['06', '13', '20', '27']);
+      expect(rows[1]).toEqual(['2027-01-08', 'TASTES GOOD X BALLO']);
+      expect(rows).toHaveLength(5);
+    }
   });
 
   it('acredita los sellos confirmados para Never Be y Echoes', () => {

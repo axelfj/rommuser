@@ -25,7 +25,7 @@ describe('tokens de marca', () => {
 
   it.each(['index.html', 'plugins/index.html'])('studio.rommuser.com/%s muestra el mismo RR que rommuser.com y el mismo color de barra', (path) => {
     const html = read(path);
-    expect(html).toContain('src="/site/assets/rr-light.svg"');
+    expect(html).toContain('src="/site/assets/logo-light.svg"');
     expect(html).toContain('<meta name="theme-color" content="#121212" />');
   });
 

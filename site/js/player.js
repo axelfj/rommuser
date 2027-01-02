@@ -1,10 +1,10 @@
-// One player for the whole page. The hero's ESCUCHAR and the planets in El artista play through the same SoundCloud
+// One player for the whole page. The hero's ESCUCHAR plays through the same SoundCloud
 // widget, loaded only on the first tap, and a thin bar at the bottom of the screen says what is sounding.
 // A cover in MÚSICA never starts playback: it opens the listen dialog (listen-dialog.js); the bar's PLATAFORMAS
 // opens that same dialog. If SoundCloud can't load, or a browser won't let the hidden widget start (iPhone Safari
 // blocks it), after 7 seconds without sound the page stops trying and opens the listen dialog instead.
 // The tracks are the released MÚSICA cards (a release counts from its own day, Costa Rica time) that have a SoundCloud link, newest first, then the remixes (no date).
-// initPlayer() returns { tracks, play, next, close, on(listener), current, playing } for artist-system.js.
+// initPlayer() returns { tracks, play, next, close, on(listener), current, playing }.
 import { shortDate, todayInCostaRica } from './lib/dates.js';
 import { tr } from './lib/i18n.js';
 

@@ -61,13 +61,13 @@ movimiento; una prueba falla si aparece en otro lado.
 | `layout/sections.css` | Márgenes de cada sección, "01 / MÚSICA" y títulos de sección |
 | `components/header.css` | Barra de arriba, menú del teléfono, BOOKINGS, ES / EN |
 | `components/hero.css` | Inicio: foto, frase, botones y FIRMADO EN |
-| `components/dates-band.css` | La franja roja de próximas fechas |
+| `components/dates-band.css` | La franja de próximas fechas. Los mixtapes y descargas que aún no tienen tarjeta se escriben en `.dates-more`, en `index.html` |
 | `components/music.css` | MÚSICA: pestañas y portadas |
 | `components/listen-dialog.css` | La ventana de "dónde escuchar" que abre una portada |
 | `components/player.css` | La barra de abajo mientras suena un tema |
-| `components/artist.css` y `artist-system.css` | El artista: bio, sellos con banderas y el RR con los temas en órbita |
+| `components/artist.css` | Los sellos con banderas de FIRMADO EN |
 | `components/shows.css` | EN VIVO: próxima fecha e historial por año |
-| `components/fans.css` | Golden Circle |
+| `components/fans.css` | NÚCLEO |
 | `components/contact.css` | BOOKINGS: correos y press kit |
 | `components/footer.css` | Pie de página |
 | `pages/store.css`, `pages/studio.css` | /tienda y /estudio |
@@ -79,7 +79,7 @@ falla si un archivo CSS vuelve a definir los colores o las fuentes de la marca.
 
 `site/js/pages/` dice qué carga cada página (`home.js`, `studio.js`, `store.js`). Cada archivo de `site/js/` hace
 una cosa: `menu.js`, `music-tabs.js`, `listen-dialog.js`, `release-day.js`, `shows.js`, `dates-band.js`,
-`player.js`, `artist-system.js`, `fan-form.js`, `studio-form.js`, `studio-motion.js`, `header-shrink.js`,
+`player.js`, `fan-form.js`, `studio-form.js`, `studio-motion.js`, `header-shrink.js`,
 `footer-year.js`, `language-link.js`. Lo que comparten está en `site/js/lib/`:
 
 - `dates.js`: el día de hoy en Costa Rica y los nombres de los meses.
@@ -99,7 +99,7 @@ Un mensaje nuevo que escribe un script se escribe como `tr('Texto en español')`
 3. Pon un enlace por plataforma: `data-spotify`, `data-apple`, `data-beatport`, `data-soundcloud`, `data-deezer`,
    `data-amazon`, `data-bandcamp`, `data-youtube`. La ventana de escuchar muestra un logo por cada enlace que tenga.
 4. El tema más nuevo lleva `latest-release` en su `<time>` (sale en rojo). Quítaselo al anterior.
-5. `npm run site`. La órbita de El artista lo toma sola. Si el sello lleva "CON …", agrega su inglés a `en.json`
+5. `npm run site`. Si el sello lleva "CON …", agrega su inglés a `en.json`
    (`npm run site` te avisa si falta).
 
 ### Un tema que todavía no sale (pre-save)

@@ -1,4 +1,4 @@
-// Newsletter del Golden Circle: segmentos, mail merge desde un borrador de Gmail, bajas y referidos.
+// Newsletter de NÚCLEO: segmentos, mail merge desde un borrador de Gmail, bajas y referidos.
 // Va en el MISMO proyecto de Apps Script que fans-sheet.gs (la hoja FANS DE ROMMUSER):
 // Extensiones > Apps Script > + > Script > "newsletter", pegar este archivo y guardar.
 // La guía paso a paso está en docs/newsletter.md.
@@ -50,7 +50,7 @@ const BAJAS = 'Bajas';
 // ---------- Menú en la hoja ----------
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Golden Circle')
+  SpreadsheetApp.getUi().createMenu('NÚCLEO')
     .addItem('Configurar (una sola vez)', 'setupNewsletter')
     .addSeparator()
     .addItem('Contar destinatarios (fila seleccionada)', 'countSelected')
@@ -163,7 +163,7 @@ function sendQueue() {
       sh.getRange(row, 7).setValue(sent);
       if (todo.length === batch.length) {
         mark_(c, 'ENVIADA', 'Terminada · ' + stamp_());
-        MailApp.sendEmail(ALERT_TO, 'Golden Circle: campaña ' + c.id + ' enviada', 'Salieron ' + sent + ' correos. El detalle está en la pestaña ' + SENDS + '.');
+        MailApp.sendEmail(ALERT_TO, 'NÚCLEO: campaña ' + c.id + ' enviada', 'Salieron ' + sent + ' correos. El detalle está en la pestaña ' + SENDS + '.');
       } else {
         mark_(c, 'ENVIANDO', 'Faltan ' + (todo.length - batch.length) + ' · ' + stamp_());
       }
@@ -287,7 +287,7 @@ function sendOne_(tpl, r, c, prefix) {
   let html = fill_(tpl.html, vars, true);
   let text = fill_(tpl.text, vars, false);
   if (!/\{\{\s*baja/.test(tpl.html)) {
-    const leave = en ? 'Leave the Golden Circle' : 'Salir del Golden Circle';
+    const leave = en ? 'Leave NÚCLEO' : 'Salir de NÚCLEO';
     html += '<p style="font-size:12px;color:#888;margin-top:32px"><a href="' + escape_(vars.baja) + '" style="color:#888">' + leave + '</a></p>';
     text += '\n\n' + leave + ': ' + vars.baja;
   }
@@ -347,8 +347,8 @@ function creditReferral_(sheet, code, newEmail) {
     const total = Number(rows[i][COL.referidos - 1] || 0) + 1;
     sheet.getRange(i + 2, COL.referidos).setValue(total);
     if (REFERRAL_MILESTONES.indexOf(total) !== -1) {
-      MailApp.sendEmail(ALERT_TO, 'Golden Circle: ' + owner + ' llegó a ' + total + ' referidos',
-        owner + ' ya trajo ' + total + ' personas al Golden Circle con su enlace (código ' + code + '). ' +
+      MailApp.sendEmail(ALERT_TO, 'NÚCLEO: ' + owner + ' llegó a ' + total + ' referidos',
+        owner + ' ya trajo ' + total + ' personas a NÚCLEO con su enlace (código ' + code + '). ' +
         'Revisa en la hoja que sean correos reales (columna "Referido por") y decide el premio.');
     }
     return code;
@@ -384,15 +384,15 @@ function doGet(e) {
     body = '<p>Este enlace no es válido. Escríbenos a contact@rommuser.com.</p><p>This link is not valid. Write to contact@rommuser.com.</p>';
   } else if (p.ok === '1') {
     addBaja_(email, 'Enlace de baja');
-    body = '<p>Listo. Saliste del Golden Circle. Gracias por haber estado.</p><p>Done. You left the Golden Circle. Thank you for being here.</p>';
+    body = '<p>Listo. Saliste de NÚCLEO. Gracias por haber estado.</p><p>Done. You left NÚCLEO. Thank you for being here.</p>';
   } else {
     const url = leaveLink_(email) + '&ok=1';
-    body = '<p>' + escape_(email) + '</p><p><a target="_top" href="' + escape_(url) + '" style="color:#EAE6E5">SALIR DEL GOLDEN CIRCLE / LEAVE</a></p>';
+    body = '<p>' + escape_(email) + '</p><p><a target="_top" href="' + escape_(url) + '" style="color:#EAE6E5">SALIR DE NÚCLEO / LEAVE</a></p>';
   }
   return HtmlService.createHtmlOutput(
     '<div style="background:#12130F;color:#EAE6E5;padding:48px 28px;font:16px/1.65 Arial,sans-serif;min-height:100vh">' +
     '<p style="font-weight:700;letter-spacing:.12em">ROMMUSER</p>' + body + '</div>')
-    .setTitle('ROMMUSER · Golden Circle');
+    .setTitle('ROMMUSER · NÚCLEO');
 }
 
 function addBaja_(email, why) {

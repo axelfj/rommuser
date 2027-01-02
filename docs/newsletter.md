@@ -1,4 +1,4 @@
-# Newsletter del Golden Circle
+# Newsletter de NÚCLEO
 
 Todo vive en la hoja **FANS DE ROMMUSER** y sale desde **contact@** con Gmail. No hay servicio externo
 (Brevo queda para cuando la lista sea de cientos).
@@ -45,7 +45,7 @@ Para agregar otra hoja, se suma un bloque en `SOURCES` al inicio de `newsletter.
    - Reemplaza todo el archivo `Código.gs` con `integraciones/fans-sheet.gs`.
    - Botón **+** > Script > nómbralo `newsletter` y pega `integraciones/newsletter.gs`.
    - Guarda.
-3. **Configurar.** Recarga la hoja: aparece el menú **Golden Circle**. Elige *Configurar (una sola vez)* y acepta
+3. **Configurar.** Recarga la hoja: aparece el menú **NÚCLEO**. Elige *Configurar (una sola vez)* y acepta
    los permisos (ahora pide Gmail, porque lee borradores y envía). Esto:
    - agrega las columnas Segmento, Código, Referido por, Referidos y Estado, y da código a quien ya estaba;
    - crea las pestañas Campañas, Envíos y Bajas;
@@ -58,7 +58,7 @@ Para agregar otra hoja, se suma un bloque en `SOURCES` al inicio de `newsletter.
 
 ## Cada newsletter
 
-1. En Gmail (contact@) escribe un **borrador** con el asunto que quieras, por ejemplo `Golden Circle · Noviembre`.
+1. En Gmail (contact@) escribe un **borrador** con el asunto que quieras, por ejemplo `NÚCLEO · Noviembre`.
    Puedes usar:
    - `{{nombre|amigo}}`: el nombre si existe (promotores y estudio), si no, lo que va después de la barra;
    - `{{link_referido}}`: el enlace personal de cada fan (a los demás les llega rommuser.com/#lista);
@@ -69,11 +69,11 @@ Para agregar otra hoja, se suma un bloque en `SOURCES` al inicio de `newsletter.
 
    | ID | Asunto del borrador | Segmentos | Idioma | Programada para | Estado |
    | --- | --- | --- | --- | --- | --- |
-   | 2026-11-pieces | Golden Circle · Noviembre | Fans, Promotores | ES | 11/11/2026 9:00 | BORRADOR |
+   | 2026-11-pieces | NÚCLEO · Noviembre | Fans, Promotores | ES | 11/11/2026 9:00 | BORRADOR |
 
    - Idioma: `ES`, `EN` o `TODOS`. Para mandar en dos idiomas, haz dos borradores y dos filas.
    - Programada para: vacío = apenas se apruebe.
-3. Con la fila seleccionada: menú Golden Circle > *Contar destinatarios* (escribe en Notas cuántos y de qué
+3. Con la fila seleccionada: menú NÚCLEO > *Contar destinatarios* (escribe en Notas cuántos y de qué
    segmento) y *Enviarme una prueba* (llega a contact@ con `[PRUEBA]`).
 4. Si la prueba está bien, cambia Estado a **APROBADA**. Desde ahí sale sola: 40 por hora, máximo 250 al día.
    La pestaña Envíos registra cada correo y al terminar llega un aviso a contact@. Para frenar, pon **PAUSADA**.

@@ -1,33 +1,28 @@
-/* Inicio, the signal: ROMMUSER across the screen, the portrait in a round lens centred under it, the line and
-   ESCUCHAR / BOOKINGS on the left, AHORA EN EL AIRE on the right and the FIRMADO EN labels underneath. The wordmark sits in front of the lens so it always reads in full. */
+/* Inicio, the signal: the banner across the screen (components/echo.css), the portrait in a round lens centred under it, the line and
+   ESCUCHAR / BOOKINGS on the left, AHORA EN EL AIRE on the right and the FIRMADO EN labels underneath. */
 
-.hero-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.hero-place {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
+/* The flag, on its own, at the top of the banner: over the logo on narrow screens, over the end of the name on wide ones. */
 .hero-flag {
-  flex: none;
-  display: block;
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  left: 50%;
+  width: 30px;
+  height: auto;
+  transform: translateX(-50%);
 }
 
 .artist-home .hero {
-  --lens: min(76vw,400px);
+  --lens: min(70vw,380px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0,1fr);
-  grid-template-areas: "top" "name" "lens" "tag" "h2" "line" "actions" "release" "labels";
+  grid-template-areas: "logo" "lens" "name" "h2" "line" "actions" "release" "labels";
+  grid-template-rows: 200px auto 116px;
   align-items: start;
-  padding-top: 28px;
+  padding-top: 0;
   padding-bottom: 56px;
 }
 
@@ -36,36 +31,23 @@
   display: contents;
 }
 
-.artist-home .hero-top {
-  grid-area: top;
-}
-
 .artist-home .hero h1 {
-  grid-area: name;
-  position: relative;
-  z-index: 2;
-  justify-self: center;
-  margin: 22px 0 28px;
-  font-size: clamp(62px,17.5vw,300px);
-  line-height: .86;
-  letter-spacing: -.055em;
-  white-space: nowrap;
-  color: var(--bone);
-  text-shadow: 0 0 .25em color-mix(in srgb,var(--night) 55%,transparent);
+  margin: 0;
+  line-height: 0;
 }
 
-/* The lens: the real photo, round, in black and white with fine scan lines and a red rim. */
+/* The lens: the real photo, round, in black and white inside a rim of polished lacquer. */
 .artist-home .hero .portrait {
   grid-area: lens;
   justify-self: center;
   position: relative;
-  z-index: 1;
   width: var(--lens);
   aspect-ratio: 1;
   margin: 0;
 }
 
 .artist-home .hero .portrait img {
+  z-index: 1;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -73,34 +55,31 @@
   border-radius: 50%;
   object-fit: cover;
   object-position: 60% 22%;
-  filter: grayscale(1) contrast(1.2) brightness(.7);
-  box-shadow: 0 0 0 1px var(--red),0 0 70px -8px rgba(200,29,37,.7);
+  filter: grayscale(1) contrast(1.15) brightness(.82);
 }
 
-.artist-home .hero .portrait::after {
+.artist-home .hero .portrait::before {
   content: "";
+  z-index: 1;
   position: absolute;
-  inset: 0;
+  inset: -11px;
   border-radius: 50%;
-  background: repeating-linear-gradient(180deg,transparent 0 3px,color-mix(in srgb,var(--night) 32%,transparent) 3px 5px);
-  pointer-events: none;
-}
-
-.artist-home .hero-copy>.eyebrow.red {
-  grid-area: tag;
-  margin: 34px 0 0;
+  background: var(--laca-ring);
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.9);
 }
 
 .artist-home .hero h2 {
   grid-area: h2;
-  margin: 14px 0 0;
+  margin: 18px 0 0;
   font-size: clamp(44px,12vw,64px);
   line-height: .95;
 }
 
 .artist-home .hero h2 span {
-  color: var(--red);
-  text-shadow: 0 0 22px rgba(200,29,37,.6);
+  background: var(--laca-ink) 0 0/220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .artist-home .hero-line {
@@ -137,33 +116,35 @@
 }
 
 @media (min-width: 901px) {
+  .hero-flag {
+    top: 32px;
+    right: 5%;
+    width: clamp(30px,2vw,48px);
+    left: auto;
+    transform: none;
+  }
+
   .artist-home .hero {
-    --lens: min(34vw,54vh,480px);
-    grid-template-columns: minmax(0,1fr) var(--lens) minmax(0,1fr);
-    grid-template-rows: auto auto 1fr auto auto auto auto;
+    --lens: min(24.5vw,44vh,560px);
+    grid-template-columns: minmax(0,1fr) minmax(0,26vw) minmax(0,1fr);
+    grid-template-rows: minmax(calc(var(--lens) + 72px),1fr) auto auto auto auto;
     grid-template-areas:
-      "top top top"
-      "name name name"
-      "tag lens release"
-      "h2 lens release"
-      "line lens release"
-      "actions lens release"
+      "name lens lens-end"
+      "h2 h2 release"
+      "line . release"
+      "actions . release"
       "labels labels labels";
     column-gap: clamp(24px,3.2vw,56px);
     min-height: calc(100svh - 94px);
   }
 
-  .artist-home .hero h1 {
-    margin-top: 18px;
-    font-size: clamp(62px,15.4vw,300px);
-  }
-
-  .artist-home .hero-copy>.eyebrow.red {
-    align-self: end;
-    margin-top: 0;
+  /* One line across the banner: the logo, the photo in the exact middle, the name. */
+  .artist-home .hero .portrait {
+    align-self: center;
   }
 
   .artist-home .hero h2 {
+    margin-top: 0;
     font-size: clamp(34px,3.5vw,64px);
   }
 
@@ -173,32 +154,6 @@
     margin: 0;
     width: 100%;
     max-width: 360px;
-  }
-
-  /* Beside the lens the card stacks: cover, then name and label, then the red PLAY HERE under them. */
-  .artist-home .hero .hero-release-play {
-    display: grid;
-    grid-template-columns: 84px minmax(0,1fr);
-    grid-template-areas: "img info" "img cta";
-    gap: 8px 16px;
-    padding: 0 14px 0 0;
-  }
-
-  .artist-home .hero .hero-release-play img {
-    grid-area: img;
-    width: 84px;
-    height: 84px;
-  }
-
-  .artist-home .hero .hero-release-info {
-    grid-area: info;
-    align-self: end;
-  }
-
-  .artist-home .hero .hero-release-cta {
-    grid-area: cta;
-    justify-self: start;
-    align-self: start;
   }
 }
 
@@ -213,7 +168,7 @@
   }
 }
 
-/* AHORA EN EL AIRE (js/hero-release.js): cover, name and a red PLAY HERE; a tap swaps it for the video. */
+/* AHORA EN EL AIRE (js/hero-release.js): cover, name and PLAY HERE; a tap swaps it for the video. */
 .hero-release {
   width: 100%;
   max-width: 520px;
@@ -224,12 +179,16 @@
   margin: 0 0 10px;
 }
 
+/* The cover, then name, label and PLAY HERE stacked beside it. The same 12px of room on every side; the words are as
+   tall as the cover, so both start and end on the same lines. */
 .hero-release-play {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: 92px minmax(0,1fr);
+  grid-template-areas: "img info" "img cta";
+  align-content: space-between;
+  gap: 8px 16px;
   width: 100%;
-  padding: 0 16px 0 0;
+  padding: 12px;
   border: 1px solid var(--line-strong);
   background: var(--night);
   color: var(--bone);
@@ -238,18 +197,19 @@
 }
 
 .hero-release-play img {
-  width: 72px;
-  height: 72px;
+  grid-area: img;
+  width: 92px;
+  height: 92px;
   object-fit: cover;
-  flex: none;
 }
 
 .hero-release-info {
+  grid-area: info;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  flex: 1;
+  gap: 6px;
   min-width: 0;
+  padding-top: 3px;
 }
 
 .hero-release-info strong {
@@ -264,12 +224,14 @@
 }
 
 .hero-release-cta {
-  flex: none;
-  padding: 9px 12px 8px;
-  background: var(--red);
+  grid-area: cta;
+  place-self: end start;
+  padding: 11px 12px 8px;
+  background: var(--bone);
   font: 700 12px/1 var(--font-display);
   letter-spacing: .1em;
   white-space: nowrap;
+  color: var(--night);
 }
 
 .hero-release-play:hover .hero-release-cta {
@@ -290,31 +252,19 @@
   background: var(--night);
 }
 
-/* On a narrow phone the card stacks too, so the label keeps one line and the button sits under the name. */
-@media (max-width: 479px) {
-  .artist-home .hero .hero-release-play {
-    display: grid;
+/* Beside the lens on a small laptop the card is narrow: a smaller cover keeps the name on one line. */
+@media (min-width: 901px) and (max-width: 1150px) {
+  .hero-release-play {
     grid-template-columns: 84px minmax(0,1fr);
-    grid-template-areas: "img info" "img cta";
-    gap: 8px 14px;
-    padding: 0 12px 0 0;
+    column-gap: 12px;
   }
 
-  .artist-home .hero .hero-release-play img {
-    grid-area: img;
+  .hero-release-play img {
     width: 84px;
     height: 84px;
   }
 
-  .artist-home .hero .hero-release-info {
-    grid-area: info;
-    align-self: end;
-  }
-
-  .artist-home .hero .hero-release-cta {
-    grid-area: cta;
-    justify-self: start;
-    align-self: start;
+  .hero-release-info strong {
+    font-size: 17px;
   }
 }
-
