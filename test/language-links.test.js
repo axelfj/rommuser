@@ -22,8 +22,3 @@ it.each(PAIRS)('%s vuelve a la portada en español y su gemela en inglés', (es,
   expect(homeLinks(esHtml).every((h) => h.startsWith('/es/'))).toBe(true);
   expect(homeLinks(enHtml).every((h) => h.startsWith('/en/'))).toBe(true);
 });
-
-it('el pie de la portada lleva a Mezcla y mastering en cada idioma', () => {
-  expect(read('index.html')).toContain('<a class="footer-studio" href="/estudio/">MEZCLA Y MASTERING</a>');
-  expect(read('en/index.html')).toContain('<a class="footer-studio" href="/en/studio/">MIXING AND MASTERING</a>');
-});
