@@ -1,6 +1,7 @@
-// Home page motion: each section is a station; the menu underlines the station on screen. Each section fades and lifts
-// into place the first time it is seen (the 2026 scanner, a sweeping line and a slit opening, went with the 2027 look:
-// Axel, 02.01.2027), and shows, contacts and the NÚCLEO tip up into place. Transforms and opacity only, so iPhones keep 60 fps.
+// Home page motion: each section is a station; the menu underlines the station on screen. The first time a section is
+// seen, the logo's energy passes through it: two lit thread logos open out from the middle of what shows of it and fade
+// (the 2026 scanner, a sweeping line and a slit opening, went with the 2027 look: Axel, 02.01.2027, "que sea como esa
+// energía"). Shows, contacts and the NÚCLEO tip up into place. Transforms and opacity only, so iPhones keep 60 fps.
 // It plays for everyone, also with the system's reduce-motion setting on (Axel, 18.11).
 // The CSS is in css/components/motion.css. Everything that hides waits for html.motion, so without JavaScript
 // nothing is hidden.
@@ -67,7 +68,8 @@ function onFirstSight(elements, options, show) {
 }
 
 // How long a section takes to open, and its curve: the same numbers as .motion .aperture.is-open in motion.css.
-export const OPEN_MS = 450;
+export const OPEN_MS = 900;
+const ENERGY_MS = 1600;
 const OPEN_CURVE = [0.6, 0, 0.25, 1];
 
 // The time (0 to 1) at which a CSS cubic-bezier curve reaches a given progress, so a row can come in at the very
@@ -114,7 +116,22 @@ export function initPageMotion() {
   // read from the scroll position and not an IntersectionObserver: Chrome counts a closed section as only its slit,
   // which is half a screen or more below the section's top, so the opening came late.
   const open = (section) => {
-    section.classList.add('is-open');
+    section.classList.add('is-open', 'is-charging');
+    // The energy opens from the middle of what is on screen of the section, so a tall section still shows it.
+    const seen = section.getBoundingClientRect();
+    const middle = (Math.max(0, seen.top) + Math.min(innerHeight, seen.bottom)) / 2 - seen.top;
+    const waves = [0, 1].map(() => {
+      const wave = document.createElement('i');
+      wave.className = 'energy';
+      wave.style.top = `${Math.round(middle)}px`;
+      wave.setAttribute('aria-hidden', 'true');
+      section.append(wave);
+      return wave;
+    });
+    setTimeout(() => {
+      waves.forEach((w) => w.remove());
+      section.classList.remove('is-charging');
+    }, ENERGY_MS + 400);
     const box = section.getBoundingClientRect();
     const half = box.height / 2 || 1;
     for (const el of section.querySelectorAll('.rise:not(.is-in)')) {
@@ -123,7 +140,7 @@ export function initPageMotion() {
       later.unobserve(el);
       const mid = r.top + r.height / 2 - box.top;
       const reach = Math.min(1, Math.abs(mid - half) / half);
-      riseIn(el, curveTime(reach) * OPEN_MS * 0.85);
+      riseIn(el, curveTime(reach) * OPEN_MS * 0.5);
     }
   };
   const closed = new Set(apertures);
