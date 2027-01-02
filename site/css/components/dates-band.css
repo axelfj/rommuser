@@ -1,6 +1,6 @@
 /* The light band under the hero with the next releases and shows (js/dates-band.js fills it from the MÚSICA rows and
-   the next-show card). It reads like the scale of a radio dial: one Hueso strip edge to edge, a fine tick scale along
-   its foot, PRÓXIMAS FECHAS in Noche ink with an on-air light, and each date as a station: the day big in Noche,
+   the next-show card). It reads like the scale of a radio dial: one clean Hueso strip edge to edge (no tick scale: Axel 02/01/2027),
+   PRÓXIMAS FECHAS in Noche ink with an on-air light, and each date as a station: the day big in Noche,
    the name and what it is underneath. The dates run past like a tape; a date that is today pulses. */
 
 .artist-home .dates-band {
@@ -9,11 +9,8 @@
   flex-wrap: wrap;
   align-items: stretch;
   gap: 0;
-  padding: 0 var(--gutter) 14px;
-  background:
-    linear-gradient(90deg,var(--night) 1px,transparent 1px) 0 100%/48px 12px repeat-x,
-    linear-gradient(90deg,color-mix(in srgb,var(--night) 55%,transparent) 1px,transparent 1px) 0 100%/8px 6px repeat-x,
-    var(--bone);
+  padding: 0 var(--gutter);
+  background: var(--bone);
   color: var(--night);
 }
 
