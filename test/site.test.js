@@ -218,8 +218,9 @@ describe('rommuser.com', () => {
 
   it('próximas fechas es una cinta que se mueve siempre, sin depender de reducir movimiento', () => {
     const css = read('css/components/dates-band.css');
-    expect(css).toMatch(/\.dates-tape \{[^}]*animation: dates-roll [^;]*infinite/);
+    expect(css).toMatch(/\.dates-track \{[^}]*touch-action: pan-y/);
     expect(css).not.toContain('prefers-reduced-motion');
+    expect(read('js/dates-band.js')).not.toContain('prefers-reduced-motion');
   });
 
   it('próximas fechas suma los mixtapes y los tracks de enero, en los dos idiomas', () => {
