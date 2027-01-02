@@ -7,3 +7,15 @@ export const DOWNLOADS = {
   faded: 'https://drive.google.com/drive/folders/17z5niS1gybhc6WJzzsoagTGD0579FQHv?usp=sharing',
   'tastes-good-x-ballo': '', // out Fri 08/01/2027; waiting for Axel's public Drive folder
 };
+
+// Release day (Costa Rica) of a download that isn't out yet. Before it the link stays locked even if the folder is set.
+export const RELEASES = {
+  'tastes-good-x-ballo': '2027-01-08',
+};
+
+export const todayInCostaRica = (now = new Date()) =>
+  new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Costa_Rica' }).format(now);
+
+// Open only when its day has come and its Drive folder is set.
+export const isAvailable = (slug, today = todayInCostaRica(), folders = DOWNLOADS) =>
+  Object.hasOwn(folders, slug) && !!folders[slug] && !(RELEASES[slug] && today < RELEASES[slug]);

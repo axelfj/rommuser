@@ -9,6 +9,7 @@
 // 3) /api/descarga/link hands over the Drive folder only with that cookie; the link is never in the page.
 // A browser that already left its e-mail, or followed in the last 30 days, skips that step on every download page.
 import { isEmail, sendToAppsScript } from './lib/forms.js';
+import { todayInCostaRica } from './lib/dates.js';
 import { pageLanguage, tr } from './lib/i18n.js';
 import { createChallenge } from './lib/turnstile.js';
 
@@ -52,7 +53,21 @@ const driveLink = async (track) => {
   return url;
 };
 
+// "Out on …" above the form while a download isn't open yet: from its date in the page, then from the server, which also
+// knows whether the Drive folder is set (never the link itself).
+async function showAvailability(note = document.querySelector('.download-soon'), track = document.querySelector('.download-ready')?.dataset.track) {
+  if (!note || !track) return;
+  note.hidden = !(note.dataset.release > todayInCostaRica());
+  try {
+    const response = await fetch(`/api/descarga/estado?track=${encodeURIComponent(track)}`, { headers: { Accept: 'application/json' } });
+    if (response.ok) note.hidden = !!(await response.json()).available;
+  } catch {
+    // Offline or no server: the date in the page decides.
+  }
+}
+
 export function initDownloadForm(form = document.querySelector('.download-form')) {
+  showAvailability();
   const step = document.querySelector('.download-step');
   const ready = document.querySelector('.download-ready');
   if (!form || !step || !ready) return;

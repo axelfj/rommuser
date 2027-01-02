@@ -356,14 +356,17 @@
   }
 }
 
+/* Four tabs: one row of four while the titles fit, two equal columns on narrow phones. */
 @media (max-width: 900px) {
-  .music-tabs button:last-child {
-    grid-column: auto;
-  }
-
   .artist-home .music-tabs {
     display: grid;
-    grid-template-columns: 1fr 1.5fr 1fr;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 559px) {
+  .artist-home .music-tabs {
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 }
 
