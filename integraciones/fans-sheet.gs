@@ -107,6 +107,7 @@ function reply_(status) {
 
 const WELCOME = {
   es: {
+    name: 'NÚCLEO',
     subject: 'Ya estás dentro de NÚCLEO',
     lines: [
       'Gracias por entrar a NÚCLEO, la lista de ROMMUSER.',
@@ -118,9 +119,10 @@ const WELCOME = {
     leave: 'Si en algún momento quieres salir del círculo, responde a este correo con la palabra DESCONECTAR o usa este enlace:',
   },
   en: {
-    subject: 'You are in NÚCLEO',
+    name: 'CORE',
+    subject: 'You are in CORE',
     lines: [
-      'Thank you for joining NÚCLEO, the ROMMUSER list.',
+      'Thank you for joining CORE, the ROMMUSER list.',
       'This is a small, close space. What never makes it to social media lands here first: music before anyone else, secret dates, VIP access to selected nights, merch pre-sales and what happens in the studio.',
       'No extra emails. Only when it matters.',
       'Until then, close your eyes. Feel.',
@@ -138,7 +140,7 @@ function sendWelcome_(email, lang) {
   const body = t.lines.join('\n\n') + '\n\n' + t.share + '\n' + share + '\n\n' + signature + '\n\n' + t.leave + '\n' + leave;
   const html =
     '<div style="background:#12130F;color:#EAE6E5;padding:40px 28px;font:16px/1.65 Poppins,Arial,sans-serif">' +
-    '<p style="margin:0 0 28px;font:700 13px Arial,sans-serif;letter-spacing:.12em">NÚCLEO</p>' +
+    '<p style="margin:0 0 28px;font:700 13px Arial,sans-serif;letter-spacing:.12em">' + t.name + '</p>' +
     t.lines.map(l => '<p style="margin:0 0 18px">' + l + '</p>').join('') +
     '<p style="margin:28px 0 6px">' + t.share + '</p>' +
     '<p style="margin:0 0 18px"><a href="' + escape_(share) + '" style="color:#EAE6E5">' + escape_(share) + '</a></p>' +
