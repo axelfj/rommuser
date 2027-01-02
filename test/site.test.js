@@ -111,6 +111,12 @@ describe('rommuser.com', () => {
     expect(read('en/index.html')).toContain('<strong>JUST GROOVE</strong><small>DECYPHER</small>');
   });
 
+  it('el pie de página ya dice 2027 antes de que cargue el script', () => {
+    for (const page of ['index.html', 'estudio/index.html', 'tienda/index.html', 'en/index.html', 'descarga/mirage/index.html']) {
+      expect(read(page)).toContain('© 2027 ROMMUSER / COSTA RICA');
+    }
+  });
+
   it('Obsidian Bug ya salió (25.12.2026, Electric Eden): una fila como las demás, la más nueva', () => {
     const row = read('index.html').match(/<button\s+class="track music-choice"\s+data-track="OBSIDIAN BUG"[^>]*>.*?<\/button>/s)?.[0];
     for (const key of ['spotify', 'apple', 'youtube', 'amazon', 'deezer', 'beatport']) expect(row).toContain(`data-${key}="https://`);

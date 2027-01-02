@@ -6,7 +6,7 @@
 import { MONTHS, todayInCostaRica } from './lib/dates.js';
 import { pageLanguage, tr } from './lib/i18n.js';
 
-function upcomingDates(today) {
+export function upcomingDates(today) {
   const items = [];
   document.querySelectorAll('.tracks .track[data-release]').forEach((card) => {
     const title = card.querySelector('.track-info strong')?.textContent.trim();
@@ -17,7 +17,8 @@ function upcomingDates(today) {
         text: title,
         kind: [tr('LANZAMIENTO'), label].filter(Boolean).join(' · '),
         href: '#musica',
-        presave: card.classList.contains('presave') ? card.href : '',
+        // On release day the card already reads ESCUCHAR (release-day.js), so only a date still ahead asks for a pre-save.
+        presave: card.dataset.release > today && card.classList.contains('presave') ? card.href : '',
       });
     }
   });

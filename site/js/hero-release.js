@@ -20,7 +20,9 @@ export function youtubeId(url) {
 
 export function initHeroRelease(player) {
   const box = document.querySelector('.hero-release');
-  const card = newestRelease(document.querySelectorAll(CARDS), todayInCostaRica());
+  // Only cards whose link is a single playable video: an album playlist (e.g. a V.A. compilation) can't be embedded.
+  const playable = [...document.querySelectorAll(CARDS)].filter((c) => youtubeId(c.dataset.video || c.dataset.youtube));
+  const card = newestRelease(playable, todayInCostaRica());
   const id = youtubeId(card?.dataset.video || card?.dataset.youtube);
   if (!box || !id) return;
   const name = card.querySelector('.track-info strong')?.textContent || '';
