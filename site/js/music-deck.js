@@ -97,6 +97,8 @@ export function initMusicDeck(player) {
       parts.presave.hidden = !presave;
       if (presave) {
         parts.presave.href = card.href;
+        // Pre-saves open the store in a new tab; a free-download page (DESCARGAS) opens right here.
+        parts.presave.target = card.getAttribute('target') || '_self';
         parts.presave.textContent = card.querySelector('.track-type')?.textContent || 'PRE-SAVE';
       }
       const video = youtubeId(card.dataset.video);
