@@ -80,14 +80,33 @@
   gap: 12px 22px;
 }
 
-@media (max-width: 760px) {
+/* Tablets: cover and form side by side at 5 to 6, the title scaled to its column, so the form stays in view and nothing
+   hangs to the left with empty space beside it (Axel 02/01/2027). */
+@media (max-width: 900px) {
   .download {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    padding-top: 32px;
+  }
+
+  .download-body {
+    max-width: none;
+  }
+
+  .download h1 {
+    font-size: clamp(36px, 6.4vw, 60px);
+  }
+}
+
+/* Phones: one centred column, the cover as wide as the text under it. */
+@media (max-width: 639px) {
+  .download {
+    grid-template-columns: minmax(0, 520px);
+    justify-content: center;
     padding-top: 24px;
   }
 
-  .download-cover {
-    max-width: 420px;
+  .download h1 {
+    font-size: clamp(40px, 11vw, 64px);
   }
 }
