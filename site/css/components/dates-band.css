@@ -40,7 +40,8 @@
   box-shadow: 0 0 0 3px color-mix(in srgb,var(--night) 25%,transparent);
 }
 
-/* The tape: it slides under the label and the pre-save without stopping, and waits while a date is pointed at. */
+/* The tape: it slides under the label and the pre-save without stopping, waits while a date is pointed at, and can be
+   dragged either way. */
 .artist-home .dates-track {
   flex: 1 1 0;
   min-width: 0;
@@ -51,22 +52,25 @@
 .artist-home .dates-tape {
   display: flex;
   width: max-content;
-  animation: dates-roll var(--roll,40s) linear infinite;
+  will-change: transform;
 }
 
-.artist-home .dates-track:has(:focus-visible) .dates-tape {
-  animation-play-state: paused;
+/* js/dates-band.js runs the tape and lets it be grabbed: sideways drags are the tape's, up and down still scroll the
+   page (Axel 02/01/2027: "que se pueda mover según yo lo agarre"). */
+.artist-home .dates-track {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-/* Only a real pointer pauses it: on a phone a tap would leave it stopped. */
-@media (hover: hover) {
-  .artist-home .dates-track:hover .dates-tape {
-    animation-play-state: paused;
-  }
+.artist-home .dates-track.is-dragging {
+  cursor: grabbing;
 }
 
-@keyframes dates-roll {
-  to { transform: translate3d(-50%,0,0); }
+.artist-home .dates-track img,
+.artist-home .dates-track a {
+  -webkit-user-drag: none;
 }
 
 .artist-home .dates-item {
