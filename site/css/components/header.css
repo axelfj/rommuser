@@ -227,3 +227,38 @@ nav a.nav-external svg {
     min-height: 44px;
   }
 }
+
+/* Home: the bar takes the logo and the name from the hero as they scroll under it, instead of showing them twice at
+   the top (Axel 02/01/2027). js/header-shrink.js sets both variables from 0 (hero in view) to 1 (hero passed). */
+.artist-home>header .brand {
+  gap: 14px;
+}
+
+.artist-home>header .brand .brand-logo {
+  opacity: var(--nav-brand-logo,0);
+  transform: translateY(calc((1 - var(--nav-brand-logo,0)) * 10px)) scale(calc(.85 + var(--nav-brand-logo,0) * .15));
+}
+
+.artist-home>header .brand .brand-name {
+  width: 132px;
+  height: auto;
+  opacity: var(--nav-brand-name,0);
+  transform: translateY(calc((1 - var(--nav-brand-name,0)) * 10px));
+  clip-path: inset(0 calc((1 - var(--nav-brand-name,0)) * 100%) 0 0);
+}
+
+@media (max-width: 620px) {
+  .artist-home>header .brand {
+    gap: 10px;
+  }
+
+  .artist-home>header .brand .brand-name {
+    width: 104px;
+  }
+}
+
+@media (max-width: 359px) {
+  .artist-home>header .brand .brand-name {
+    width: 84px;
+  }
+}
