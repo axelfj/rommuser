@@ -82,11 +82,12 @@
   color: transparent;
 }
 
+/* Phones and tablets: the line grows with the headline instead of staying phone-sized (Axel 02/01/2027). */
 .artist-home .hero-line {
   grid-area: line;
-  max-width: 420px;
+  max-width: 34em;
   margin: 18px 0 0;
-  font-size: clamp(15px,1.15vw,18px);
+  font-size: clamp(15px,2.3vw,20px);
   line-height: 1.55;
   color: var(--muted);
 }
@@ -161,6 +162,32 @@
     margin: 0;
     width: 100%;
     max-width: 360px;
+  }
+}
+
+/* Tablets: the banner stays stacked (logo, photo, name), but the copy uses the width like the desktop does instead of
+   reading as a stretched phone: the headline across, the line and the buttons on the left, ON AIR on the right, the
+   type scaled between the phone and the desktop sizes (Axel 02/01/2027: "madura mal"). */
+@media (min-width: 640px) and (max-width: 900px) {
+  .artist-home .hero {
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+    grid-template-areas: "logo logo" "lens lens" "name name" "h2 h2" "line release" "actions release" "labels labels";
+    column-gap: clamp(28px,5vw,48px);
+  }
+
+  .artist-home .hero h2 {
+    margin-top: 24px;
+    font-size: clamp(44px,6.4vw,58px);
+  }
+
+  .artist-home .hero-line {
+    max-width: none;
+    font-size: clamp(16px,2.1vw,19px);
+  }
+
+  .artist-home .hero .hero-release {
+    align-self: start;
+    margin-top: 22px;
   }
 }
 

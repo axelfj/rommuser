@@ -356,6 +356,8 @@
   }
 }
 
+/* Tabs sized to their titles in one row, so no title breaks in two on tablets (Axel 02/01/2027). Phones keep the
+   three columns; only the narrowest may set REMIXES, EDITS & MASHUPS on two balanced lines. */
 @media (max-width: 900px) {
   .music-tabs button:last-child {
     grid-column: auto;
@@ -363,7 +365,32 @@
 
   .artist-home .music-tabs {
     display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: auto;
+  }
+
+  .artist-home .music-tabs button {
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 599px) {
+  .artist-home .music-tabs {
+    grid-auto-flow: row;
     grid-template-columns: 1fr 1.5fr 1fr;
+  }
+
+  .artist-home .music-tabs button {
+    padding: 0 8px;
+    letter-spacing: .04em;
+  }
+}
+
+@media (max-width: 439px) {
+  .artist-home .music-tabs button {
+    white-space: normal;
+    text-wrap: balance;
   }
 }
 
@@ -424,5 +451,14 @@
 
   .artist-home .music-tabs button {
     padding: 0 5px;
+  }
+}
+
+/* The narrowest phones (320 px): the date and the action no longer fit side by side under a cover half the screen
+   wide, so each gets its own line instead of printing over each other. */
+@media (max-width: 374px) {
+  .artist-home .music .tracks .music-choice.track {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "cover" "info" "date" "action";
   }
 }
