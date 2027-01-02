@@ -1,6 +1,5 @@
-/* Motion (js/page-motion.js): the page is a radio. The menu underlines the station on screen; a line of light sweeps the
-   screen when a new station comes in; each section opens like a slit of light the first time it is seen; rows tip up
-   into place. Everything that hides waits for html.motion. */
+/* Motion (js/page-motion.js): the menu underlines the section on screen; the logo's energy passes through each section
+   the first time it is seen; rows tip up into place. Everything that hides waits for html.motion. */
 
 .artist-home>header nav a.is-tuned {
   text-decoration: underline;
@@ -9,62 +8,50 @@
   text-underline-offset: 8px;
 }
 
-/* The sweep: one line of light down the whole screen when the station changes. */
-.tuner-sweep {
-  position: fixed;
-  z-index: 35;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--bone);
-  box-shadow: 0 0 14px 1px rgba(235,232,226,.6);
+/* Sections: the first time each is seen, the logo's energy passes through it. The thread logo, lit, opens out from
+   the middle of the section and fades as it grows, the same light as the echo, while the section comes up out of the
+   dark. No scanner, no sweeping line (Axel 02/01/2027: "si va a ser algo, que sea como esa energía, líneas que se
+   mueven del logo"). The picture is the one the echo already loads, so it costs no bytes. */
+.motion .aperture:not(.is-open)>* {
   opacity: 0;
-  pointer-events: none;
-  color: var(--night);
 }
 
-.tuner-sweep.go {
-  animation: sweep .5s cubic-bezier(.6,0,.3,1) both;
+.motion .aperture.is-open>:not(.energy) {
+  animation: aperture var(--open-ms,.9s) .15s ease-out both;
 }
 
-/* Apertures: a section waits as a slit of light across its middle and opens to its full height. */
-.motion .aperture {
+.motion .aperture.is-charging {
   position: relative;
+  isolation: isolate;
+  overflow: clip;
 }
 
-.motion .aperture:not(.is-open) {
-  clip-path: inset(49.6% 0 49.6% 0);
-}
-
-.motion .aperture.is-open {
-  animation: aperture var(--open-ms,.45s) cubic-bezier(.6,0,.25,1) both;
-}
-
-.motion .aperture::after {
-  content: "";
+.aperture>.energy {
   position: absolute;
-  left: 0;
-  right: 0;
+  z-index: -1;
+  left: 50%;
   top: 50%;
-  height: 2px;
-  margin-top: -1px;
-  background: var(--bone);
-  box-shadow: 0 0 14px 1px rgba(235,232,226,.7);
-  opacity: 0;
+  width: min(1000px,118vw);
+  aspect-ratio: 2200/1951;
+  background: url("/assets/logo-threads.webp") 50% 50%/100% 100% no-repeat;
   pointer-events: none;
-  z-index: 3;
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.45) rotate(-14deg);
+  animation: energy var(--energy-ms,1.6s) cubic-bezier(.2,.7,.2,1) forwards;
 }
 
-.motion .aperture:not(.is-open)::after {
-  opacity: 1;
+.aperture>.energy+.energy {
+  animation-delay: .18s;
+  --energy-peak: .3;
 }
 
-.motion .aperture.is-open::after {
-  animation: slit-fade var(--open-ms,.45s) ease-out both;
+@keyframes energy {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.45) rotate(-14deg); }
+  30% { opacity: var(--energy-peak,.62); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.25) rotate(8deg); }
 }
 
-/* Rising: tipped back and below, then up into place as the opening slit reaches each row (js/page-motion.js). */
+/* Rising: tipped back and below, then up into place a beat after their section comes in (js/page-motion.js). */
 .motion .rise {
   opacity: 0;
   transform: perspective(900px) translate3d(0,14px,0) rotateX(6deg);
@@ -77,19 +64,7 @@
   transition: opacity .26s ease-out, transform .26s cubic-bezier(.16,1,.3,1);
 }
 
-@keyframes sweep {
-  0% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(100vh); opacity: 0; }
-}
-
 @keyframes aperture {
-  from { clip-path: inset(49.6% 0 49.6% 0); }
-  to { clip-path: inset(0); }
-}
-
-/* The slit stays one clean line and fades as the section opens, instead of blooming into a wide band. */
-@keyframes slit-fade {
-  0% { opacity: 1; }
-  40% { opacity: .8; }
-  100% { opacity: 0; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
