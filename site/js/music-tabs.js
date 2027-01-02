@@ -1,4 +1,4 @@
-// MÚSICA tabs (Originales, Remixes / Edits, Mixtapes): one panel visible at a time, arrow keys, Home and End move
+// MÚSICA tabs (Originales, Remixes, Edits & Mashups, Mixtapes): one panel visible at a time, arrow keys, Home and End move
 // between tabs, as screen readers expect from role="tab".
 export function initMusicTabs() {
   const tabs = [...document.querySelectorAll('[role="tab"]')];

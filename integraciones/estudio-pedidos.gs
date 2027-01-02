@@ -3,7 +3,7 @@
 // Proyecto propio de Apps Script en la cuenta contact@ (script.google.com > Nuevo proyecto), publicado como
 // app web: Ejecutar como: yo, Acceso: cualquier usuario. La URL /exec va en data-endpoint del formulario
 // .studio-form de site/estudio/index.html; después, npm run site:en.
-// Requiere TURNSTILE_SECRET en Propiedades del script (el mismo secreto del widget del Golden Circle).
+// Requiere TURNSTILE_SECRET en Propiedades del script (el mismo secreto del widget de NÚCLEO).
 // Opcional: SHEET_ID en Propiedades del script para guardar cada pedido como fila (pestaña "Pedidos web").
 
 const TO = 'contact@rommuser.com';

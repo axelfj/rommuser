@@ -1,0 +1,198 @@
+/* The echo: a giant thread logo, lit, repeating itself outwards on flat Noche. What matters stands in its open
+   centre: the portrait, the NÚCLEO form, the small logo that signs the page. Same picture as the banners.
+
+     <div class="echo" aria-hidden="true"><i></i>…×5</div>   the first <i> is the logo, the other four its echoes
+
+     --w         width of the logo          --x, --y    where its centre falls inside the box
+     --step      how much each echo grows   The echoes light up one after another, outwards, without stopping. */
+
+.echo {
+  --w: 2000px;
+  --x: 50%;
+  --y: 50%;
+  --step: .075;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.echo i {
+  --n: 0;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--w)*(1 + var(--n)*var(--step)));
+  aspect-ratio: 2200/1951;
+  transform: translate(-50%,-50%);
+  background: url("/assets/logo-threads.webp") 50% 50%/100% 100% no-repeat;
+  opacity: .84;
+}
+
+.echo i:nth-child(n+2) {
+  animation: echo 7s calc(var(--n)*.55s) ease-in-out infinite both;
+}
+
+.echo i:nth-child(2) { --n: 1; --lit: .4; }
+.echo i:nth-child(3) { --n: 2; --lit: .28; }
+.echo i:nth-child(4) { --n: 3; --lit: .19; }
+.echo i:nth-child(5) { --n: 4; --lit: .12; }
+
+@keyframes echo {
+  0%,60%,100% { opacity: calc(var(--lit)*.6); }
+  25% { opacity: calc(var(--lit)*1.5); }
+}
+
+/* NÚCLEO */
+.artist-home .fan-strip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.artist-home .fan-strip .echo {
+  --w: max(1500px,128vw);
+}
+
+.artist-home .fan-strip>:not(.echo) {
+  position: relative;
+  z-index: 1;
+}
+
+/* The signature: the SoundCloud banner, live. It opens the home page and closes Estudio and Tienda. */
+.signature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(150px,21vw,460px);
+  background: var(--night);
+}
+
+.signature .echo {
+  --w: 100vw;
+  --x: 10.5%;
+}
+
+.signature-logo,
+.signature-name {
+  position: absolute;
+  top: 50%;
+  height: auto;
+  transform: translate(-50%,-50%);
+}
+
+.signature-logo {
+  left: 10.5%;
+  width: 11%;
+}
+
+.signature-name {
+  left: 72%;
+  width: 26%;
+}
+
+/* Opening the home page: edge to edge under the bar, the photo stands between the logo and the name, each in the
+   middle of its own third, and the echoes run on behind the whole hero, under its dark veil. */
+.artist-home .hero-signature {
+  grid-area: 1/1/2/-1;
+  height: auto;
+  align-self: stretch;
+  margin: 0 calc(var(--gutter)*-1);
+  isolation: auto;
+  overflow: visible;
+  background: none;
+}
+
+.artist-home .hero-signature .echo {
+  --w: 104vw;
+  --x: 19%;
+  z-index: -1;
+  overflow: visible;
+}
+
+.artist-home .hero-signature :is(.signature-logo,.signature-name) {
+  z-index: 1;
+}
+
+.hero-signature .signature-logo {
+  left: 19.5%;
+  width: 14%;
+}
+
+.artist-home .hero-signature .signature-name {
+  left: 80.5%;
+  width: 29.5%;
+}
+
+/* Dark again under the banner, so every word of the hero reads. */
+.artist-home .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 22%,color-mix(in srgb,var(--night) 88%,transparent) 58%);
+}
+
+.artist-home .hero :is(h2,.eyebrow,.hero-line,.actions,.hero-release,.music-labels) {
+  position: relative;
+  z-index: 1;
+}
+
+/* On phones and tablets the same order runs downwards: logo, photo, name. */
+@media (max-width: 900px) {
+  .artist-home .hero-signature {
+    grid-area: 1/1/4/-1;
+  }
+
+  .artist-home .hero-signature .echo {
+    --w: max(1600px,215vw);
+    --x: 50%;
+    --y: 150px;
+  }
+
+  .hero-signature .signature-logo {
+    left: 50%;
+    top: 124px;
+    width: 124px;
+  }
+
+  .artist-home .hero-signature .signature-name {
+    left: 50%;
+    top: calc(100% - 54px);
+    width: min(88%,440px);
+  }
+
+  .artist-home .hero::after {
+    background: linear-gradient(transparent 140px,color-mix(in srgb,var(--night) 88%,transparent) 480px);
+  }
+}
+
+/* 404: the message stands in the open centre. */
+.lost {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  min-height: 100svh;
+  border: 0;
+  text-align: center;
+}
+
+.lost .echo {
+  --w: max(1700px,150vw);
+  z-index: -1;
+}
+
+.lost h1 {
+  font-size: clamp(88px,13vw,200px);
+  line-height: .9;
+}
+
+.lost p {
+  max-width: 17em;
+}

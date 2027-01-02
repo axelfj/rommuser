@@ -3,7 +3,7 @@
   :root {
     --night: #121212; /* Noche: el negro de la marca (preset NOCHE, ~7%) */
     --bone: #ebe8e2; /* Hueso: el blanco de la marca (~92%) */
-    --red: #c81d25; /* El único acento: acción principal y lo que hay que corregir */
+    --red: #c81d25; /* Solo para lo que hay que corregir (errores). La interfaz es Noche y Hueso; el color lo ponen las portadas */
     --muted: #c6c3bc; /* Texto secundario sobre Noche */
     --line: rgba(235,232,226,0.16); /* Divisores y bordes suaves */
     --line-strong: rgba(235,232,226,0.32); /* Bordes que tienen que verse */
@@ -37,7 +37,7 @@
     --control-border: 1px;
     --ease: cubic-bezier(0.22,1,0.36,1);
     --duration: 300ms;
-    --grain-opacity: 0.05; /* Grano de página (Sombra y señal) */
+    --grain-opacity: 0.05; /* Grano de página  */
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   }
 }

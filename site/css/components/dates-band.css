@@ -1,7 +1,7 @@
-/* The red band under the hero with the next releases and shows (js/dates-band.js fills it from the MÚSICA rows and
-   the next-show card). It reads like the scale of a radio dial: one red strip edge to edge, a fine tick scale along
+/* The light band under the hero with the next releases and shows (js/dates-band.js fills it from the MÚSICA rows and
+   the next-show card). It reads like the scale of a radio dial: one Hueso strip edge to edge, a fine tick scale along
    its foot, PRÓXIMAS FECHAS in Noche ink with an on-air light, and each date as a station: the day big in Noche,
-   the name in Hueso, what it is underneath. It stands still; only a date that is today pulses. */
+   the name and what it is underneath. The dates run past like a tape; a date that is today pulses. */
 
 .artist-home .dates-band {
   position: relative;
@@ -13,8 +13,8 @@
   background:
     linear-gradient(90deg,var(--night) 1px,transparent 1px) 0 100%/48px 12px repeat-x,
     linear-gradient(90deg,color-mix(in srgb,var(--night) 55%,transparent) 1px,transparent 1px) 0 100%/8px 6px repeat-x,
-    var(--red);
-  color: var(--bone);
+    var(--bone);
+  color: var(--night);
 }
 
 .artist-home .dates-label {
@@ -40,26 +40,50 @@
   box-shadow: 0 0 0 3px color-mix(in srgb,var(--night) 25%,transparent);
 }
 
+/* The tape: it slides under the label and the pre-save without stopping, and waits while a date is pointed at. */
 .artist-home .dates-track {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-left: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
+}
+
+.artist-home .dates-tape {
   display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 0;
+  width: max-content;
+  animation: dates-roll var(--roll,40s) linear infinite;
+}
+
+.artist-home .dates-track:has(:focus-visible) .dates-tape {
+  animation-play-state: paused;
+}
+
+/* Only a real pointer pauses it: on a phone a tap would leave it stopped. */
+@media (hover: hover) {
+  .artist-home .dates-track:hover .dates-tape {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes dates-roll {
+  to { transform: translate3d(-50%,0,0); }
 }
 
 .artist-home .dates-item {
   display: grid;
+  flex: none;
   grid-template-columns: auto auto;
   grid-template-areas: "time name" "time kind";
+  align-content: center;
   align-items: center;
-  column-gap: 14px;
-  padding: 14px 32px 10px;
-  border-left: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
-  font: 700 clamp(15px,1.5vw,20px)/1.1 var(--font-display);
-  letter-spacing: .03em;
+  gap: 3px 14px;
+  padding: 16px 32px 12px;
+  border-right: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
   white-space: nowrap;
+  font: 700 clamp(14px,1.25vw,20px)/1.1 var(--font-display);
+  letter-spacing: .02em;
   text-transform: uppercase;
-  color: var(--bone);
+  color: var(--night);
   text-decoration: none;
 }
 
@@ -92,9 +116,30 @@
   height: 7px;
   margin-right: 7px;
   border-radius: 50%;
-  background: var(--bone);
+  background: var(--night);
   vertical-align: 1px;
   animation: show-signal 1.6s ease-in-out infinite;
+}
+
+.artist-home .dates-presave {
+  align-self: center;
+  order: 1;
+  margin-left: 24px;
+  padding: 15px 20px 12px;
+  background: var(--night);
+  color: var(--bone);
+  font: 700 12px/1 var(--font-display);
+  letter-spacing: .1em;
+  text-decoration: none;
+}
+
+.artist-home .dates-presave:hover {
+  background: color-mix(in srgb,var(--night) 82%,var(--bone));
+}
+
+.artist-home .dates-presave:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 3px;
 }
 
 .artist-home .dates-item:hover {
@@ -102,26 +147,38 @@
 }
 
 .artist-home .dates-item:focus-visible {
-  outline: 2px solid var(--bone);
+  outline: 2px solid var(--night);
   outline-offset: -4px;
+}
+
+/* Narrow screens: the label and the pre-save on top, the tape below, edge to edge. */
+@media (max-width: 900px) {
+  .artist-home .dates-presave {
+    order: 0;
+    margin-left: auto;
+  }
+
+  .artist-home .dates-track {
+    flex: 1 0 calc(100% + var(--gutter)*2);
+    margin: 0 calc(var(--gutter)*-1);
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
+  }
 }
 
 @media (max-width: 620px) {
   .artist-home .dates-label {
-    flex: 1 0 100%;
-    padding: 16px 0 8px;
+    padding-right: 12px;
+    letter-spacing: .1em;
   }
 
-  .artist-home .dates-track {
-    flex-direction: column;
-    width: 100%;
+  .artist-home .dates-presave {
+    padding: 11px 12px 8px;
+    font-size: 10px;
   }
 
   .artist-home .dates-item {
-    padding: 10px 0;
-    border-left: 0;
-    border-top: 1px solid color-mix(in srgb,var(--night) 40%,transparent);
-    grid-template-columns: 52px auto;
+    padding: 14px 22px 10px;
   }
 }
 

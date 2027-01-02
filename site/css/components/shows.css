@@ -41,7 +41,7 @@
   margin-top: 36px;
 }
 
-/* EN VIVO: numbered shows grouped by year; the next date carries the only touch of color. */
+/* EN VIVO: numbered shows grouped by year; the next date leads. */
 .live .next-show {
   background: transparent;
   border: 1px solid var(--bone);
@@ -58,7 +58,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--bone);
   animation: show-signal 1.6s ease-in-out infinite;
 }
 
@@ -235,7 +235,7 @@
   }
 
   .live .show-video:hover {
-    box-shadow: inset 2px 0 var(--red);
+    box-shadow: inset 2px 0 var(--bone);
   }
 }
 

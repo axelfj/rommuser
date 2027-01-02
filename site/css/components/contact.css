@@ -1,7 +1,7 @@
 /* BOOKINGS: booking email, press kit links and the general email. */
 
 .contact h2 span {
-  border-bottom: 9px solid var(--red);
+  border-bottom: 9px solid var(--bone);
 }
 
 .email {
@@ -89,7 +89,7 @@
 }
 
 .artist-home .contact .contact-direct-links a::after {
-  color: var(--red);
+  color: var(--bone);
 }
 
 .artist-home .contact .section-label {
@@ -105,7 +105,7 @@
 @media (hover: hover) {
   .artist-home .contact .contact-direct-links a:hover {
     text-decoration: underline;
-    text-decoration-color: var(--red);
+    text-decoration-color: var(--bone);
     text-underline-offset: 6px;
   }
 }

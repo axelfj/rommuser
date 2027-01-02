@@ -1,0 +1,123 @@
+/* Laca y Silencio (brand 2027–2030): gloss black on matte black, and room around everything. The interface is only
+   Noche and Hueso; colour comes from the covers. This file holds the lacquer itself and the surfaces made of it. It
+   loads after the component files, so equal selectors here win.
+
+     --laca       a polished surface: broad soft reflections across near-black
+     --laca-ring  the same polish on a round rim (the portrait lens)
+     --laca-ink   the polish on letters, kept light enough to read on Noche */
+
+:root {
+  --laca:
+    linear-gradient(114deg,
+      color-mix(in srgb,var(--bone) 3%,black) 0%,
+      color-mix(in srgb,var(--bone) 22%,black) 16%,
+      color-mix(in srgb,var(--bone) 10%,black) 30%,
+      color-mix(in srgb,var(--bone) 2%,black) 52%,
+      color-mix(in srgb,var(--bone) 15%,black) 78%,
+      color-mix(in srgb,var(--bone) 4%,black) 100%);
+  --laca-ring:
+    conic-gradient(from 210deg,
+      #0a0a0a,#8f8d88 9%,#1d1d1c 20%,#070707 38%,#575551 52%,#dcd9d3 58%,#3a3937 64%,#090909 80%,#0a0a0a);
+  --laca-ink: linear-gradient(102deg,#ebe8e2 0%,#8f8c86 22%,#ebe8e2 38%,#ffffff 50%,#a19e98 66%,#ebe8e2 82%);
+}
+
+/* A hairline of light on the top edge is what makes a dark panel read as polished. */
+.artist-home .hero-release-play,
+.service-card,
+.why-card,
+.now-bar {
+  background: var(--laca);
+  border-color: color-mix(in srgb,var(--bone) 14%,transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb,var(--bone) 28%,transparent),0 24px 60px -30px black;
+}
+
+/* The original League Spartan has a narrow space and sits tight already: give titles room to breathe. */
+.artist-home .section-heading h2,
+.artist-home .hero h2,
+.artist-home .fan-strip h2,
+.soon h1,
+.studio-page h1,
+.studio-page h2 {
+  letter-spacing: -.018em;
+  word-spacing: .1em;
+}
+
+/* ── NÚCLEO: the logo in lacquer, bigger than the screen; the words stand in its open centre. ── */
+
+.artist-home .fan-strip {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-height: clamp(400px,31vw,560px);
+  padding-top: 64px;
+  padding-bottom: 64px;
+  border: 0;
+  text-align: center;
+  background: var(--night);
+}
+
+.artist-home .fan-strip h2 {
+  font: 700 clamp(40px,4.4vw,84px)/.92 var(--font-display);
+}
+
+.artist-home .fan-strip-copy {
+  flex: none;
+  max-width: 26em;
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: normal;
+  opacity: 1;
+}
+
+.artist-home .fan-strip .fan-form {
+  flex: none;
+  width: min(100%,440px);
+  margin: 10px 0 0;
+}
+
+.artist-home .fan-strip .fan-form-row {
+  border-color: var(--line-strong);
+  background: color-mix(in srgb,var(--night) 82%,transparent);
+}
+
+.artist-home .fan-strip .fan-form input[type=email],
+.artist-home .fan-strip .fan-form .button {
+  min-height: 52px;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+@media (max-width: 900px) {
+  .artist-home .fan-strip {
+    min-height: 460px;
+  }
+
+  .artist-home .fan-strip-copy {
+    max-width: 17em;
+  }
+}
+
+/* ── EN VIVO: the silent page. Noche, the list and nothing else. ── */
+
+.artist-home .live {
+  border-top: 0;
+}
+
+.artist-home .live .show-log .show-row {
+  opacity: 1;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.artist-home .live .show-log-year {
+  padding-top: 22px;
+  padding-bottom: 26px;
+}
+
+/* ── BOOKINGS ── */
+
+.artist-home .contact {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}

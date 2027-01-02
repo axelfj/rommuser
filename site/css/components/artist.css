@@ -1,6 +1,4 @@
-/* El artista: bio and the labels list with flags (also used by FIRMADO EN in the hero). */
-
-/* Artist section: poem, then credentials and labels as their own quiet band */
+/* FIRMADO EN: the labels list with flags, in the hero. */
 .label-list {
   list-style: none;
   margin: 16px 0 0;
@@ -29,37 +27,9 @@
   letter-spacing: .06em;
 }
 
-/* Release archive follows the same year hierarchy as the show archive. */
-.artist-home .artist-bio {
-  flex: 1 0 100%;
-  font-size: 16px;
-  line-height: 1.8;
-  margin: 0;
-  display: grid;
-  gap: 16px;
-  max-width: 640px;
-}
-
 /* Labels ordered by weight in three tiers: two even rows of four aligned columns, spread across the hero copy. */
 .artist-home .music-labels .label-list li {
   white-space: nowrap;
-}
-
-/* El artista: the bio, at reading width, beside "el sistema", the originals orbiting the RR (artist-system.js). */
-.artist-home .artist {
-  position: relative;
-  overflow: hidden;
-  padding-bottom: var(--section-space);
-}
-
-.artist-home .artist-bio p {
-  font-size: clamp(17px,1.4vw,20px);
-  line-height: 1.6;
-}
-
-.artist-home .artist-layout {
-  display: grid;
-  gap: clamp(8px,2vw,24px);
 }
 
 .artist-home .hero .music-labels .label-list {

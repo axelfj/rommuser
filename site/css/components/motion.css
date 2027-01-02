@@ -1,15 +1,15 @@
-/* Motion (js/page-motion.js): the page is a radio. The menu underlines the station on screen; a red line sweeps the
+/* Motion (js/page-motion.js): the page is a radio. The menu underlines the station on screen; a line of light sweeps the
    screen when a new station comes in; each section opens like a slit of light the first time it is seen; rows tip up
    into place. Everything that hides waits for html.motion. */
 
 .artist-home>header nav a.is-tuned {
   text-decoration: underline;
-  text-decoration-color: var(--red);
+  text-decoration-color: var(--bone);
   text-decoration-thickness: 2px;
   text-underline-offset: 8px;
 }
 
-/* The sweep: one red line down the whole screen when the station changes. */
+/* The sweep: one line of light down the whole screen when the station changes. */
 .tuner-sweep {
   position: fixed;
   z-index: 35;
@@ -17,17 +17,18 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--red);
-  box-shadow: 0 0 14px 1px rgba(200,29,37,.6);
+  background: var(--bone);
+  box-shadow: 0 0 14px 1px rgba(235,232,226,.6);
   opacity: 0;
   pointer-events: none;
+  color: var(--night);
 }
 
 .tuner-sweep.go {
   animation: sweep .5s cubic-bezier(.6,0,.3,1) both;
 }
 
-/* Apertures: a section waits as a red slit of light across its middle and opens to its full height. */
+/* Apertures: a section waits as a slit of light across its middle and opens to its full height. */
 .motion .aperture {
   position: relative;
 }
@@ -48,8 +49,8 @@
   top: 50%;
   height: 2px;
   margin-top: -1px;
-  background: var(--red);
-  box-shadow: 0 0 14px 1px rgba(200,29,37,.7);
+  background: var(--bone);
+  box-shadow: 0 0 14px 1px rgba(235,232,226,.7);
   opacity: 0;
   pointer-events: none;
   z-index: 3;
@@ -86,7 +87,7 @@
   to { clip-path: inset(0); }
 }
 
-/* The slit stays one clean line and fades as the section opens, instead of blooming into a red band. */
+/* The slit stays one clean line and fades as the section opens, instead of blooming into a wide band. */
 @keyframes slit-fade {
   0% { opacity: 1; }
   40% { opacity: .8; }

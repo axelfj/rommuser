@@ -1,4 +1,4 @@
-// Recibe los registros del Golden Circle (lista de fans de rommuser.com), los guarda en la hoja
+// Recibe los registros de NÚCLEO (lista de fans de rommuser.com), los guarda en la hoja
 // "FANS DE ROMMUSER" y manda un correo de bienvenida desde la cuenta que publica el script (contact@).
 // Se pega en la hoja: Extensiones > Apps Script. Se publica como app web (Ejecutar como: yo, Acceso: cualquier usuario).
 // Requiere TURNSTILE_SECRET en Propiedades del script. Ver docs/security.md antes de publicar.
@@ -92,7 +92,7 @@ function countToday_() {
   if (count >= DAILY_CAP) {
     if (props.getProperty('alerted') !== today) {
       props.setProperty('alerted', today);
-      MailApp.sendEmail(ALERT_TO, 'Golden Circle: tope diario alcanzado',
+      MailApp.sendEmail(ALERT_TO, 'NÚCLEO: tope diario alcanzado',
         'Hoy entraron más de ' + DAILY_CAP + ' personas a la lista de rommuser.com. Todas quedaron guardadas; las bienvenidas que faltan salen los próximos días (Bienvenida pendiente). Si no hay una razón (un post viral, una campaña), puede ser un ataque: revisa la hoja FANS DE ROMMUSER.');
     }
     return false;
@@ -107,9 +107,9 @@ function reply_(status) {
 
 const WELCOME = {
   es: {
-    subject: 'Ya estás dentro del Golden Circle',
+    subject: 'Ya estás dentro de NÚCLEO',
     lines: [
-      'Gracias por entrar al Golden Circle de ROMMUSER.',
+      'Gracias por entrar a NÚCLEO, la lista de ROMMUSER.',
       'Este es un espacio pequeño y cercano. Aquí llega primero lo que no sale en redes: música antes que nadie, fechas secretas, acceso VIP a noches seleccionadas, merch en preventa y lo que pasa en el estudio.',
       'No vas a recibir correos de más. Solo cuando valga la pena.',
       'Mientras tanto, cierra los ojos. Siente.',
@@ -118,9 +118,9 @@ const WELCOME = {
     leave: 'Si en algún momento quieres salir del círculo, responde a este correo con la palabra DESCONECTAR o usa este enlace:',
   },
   en: {
-    subject: 'You are in the Golden Circle',
+    subject: 'You are in NÚCLEO',
     lines: [
-      'Thank you for joining the ROMMUSER Golden Circle.',
+      'Thank you for joining NÚCLEO, the ROMMUSER list.',
       'This is a small, close space. What never makes it to social media lands here first: music before anyone else, secret dates, VIP access to selected nights, merch pre-sales and what happens in the studio.',
       'No extra emails. Only when it matters.',
       'Until then, close your eyes. Feel.',
@@ -138,7 +138,7 @@ function sendWelcome_(email, lang) {
   const body = t.lines.join('\n\n') + '\n\n' + t.share + '\n' + share + '\n\n' + signature + '\n\n' + t.leave + '\n' + leave;
   const html =
     '<div style="background:#12130F;color:#EAE6E5;padding:40px 28px;font:16px/1.65 Poppins,Arial,sans-serif">' +
-    '<p style="margin:0 0 28px;font:700 13px Arial,sans-serif;letter-spacing:.12em">GOLDEN CIRCLE</p>' +
+    '<p style="margin:0 0 28px;font:700 13px Arial,sans-serif;letter-spacing:.12em">NÚCLEO</p>' +
     t.lines.map(l => '<p style="margin:0 0 18px">' + l + '</p>').join('') +
     '<p style="margin:28px 0 6px">' + t.share + '</p>' +
     '<p style="margin:0 0 18px"><a href="' + escape_(share) + '" style="color:#EAE6E5">' + escape_(share) + '</a></p>' +
