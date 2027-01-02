@@ -21,6 +21,7 @@ export const BUNDLES = [
   { from: 'js/pages/home.js', to: 'build/home.js' },
   { from: 'js/pages/studio.js', to: 'build/studio.js' },
   { from: 'js/pages/store.js', to: 'build/store.js' },
+  { from: 'js/pages/download.js', to: 'build/download.js' },
 ];
 
 const HEADER = (from) => `/* Generado desde site/${from} por scripts/build-site.mjs. No editar a mano: npm run site */\n`;
