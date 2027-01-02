@@ -372,3 +372,101 @@
     font-size: 17px;
   }
 }
+
+/* Phones and short screens: ESCUCHAR and BOOKINGS show on the first screen without scrolling. The logo row, the photo
+   and the name row scale with the screen's height as well as its width, the headline sits closer, and on short screens
+   the buttons come before the secondary line. Nothing is cropped and the total height is never fixed, so larger text
+   still fits (review of #83, 02/01/2027). */
+@media (max-width: 900px) {
+  .artist-home .hero {
+    --r1: clamp(92px,15svh,200px);
+    --r3: clamp(68px,10svh,116px);
+    --lens: min(61vw,29svh,380px);
+    grid-template-rows: var(--r1) auto var(--r3);
+  }
+
+  .artist-home .hero-signature .echo {
+    --y: calc(var(--r1)*.75);
+  }
+
+  .hero-flag {
+    top: clamp(10px,calc(var(--r1)*.12),24px);
+  }
+
+  .artist-home .hero .hero-signature .signature-logo {
+    top: calc(var(--r1)*.6);
+    width: min(124px,calc(var(--r1)*.5));
+  }
+
+  .artist-home .hero-signature .signature-name {
+    top: calc(100% - var(--r3)*.47);
+  }
+
+  .artist-home .hero h2 {
+    margin-top: 10px;
+  }
+
+  .artist-home .hero .actions {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 639px) and (max-height: 740px) {
+  .artist-home .hero {
+    grid-template-areas: "logo" "lens" "name" "h2" "actions" "line" "release" "labels";
+  }
+
+  .artist-home .hero-line {
+    margin-top: 22px;
+  }
+}
+
+/* Phones turned sideways: the photo on the left, the name, headline and buttons beside it. */
+@media (max-width: 900px) and (max-height: 640px) and (orientation: landscape) {
+  .artist-home .hero {
+    --lens: min(34vw,62svh,340px);
+    grid-template-columns: var(--lens) minmax(0,1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "lens name" "lens h2" "lens actions" "line line" "release release" "labels labels";
+    column-gap: clamp(24px,5vw,48px);
+    padding-top: 24px;
+  }
+
+  .artist-home .hero .portrait {
+    align-self: start;
+    margin-top: 11px;
+  }
+
+  .artist-home .hero .hero-signature {
+    grid-area: name;
+    position: relative;
+    height: clamp(44px,14svh,72px);
+    margin: 0;
+  }
+
+  .artist-home .hero .hero-signature :is(.echo,.signature-logo) {
+    display: none;
+  }
+
+  .artist-home .hero .hero-flag {
+    top: 50%;
+    right: 0;
+    left: auto;
+    transform: translateY(-50%);
+  }
+
+  .artist-home .hero .hero-signature .signature-name {
+    left: 0;
+    top: 50%;
+    width: min(calc(100% - 48px),360px);
+    transform: translateY(-50%);
+  }
+
+  .artist-home .hero h2 {
+    font-size: clamp(32px,6vw,48px);
+  }
+
+  .artist-home .hero::after {
+    background: color-mix(in srgb,var(--night) 70%,transparent);
+  }
+}
