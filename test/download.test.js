@@ -14,7 +14,7 @@ const PAGES = [
   { slug: 'addicted', folder: '15vW4GPa4QaCHcv9D1JoMRGGTgqFHe9CM' },
   { slug: 'mirage', folder: '1y0IyeHfIuhDDXirE6RkOrrbTLHJ_u0NE' },
   { slug: 'faded', folder: '17z5niS1gybhc6WJzzsoagTGD0579FQHv' },
-  { slug: 'tastes-good-x-ballo', folder: null }, // out 08/01/2027, Drive folder pending
+  { slug: 'tastes-good-x-ballo', folder: '192AdtnnGe4qSSV5Thi-mj1ZZ7w5g0FJa' }, // opens 08/01/2027
 ];
 
 it.each(PAGES)('la descarga gratis de $slug pide el correo (hoja del Golden Circle), luego el follow en SoundCloud, y el link de Drive nunca está en la página', ({ slug, folder }) => {
@@ -132,7 +132,7 @@ describe('follow de SoundCloud en un clic (site/functions/api/soundcloud)', () =
 describe('Tastes Good x Ballo antes de su día (08.01.2027, hora de Costa Rica)', () => {
   it('solo se abre el día del lanzamiento y con la carpeta puesta', () => {
     expect(isAvailable('tastes-good-x-ballo', '2027-01-07')).toBe(false);
-    expect(isAvailable('tastes-good-x-ballo', '2027-01-08')).toBe(false); // the day itself, still without its folder
+    expect(isAvailable('tastes-good-x-ballo', '2027-01-08', { ...DOWNLOADS, 'tastes-good-x-ballo': '' })).toBe(false); // the day itself, without a folder
     expect(isAvailable('mirage', '2027-01-07')).toBe(true);
     expect(isAvailable('no-existe', '2027-01-08')).toBe(false);
   });

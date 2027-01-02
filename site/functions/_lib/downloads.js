@@ -5,7 +5,7 @@ export const DOWNLOADS = {
   addicted: 'https://drive.google.com/drive/folders/15vW4GPa4QaCHcv9D1JoMRGGTgqFHe9CM?usp=sharing',
   mirage: 'https://drive.google.com/drive/folders/1y0IyeHfIuhDDXirE6RkOrrbTLHJ_u0NE?usp=sharing',
   faded: 'https://drive.google.com/drive/folders/17z5niS1gybhc6WJzzsoagTGD0579FQHv?usp=sharing',
-  'tastes-good-x-ballo': '', // out Fri 08/01/2027; waiting for Axel's public Drive folder
+  'tastes-good-x-ballo': 'https://drive.google.com/drive/folders/192AdtnnGe4qSSV5Thi-mj1ZZ7w5g0FJa?usp=sharing', // opens Fri 08/01/2027 (RELEASES)
 };
 
 // Release day (Costa Rica) of a download that isn't out yet. Before it the link stays locked even if the folder is set.
