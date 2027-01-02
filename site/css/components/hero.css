@@ -131,8 +131,8 @@
     grid-template-areas:
       "name lens lens-end"
       "h2 h2 release"
-      "line . release"
-      "actions . release"
+      "line line release"
+      "actions actions release"
       "labels labels labels";
     column-gap: clamp(24px,3.2vw,56px);
     min-height: calc(100svh - 94px);
@@ -146,6 +146,13 @@
   .artist-home .hero h2 {
     margin-top: 0;
     font-size: clamp(34px,3.5vw,64px);
+  }
+
+  /* The tagline reads as one line beside the ON AIR card (Axel 02/01/2027). */
+  .artist-home .hero-line {
+    max-width: none;
+    white-space: nowrap;
+    font-size: clamp(14px,1.1vw,18px);
   }
 
   .artist-home .hero .hero-release {
@@ -168,7 +175,8 @@
   }
 }
 
-/* AHORA EN EL AIRE (js/hero-release.js): cover, name and PLAY HERE; a tap swaps it for the video. */
+/* AHORA EN EL AIRE (js/hero-release.js): a quiet on-air light, then the cover with a play mark on it, the name and the
+   label; a tap swaps it for the video. No box around it (Axel 02/01/2027: "más estético"): a hairline above and air. */
 .hero-release {
   width: 100%;
   max-width: 520px;
@@ -176,21 +184,42 @@
 }
 
 .hero-release .eyebrow {
-  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  letter-spacing: .22em;
 }
 
-/* The cover, then name, label and PLAY HERE stacked beside it. The same 12px of room on every side; the words are as
-   tall as the cover, so both start and end on the same lines. */
+/* The on-air light, the same one the dates band wears, breathing slowly. */
+.hero-release .eyebrow::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bone);
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--bone) 18%,transparent);
+  animation: on-air 2.4s ease-in-out infinite;
+}
+
+@keyframes on-air {
+  50% { opacity: .35; box-shadow: 0 0 0 6px transparent; }
+}
+
 .hero-release-play {
+  position: relative;
   display: grid;
-  grid-template-columns: 92px minmax(0,1fr);
+  grid-template-columns: 96px minmax(0,1fr);
   grid-template-areas: "img info" "img cta";
-  align-content: space-between;
-  gap: 8px 16px;
+  align-content: center;
+  align-items: center;
+  gap: 4px 18px;
   width: 100%;
-  padding: 12px;
-  border: 1px solid var(--line-strong);
-  background: var(--night);
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb,var(--bone) 22%,transparent);
+  background: transparent;
   color: var(--bone);
   text-align: left;
   cursor: pointer;
@@ -198,50 +227,98 @@
 
 .hero-release-play img {
   grid-area: img;
-  width: 92px;
-  height: 92px;
+  width: 96px;
+  height: 96px;
   object-fit: cover;
+  box-shadow: 0 18px 40px -18px black;
+  transition: transform .35s ease,filter .35s ease;
+}
+
+/* The play mark, centred on the cover. */
+.hero-release-play::after {
+  content: "";
+  grid-area: img;
+  place-self: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb,var(--night) 55%,transparent);
+  border: 1px solid color-mix(in srgb,var(--bone) 70%,transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: transform .35s ease,background-color .35s ease;
+}
+
+.hero-release-play::before {
+  content: "";
+  grid-area: img;
+  place-self: center;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent var(--bone);
 }
 
 .hero-release-info {
   grid-area: info;
+  align-self: end;
   display: flex;
   flex-direction: column;
   gap: 6px;
   min-width: 0;
-  padding-top: 3px;
 }
 
 .hero-release-info strong {
-  font: 700 20px/1 var(--font-display);
-  letter-spacing: .04em;
+  font: 700 22px/1 var(--font-display);
+  letter-spacing: .03em;
 }
 
 .hero-release-info small {
-  font: 600 11px/1.3 var(--font-display);
-  letter-spacing: .12em;
-  opacity: .75;
+  font: 600 10px/1.4 var(--font-display);
+  letter-spacing: .16em;
+  color: var(--muted);
 }
 
 .hero-release-cta {
   grid-area: cta;
-  place-self: end start;
-  padding: 11px 12px 8px;
-  background: var(--bone);
-  font: 700 12px/1 var(--font-display);
-  letter-spacing: .1em;
+  align-self: start;
+  justify-self: start;
+  margin-top: 8px;
+  padding: 0 0 4px;
+  border-bottom: 1px solid color-mix(in srgb,var(--bone) 45%,transparent);
+  font: 700 11px/1 var(--font-display);
+  letter-spacing: .18em;
   white-space: nowrap;
-  color: var(--night);
+  color: var(--bone);
+  transition: border-color .25s ease,letter-spacing .35s ease;
+}
+
+.hero-release-play:hover img {
+  transform: scale(1.03);
+  filter: brightness(1.08);
+}
+
+.hero-release-play:hover::after {
+  transform: scale(1.1);
 }
 
 .hero-release-play:hover .hero-release-cta {
-  background: var(--bone);
-  color: var(--night);
+  border-color: var(--bone);
+  letter-spacing: .24em;
 }
 
 .hero-release-play:focus-visible {
   outline: 2px solid var(--bone);
-  outline-offset: 4px;
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-release .eyebrow::before {
+    animation: none;
+  }
 }
 
 .hero-release-video {
