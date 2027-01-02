@@ -111,6 +111,21 @@ describe('rommuser.com', () => {
     expect(read('en/index.html')).toContain('<strong>JUST GROOVE</strong><small>DECYPHER</small>');
   });
 
+  it('MÚSICA tiene un tab DESCARGAS con las cuatro descargas gratis, cada una a su página', () => {
+    const page = read('index.html');
+    expect(page).toContain('<button id="tab-descargas" role="tab" aria-selected="false" aria-controls="descargas" tabindex="-1">DESCARGAS</button>');
+    const panel = page.match(/<div id="descargas" role="tabpanel"[^>]*>.*?<\/div>\s*<\/div>/s)[0];
+    for (const slug of ['tastes-good-x-ballo', 'addicted', 'mirage', 'faded']) {
+      expect(panel).toContain(`href="descarga/${slug}/"`);
+      expect(read(`descarga/${slug}/index.html`)).toContain('download-form');
+    }
+    expect(panel.match(/<span class="track-type">DESCARGAR<\/span>/g)).toHaveLength(4);
+    expect(panel).not.toContain('drive.google.com');
+    const en = read('en/index.html');
+    expect(en).toContain('aria-controls="descargas" tabindex="-1">DOWNLOADS</button>');
+    expect(en).toContain('href="/en/download/mirage/"');
+  });
+
   it('el pie de página ya dice 2027 antes de que cargue el script', () => {
     for (const page of ['index.html', 'estudio/index.html', 'tienda/index.html', 'en/index.html', 'descarga/mirage/index.html']) {
       expect(read(page)).toContain('© 2027 ROMMUSER / COSTA RICA');
@@ -175,14 +190,14 @@ describe('rommuser.com', () => {
 
   // Regla del sitio: una sola etiqueta por acción en todo rommuser.com, en cada idioma.
   it.each([
-    ['index.html', { presave: 'PRE-SAVE', upcoming: 'PRÓXIMAMENTE', listen: 'ESCUCHAR' }],
-    ['en/index.html', { presave: 'PRE-SAVE', upcoming: 'COMING SOON', listen: 'LISTEN' }],
+    ['index.html', { download: 'DESCARGAR', presave: 'PRE-SAVE', upcoming: 'PRÓXIMAMENTE', listen: 'ESCUCHAR' }],
+    ['en/index.html', { download: 'DOWNLOAD', presave: 'PRE-SAVE', upcoming: 'COMING SOON', listen: 'LISTEN' }],
   ])('%s usa la misma etiqueta para la misma acción en cada lanzamiento', (path, labels) => {
     const html = read(path);
     const rows = [...html.matchAll(/<(a|button) class="track music-choice([^"]*)"[^>]*>.*?<span class="track-type">([^<]*)<\/span><\/\1>/gs)];
     expect(rows.length).toBeGreaterThan(0);
     for (const [, , classes, label] of rows) {
-      const action = classes.includes('presave') ? 'presave' : classes.includes('upcoming') ? 'upcoming' : 'listen';
+      const action = classes.includes('download') ? 'download' : classes.includes('presave') ? 'presave' : classes.includes('upcoming') ? 'upcoming' : 'listen';
       expect(label).toBe(labels[action]);
     }
     for (const synonym of ['PREVENTA', 'PRE-ORDER', 'PREORDER', 'PRE-GUARDAR', 'VER LANZAMIENTO', 'VIEW RELEASE']) expect(html).not.toContain(synonym);
@@ -230,7 +245,7 @@ describe('rommuser.com', () => {
 
   it('próximas fechas suma los mixtapes y los tracks de enero, en los dos idiomas', () => {
     for (const page of ['index.html', 'es/index.html', 'en/index.html']) {
-      const rows = [...read(page).matchAll(/<li data-date="(2027-01-\d{2})"><b>([^<]+)<\/b>/g)].map((m) => [m[1], m[2]]);
+      const rows = [...read(page).matchAll(/<li data-date="(2027-01-\d{2})"(?: data-download="[a-z-]+")?><b>([^<]+)<\/b>/g)].map((m) => [m[1], m[2]]);
       expect(rows.filter(([, name]) => name.startsWith('ROMMUSER RADIO')).map(([date]) => date.slice(-2))).toEqual(['06', '13', '20', '27']);
       expect(rows[1]).toEqual(['2027-01-08', 'TASTES GOOD X BALLO']);
       expect(rows).toHaveLength(5);

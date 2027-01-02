@@ -356,17 +356,12 @@
   }
 }
 
-/* Tabs sized to their titles in one row, so no title breaks in two on tablets (Axel 02/01/2027). Phones keep the
-   three columns; only the narrowest may set REMIXES, EDITS & MASHUPS on two balanced lines. */
+/* Four tabs: one row of four sized to their titles (no title breaks in two on tablets, Axel 02/01/2027), two equal
+   columns on phones. Only the narrowest phones may set REMIXES, EDITS & MASHUPS on two balanced lines. */
 @media (max-width: 900px) {
-  .music-tabs button:last-child {
-    grid-column: auto;
-  }
-
   .artist-home .music-tabs {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: auto;
+    grid-template-columns: repeat(4,auto);
   }
 
   .artist-home .music-tabs button {
@@ -377,11 +372,11 @@
 
 @media (max-width: 599px) {
   .artist-home .music-tabs {
-    grid-auto-flow: row;
-    grid-template-columns: 1fr 1.5fr 1fr;
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
   .artist-home .music-tabs button {
+    min-height: 48px;
     padding: 0 8px;
     letter-spacing: .04em;
   }
